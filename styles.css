@@ -667,3 +667,5 @@ button.flash-topic{font:inherit;font-size:13px}
 /* GU: single course, top nav (Lectures / Schedule) */
 .top-nav{display:flex;gap:6px;margin-left:auto;margin-right:18px}.nav-btn{border:1px solid var(--border);background:var(--surface);color:var(--muted);padding:8px 14px;border-radius:10px;cursor:pointer;font-size:13px}.nav-btn:hover{color:var(--gold);border-color:var(--gold)}.nav-btn.active{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}#schedule-view{padding-top:36px}#study-view{padding-top:28px}
 @media(max-width:760px){.brand div span{display:none}.top-nav{margin-right:8px}.nav-btn{padding:7px 10px;font-size:12px}.reset-button{font-size:11px;max-width:64px;line-height:1.2}}
+/* Slide by slide: note under a slide whose blanks were filled in from standard teaching */
+.ss-note{margin-top:8px;font-size:13px;color:var(--muted,#667);font-style:italic}
