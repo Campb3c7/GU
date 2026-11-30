@@ -17,31 +17,19 @@
       <span class="brand-mark">PA</span>
       <div><strong>GU / Nephrology</strong><span>Study workspace</span></div>
     </div>
+    <nav class="top-nav" aria-label="Sections">
+      <button class="nav-btn active" id="nav-lectures" type="button">Lectures</button>
+      <button class="nav-btn" id="nav-schedule" type="button">Schedule</button>
+    </nav>
     <button class="reset-button" id="reset-progress" type="button">Reset progress</button>
   </header>
 
   <main>
-    <section class="hero">
-      <p class="eyebrow">PA School · PHAS 529</p>
-      <h1>Study what matters.<br><em>Remember it when it counts.</em></h1>
-      <p class="hero-copy">Turn each lecture into focused learning cards, fast recall questions, and clinical application cases.</p>
-      <div class="semester-progress" aria-label="Course progress">
-        <div class="progress-copy"><span>Course progress</span><strong id="progress-label">0%</strong></div>
-        <div class="progress-track"><span id="progress-bar"></span></div>
-      </div>
-    </section>
-
-    <section class="workspace" aria-labelledby="courses-title">
+    <section id="schedule-view" class="workspace" hidden>
       <div id="schedule" class="schedule"></div>
-      <div class="section-heading">
-        <div><p class="eyebrow">Your curriculum</p><h2 id="courses-title">Courses</h2></div>
-        <span id="course-count" class="count-pill"></span>
-      </div>
-      <div id="course-grid" class="course-grid"></div>
     </section>
 
     <section id="study-view" class="study-view" hidden>
-      <button class="back-button" id="back-button" type="button">← All courses</button>
       <div class="course-tools" data-course-tools="gu-nephrology" hidden>
         <button class="tiers-launch ss-launch" id="gu-slides-launch" type="button">
           <span class="tiers-launch-kicker">Slide by slide</span>

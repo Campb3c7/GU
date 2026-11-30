@@ -2,8 +2,7 @@
   "use strict";
 
   var semester = window.SEMESTER || { courses: [] };
-  var grid = document.getElementById("course-grid");
-  var workspace = document.querySelector(".workspace");
+  var workspace = document.getElementById("schedule-view");
   var studyView = document.getElementById("study-view");
   var studyContent = document.getElementById("study-content");
   var progressKey = "gu:progress";
@@ -98,25 +97,23 @@
     var lectures = allLectures();
     var completed = lectures.filter(function (item) { return progress[lectureKey(item.course, item.lecture)]; }).length;
     var percent = lectures.length ? Math.round(completed / lectures.length * 100) : 0;
-    document.getElementById("progress-label").textContent = percent + "%";
-    document.getElementById("progress-bar").style.width = percent + "%";
+    var label = document.getElementById("progress-label"), bar = document.getElementById("progress-bar");
+    if (label) label.textContent = percent + "%";
+    if (bar) bar.style.width = percent + "%";
   }
-  function renderCourses() {
-    document.getElementById("course-count").textContent = semester.courses.length + (semester.courses.length === 1 ? " course" : " courses");
-    grid.innerHTML = "";
-    semester.courses.forEach(function (course) {
-      var total = (course.lectures || []).length;
-      var complete = (course.lectures || []).filter(function (item) { return progress[lectureKey(course, item)]; }).length;
-      var card = document.createElement("button");
-      card.type = "button";
-      card.className = "course-card " + (course.color || "gold");
-      var meta = '<span>' + total + (total === 1 ? " lecture" : " lectures") + '</span><span>' + complete + ' complete</span>';
-      card.innerHTML = '<span class="course-icon">' + escapeHtml(course.icon || "📘") + '</span><span class="course-kicker">' + escapeHtml(course.short || "PA") + '</span><strong>' + escapeHtml(course.title) + '</strong><span class="course-description">' + escapeHtml(course.description || "") + '</span><span class="course-meta">' + meta + '</span>';
-      card.addEventListener("click", function () {
-        openCourse(course);
-      });
-      grid.appendChild(card);
-    });
+  // One course only: the site opens straight into it. The header has Lectures and Schedule buttons.
+  function setNav(which) {
+    document.getElementById("nav-lectures").classList.toggle("active", which === "lectures");
+    document.getElementById("nav-schedule").classList.toggle("active", which === "schedule");
+  }
+  function showSchedule() {
+    clearSessions(); studyView.hidden = true;
+    document.querySelectorAll(".walkthrough-view").forEach(function (view) { view.hidden = true; });
+    workspace.hidden = false; setNav("schedule"); window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function showLectures() {
+    document.querySelectorAll(".walkthrough-view").forEach(function (view) { view.hidden = true; });
+    clearSessions(); openCourse(currentCourse || semester.courses[0]);
   }
   // The front-page schedule opens a lecture straight from its chip.
   window.PasemOpenLecture = function (courseId, lectureId) {
@@ -124,7 +121,7 @@
     if (!course) return;
     var index = (course.lectures || []).findIndex(function (item) { return item.id === lectureId; });
     clearSessions(); openCourse(course);
-    if (index > 0) { currentLecture = index; renderStudy(); }
+    if (index >= 0 && index !== currentLecture) { currentLecture = index; renderStudy(); }
   };
   // Tools can open a course page through this.
   window.PasemOpenCourse = function (id) {
@@ -132,8 +129,9 @@
     if (course) { clearSessions(); openCourse(course); }
   };
   function openCourse(course) {
-    currentCourse = course; currentLecture = 0; currentMode = "learn";
-    workspace.hidden = true; document.querySelector(".hero").hidden = true; studyView.hidden = false;
+    var keepLecture = currentCourse === course ? currentLecture : 0;
+    currentCourse = course; currentLecture = keepLecture; currentMode = "learn";
+    workspace.hidden = true; studyView.hidden = false; setNav("lectures");
     studyView.dataset.course = course.id;
     document.querySelectorAll("[data-course-tools]").forEach(function (tools) { tools.hidden = tools.dataset.courseTools !== course.id; });
     renderStudy(); window.scrollTo({ top: 0, behavior: "smooth" });
@@ -391,11 +389,13 @@
     document.getElementById("recall-home").addEventListener("click", function () { recallState = null; renderRecallHome(); });
   }
 
-  document.getElementById("back-button").addEventListener("click", function () { clearSessions(); studyView.hidden = true; workspace.hidden = false; document.querySelector(".hero").hidden = false; renderCourses(); });
+  document.getElementById("nav-lectures").addEventListener("click", showLectures);
+  document.getElementById("nav-schedule").addEventListener("click", showSchedule);
   document.getElementById("reset-progress").addEventListener("click", function () {
     if (!window.confirm("Reset all saved GU progress on this device?")) return;
     progress = {}; Object.keys(localStorage).forEach(function (key) { if (key.indexOf("gu:") === 0) localStorage.removeItem(key); });
-    clearSessions(); writeStore(progressKey, progress); renderProgress(); renderCourses(); if (!studyView.hidden) renderStudy();
+    clearSessions(); writeStore(progressKey, progress); renderProgress(); if (!studyView.hidden) renderStudy();
   });
-  renderCourses(); renderProgress();
+  renderProgress();
+  if (semester.courses.length) openCourse(semester.courses[0]);
 }());

@@ -20,6 +20,7 @@ GU Anatomy & Physiology, GU History & Physical, Men's Health & Pharmacology, AKI
 
 ## Class schedule (front page)
 
+- Anna (2026-11-30): this repo has only one course, so there is no course list or hero: the site opens straight into the GU course, and the header has Lectures / Schedule buttons (`#nav-lectures`, `#nav-schedule`; schedule lives in `#schedule-view`).
 - Anna (2026-11-29) sent her Canvas calendar: build lectures in class order, and show the schedule on the front page. `data/schedule.js` (`window.GU_SCHEDULE.days`: date, items with time, title, who, kind, `lectures` ids) + `schedule.js` (Mon-Fri week grid inside `.workspace`, today highlighted, past days faded, "Next up" box, tapping a class opens its first lecture via `window.PasemOpenLecture`). Classes run Mon 11/30 to Tue 12/15; exam date not known yet. The validator checks schedule lecture ids.
 
 Built with Learn/Test/Apply/Recall: GU Anatomy & Physiology (10 objective blocks), GU History & Physical (7, one per objective), Men's Health & Pharmacology (10 sections grouping its 13 objectives). Lectures not yet built are placeholders: one objective per syllabus line, empty cards/test/apply. When building a lecture, the objectives may be regrouped into sections (pasem2 makes one section per objective block) since no progress is saved on empty objectives yet; once content exists, ids are progress keys.

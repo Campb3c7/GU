@@ -664,3 +664,6 @@ button.flash-topic{font:inherit;font-size:13px}
 .k-lecture{--k:#e8c27a}.k-async{--k:#8fb8de}.k-app{--k:#8fc6a3}.k-virtual{--k:#8fc6a3}.k-sim{--k:#b6a5e0}.k-exam{--k:#dc8e89}.k-due{--k:#e0a46a}
 @media(max-width:900px){.sch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.sch-grid{grid-template-columns:1fr}.sch-day{min-height:0}.sch-day.is-empty{display:none}.sch-next{width:100%}}
+/* GU: single course, top nav (Lectures / Schedule) */
+.top-nav{display:flex;gap:6px;margin-left:auto;margin-right:18px}.nav-btn{border:1px solid var(--border);background:var(--surface);color:var(--muted);padding:8px 14px;border-radius:10px;cursor:pointer;font-size:13px}.nav-btn:hover{color:var(--gold);border-color:var(--gold)}.nav-btn.active{border-color:var(--gold);color:var(--gold);background:var(--gold-dim)}#schedule-view{padding-top:36px}#study-view{padding-top:28px}
+@media(max-width:760px){.brand div span{display:none}.top-nav{margin-right:8px}.nav-btn{padding:7px 10px;font-size:12px}.reset-button{font-size:11px;max-width:64px;line-height:1.2}}
