@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* Checks every lecture file: unique objective ids, valid questions (4 choices, correct index in range), and that index.html loads each lecture file. */
+/* Checks every lecture file and data/schedule.js lecture links: unique objective ids, valid questions (4 choices, correct index in range), and that index.html loads each lecture file. */
 "use strict";
 const fs = require("fs");
 const path = require("path");
@@ -15,7 +15,8 @@ for (const l of window.GU_LECTURE_LIST) {
   if (!html.includes('src="' + file + '"')) errors.push("index.html does not load " + file);
   require(path.join(root, file));
   const objs = (window.GU_OBJECTIVES || {})[l.id];
-  if (!Array.isArray(objs) || !objs.length) { errors.push(l.id + ": no objectives"); continue; }
+  if (!Array.isArray(objs)) { errors.push(l.id + ": no objectives array"); continue; }
+  if (!objs.length) console.log("note: " + l.id + " has no objectives yet");
   const ids = new Set();
   objs.forEach((o) => {
     if (!/^[a-z0-9-]+$/.test(o.id)) errors.push(l.id + ": bad objective id " + o.id);
@@ -32,5 +33,12 @@ for (const l of window.GU_LECTURE_LIST) {
     }));
   });
 }
+require(path.join(root, "data/schedule.js"));
+const lectureIds = new Set(window.GU_LECTURE_LIST.map((l) => l.id));
+(window.GU_SCHEDULE.days || []).forEach((d) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(d.date)) errors.push("schedule: bad date " + d.date);
+  (d.items || []).forEach((it) => (it.lectures || []).forEach((id) => { if (!lectureIds.has(id)) errors.push("schedule " + d.date + ": unknown lecture " + id); }));
+});
+if (!html.includes('src="data/schedule.js"') || !html.includes('src="schedule.js"')) errors.push("index.html must load data/schedule.js and schedule.js");
 if (errors.length) { console.error(errors.join("\n")); process.exit(1); }
 console.log("OK: " + window.GU_LECTURE_LIST.length + " lectures, " + cards + " cards, " + questions + " questions.");

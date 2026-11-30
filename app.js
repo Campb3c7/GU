@@ -118,6 +118,14 @@
       grid.appendChild(card);
     });
   }
+  // The front-page schedule opens a lecture straight from its chip.
+  window.PasemOpenLecture = function (courseId, lectureId) {
+    var course = (semester.courses || []).find(function (item) { return item.id === courseId; });
+    if (!course) return;
+    var index = (course.lectures || []).findIndex(function (item) { return item.id === lectureId; });
+    clearSessions(); openCourse(course);
+    if (index > 0) { currentLecture = index; renderStudy(); }
+  };
   // Tools can open a course page through this.
   window.PasemOpenCourse = function (id) {
     var course = (semester.courses || []).find(function (item) { return item.id === id; });
@@ -141,7 +149,7 @@
     var lect = lectures[currentLecture];
     var hasContent = (lect.objectives || []).some(function (objective) { return (objective.cards || []).length || (objective.test || []).length || (objective.apply || []).length; });
     var modes = ["learn", "test", "apply", "recall"];
-    studyContent.innerHTML = '<div class="study-heading"><p class="eyebrow">' + escapeHtml(currentCourse.title) + '</p><h2>' + escapeHtml(lect.title) + '</h2><p>' + escapeHtml(lect.description || "") + '</p></div>' + (hasContent ? '' : '<p class="coming-soon">Study content for this lecture is coming soon. The objectives are listed below.</p>') + '<div id="lecture-intro-slot"></div><div class="lecture-tabs" role="tablist">' + lectures.map(function (item, index) {
+    studyContent.innerHTML = '<div class="study-heading"><p class="eyebrow">' + escapeHtml(currentCourse.title) + '</p><h2>' + escapeHtml(lect.title) + '</h2><p>' + escapeHtml(lect.description || "") + '</p></div>' + (hasContent ? '' : '<p class="coming-soon">Study content for this lecture is coming soon.' + ((lect.objectives || []).length ? ' The objectives are listed below.' : ' The syllabus lists no separate objectives for it yet.') + '</p>') + '<div id="lecture-intro-slot"></div><div class="lecture-tabs" role="tablist">' + lectures.map(function (item, index) {
       return '<button type="button" class="lecture-tab ' + (index === currentLecture ? "active" : "") + '" data-lecture="' + index + '">' + escapeHtml(item.title) + '</button>';
     }).join("") + '</div><div class="mode-tabs" role="tablist">' + modes.map(function (mode) {
       return '<button type="button" class="mode-tab ' + (mode === currentMode ? "active" : "") + '" data-mode="' + mode + '">' + mode.charAt(0).toUpperCase() + mode.slice(1) + '<span>' + modeCount(mode, lect) + '</span></button>';

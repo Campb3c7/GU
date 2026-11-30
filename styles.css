@@ -649,3 +649,18 @@ button.flash-topic{font:inherit;font-size:13px}
 @media(max-width:760px){.ac-launch strong{font-size:26px}.ac-key{flex-direction:column}}
 /* GU: note shown on a lecture that has no study content yet */
 .coming-soon{margin:0 0 16px;padding:12px 16px;border:1px dashed var(--border);border-radius:var(--radius);color:var(--muted);font-size:14px}
+/* GU front-page class schedule (schedule.js) */
+.schedule{margin:0 0 56px}.schedule .section-heading{align-items:flex-end;gap:16px;flex-wrap:wrap}
+.sch-next{background:var(--gold-dim);border:1px solid rgba(232,194,122,.45);border-radius:12px;padding:10px 14px;display:grid;gap:2px;min-width:220px}.sch-next span{font:500 10px "DM Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}.sch-next strong{font-size:16px}.sch-next small{color:var(--muted);font-size:12px}
+.sch-legend{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}.sch-key{font:500 11px "DM Mono",monospace;color:var(--muted);display:inline-flex;align-items:center;gap:6px}.sch-key::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--k)}
+.sch-week{margin:0 0 18px}.sch-week-label{font:500 11px "DM Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:0 0 8px}
+.sch-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.sch-day{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px;min-height:150px}
+.sch-day.is-today{border-color:var(--gold);box-shadow:0 0 0 1px rgba(232,194,122,.25),0 10px 30px rgba(232,194,122,.08)}.sch-day.is-past{opacity:.5}.sch-day.is-empty{background:transparent;border-style:dashed}
+.sch-date{display:flex;align-items:baseline;gap:6px}.sch-date span{font:500 11px "DM Mono",monospace;text-transform:uppercase;color:var(--muted)}.sch-date strong{font:700 24px "Playfair Display",serif;line-height:1}.sch-date em{font-style:normal;font-size:12px;color:var(--faint)}.sch-date i{margin-left:auto;font:500 10px "DM Mono",monospace;font-style:normal;text-transform:uppercase;color:#1a1916;background:var(--gold);border-radius:999px;padding:2px 8px}
+.sch-item{display:grid;gap:2px;text-align:left;color:var(--text);background:var(--surface-2);border:1px solid var(--border);border-left:3px solid var(--k);border-radius:9px;padding:7px 9px}button.sch-item{cursor:pointer;font:inherit}button.sch-item:hover{border-color:var(--k);transform:translateY(-1px)}
+.sch-time{display:flex;justify-content:space-between;gap:6px;font:500 10px "DM Mono",monospace;color:var(--muted)}.sch-time b{font-weight:500;color:var(--k)}.sch-item strong{font-size:13px;line-height:1.25}.sch-item small{font-size:11px;color:var(--faint);line-height:1.3}
+.sch-none{margin:auto 0;color:var(--faint);font-size:12px}.sch-foot{color:var(--faint);font-size:12px;margin:4px 0 0}
+.k-lecture{--k:#e8c27a}.k-async{--k:#8fb8de}.k-app{--k:#8fc6a3}.k-virtual{--k:#8fc6a3}.k-sim{--k:#b6a5e0}.k-exam{--k:#dc8e89}.k-due{--k:#e0a46a}
+@media(max-width:900px){.sch-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.sch-grid{grid-template-columns:1fr}.sch-day{min-height:0}.sch-day.is-empty{display:none}.sch-next{width:100%}}

@@ -9,8 +9,8 @@ window.GU_LECTURE_LIST = [
     "title": "GU History & Physical"
   },
   {
-    "id": "gu-procedures",
-    "title": "GU Procedures"
+    "id": "mens-health-pharm",
+    "title": "Men's Health & Pharmacology"
   },
   {
     "id": "aki",
@@ -21,16 +21,24 @@ window.GU_LECTURE_LIST = [
     "title": "Chronic Kidney Disease (CKD)"
   },
   {
-    "id": "urinary-tract",
-    "title": "Urinary Tract"
+    "id": "gu-malignancy",
+    "title": "GU Malignancy"
+  },
+  {
+    "id": "gu-procedures",
+    "title": "GU Procedures"
+  },
+  {
+    "id": "acid-base",
+    "title": "Acid-Base Disorders"
   },
   {
     "id": "glomerular-disorders",
     "title": "Glomerular Disorders"
   },
   {
-    "id": "acid-base",
-    "title": "Acid-Base Disorders"
+    "id": "urinary-tract",
+    "title": "GU Infections (Urinary Tract)"
   },
   {
     "id": "incontinence",
@@ -53,35 +61,31 @@ window.GU_LECTURE_LIST = [
     "title": "GU Emergencies"
   },
   {
-    "id": "electrolytes",
-    "title": "Electrolytes (K, Mg, Cl, Phos)"
-  },
-  {
     "id": "sodium-disorders",
     "title": "Sodium Disorders"
   },
   {
-    "id": "mens-health-pharm",
-    "title": "Men's Health & Pharmacology"
-  },
-  {
-    "id": "gu-malignancy",
-    "title": "GU Malignancy"
-  },
-  {
-    "id": "application-session",
-    "title": "Application Session"
+    "id": "kidney-stones",
+    "title": "Kidney Stones"
   },
   {
     "id": "central-line-sim",
     "title": "Central Line Simulation"
   },
   {
-    "id": "pearl-preventive-medicine",
-    "title": "PEARL: Preventive Medicine"
+    "id": "electrolytes",
+    "title": "Electrolytes (K, Mg, Cl, Phos)"
+  },
+  {
+    "id": "application-session",
+    "title": "Application Session"
   },
   {
     "id": "ddx-schema",
     "title": "DDx Schema"
+  },
+  {
+    "id": "pearl-preventive-medicine",
+    "title": "PEARL: Preventive Medicine"
   }
 ];
