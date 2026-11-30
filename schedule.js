@@ -5,7 +5,7 @@
   var data = window.GU_SCHEDULE;
   var host = document.getElementById("schedule");
   if (!data || !host) return;
-  var KIND = { lecture: "Lecture", async: "Asynch", exam: "Exam", sim: "Sim", app: "Application", due: "Due", virtual: "Virtual" };
+  var KIND = { lecture: "Lecture", async: "Asynch", exam: "Exam", sim: "Sim", app: "Application", due: "Due", virtual: "Virtual", study: "Study" };
   var DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
   var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -63,7 +63,7 @@
 
   var up = nextUp();
   var upHtml = up ? '<div class="sch-next"><span>Next up</span><strong>' + esc(up.item.title) + '</strong><small>' + DOW[parse(up.day.date).getDay()] + ' ' + MON[parse(up.day.date).getMonth()] + ' ' + parse(up.day.date).getDate() + ' · ' + esc(up.item.time) + (up.item.who ? ' · ' + esc(up.item.who) : "") + '</small></div>' : "";
-  var legend = ["lecture", "async", "app", "sim", "exam", "due"].map(function (k) { return '<span class="sch-key k-' + k + '">' + KIND[k] + '</span>'; }).join("");
+  var legend = ["lecture", "async", "app", "sim", "study", "exam", "due"].map(function (k) { return '<span class="sch-key k-' + k + '">' + KIND[k] + '</span>'; }).join("");
 
   host.innerHTML = '<div class="section-heading"><div><p class="eyebrow">PHAS 529 · Nov 30 – Dec 15</p><h2>Class schedule</h2></div>' + upHtml + '</div><div class="sch-legend">' + legend + '</div>' + weeks +
     '<p class="sch-foot">Tap a class to open its lecture. Lectures are built in this order.</p>';

@@ -2,7 +2,7 @@
   PHAS 529 class schedule (from Anna's Canvas calendar, 2026-11-29). Drives the front-page
   schedule graphic and the build order of lectures.
   Item: { time, title, who, kind, lectures: [lecture ids it covers], note }
-  kind: "lecture" | "async" (asynchronous) | "exam" | "sim" | "app" (application session) | "due" | "virtual"
+  kind: "lecture" | "async" (asynchronous) | "exam" | "sim" | "app" (application session) | "due" | "virtual" | "study" (study day)
 */
 window.GU_SCHEDULE = {
   course: "gu-nephrology",
@@ -59,6 +59,18 @@ window.GU_SCHEDULE = {
       { time: "12:30 PM", title: "Application: Infection & Stones", who: "Raaf", kind: "app", lectures: ["urinary-tract", "kidney-stones", "application-session"] },
       { time: "2:00 PM", title: "Application: Glomerular Disorders", who: "Perry", kind: "app", lectures: ["glomerular-disorders", "application-session"] },
       { time: "11:59 PM", title: "DDx Schema", kind: "due", lectures: ["ddx-schema"] }
+    ] },
+    { date: "2026-12-16", items: [
+      { time: "All day", title: "GU/Renal Study Day", kind: "study" }
+    ] },
+    { date: "2026-12-17", items: [
+      { time: "All day", title: "GU/Renal Study Day", kind: "study" },
+      { time: "11:59 PM", title: "Group Exam", kind: "due" },
+      { time: "11:59 PM", title: "Nephro Exam", kind: "due" },
+      { time: "11:59 PM", title: "Scholarship Cognitive 3", kind: "due" }
+    ] },
+    { date: "2026-12-18", items: [
+      { time: "10:00 AM", title: "GU/Renal Exam", kind: "exam" }
     ] }
   ]
 };
