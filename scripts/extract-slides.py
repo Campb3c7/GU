@@ -38,7 +38,7 @@ def extract(src, dst):
     for number, slide in enumerate(deck.slides, 1):
         out.append("\n## Slide %d\n" % number)
         for shape in slide.shapes: out += shape_lines(shape, deck)
-        if slide.has_notes_slide:
+        if slide.has_notes_slide and slide.notes_slide.notes_text_frame is not None:
             notes = slide.notes_slide.notes_text_frame.text.strip()
             if notes: out.append("\n> Notes: " + notes.replace("\n", "\n> "))
     with open(dst, "w") as handle: handle.write("\n".join(out) + "\n")
