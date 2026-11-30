@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0f0e0c">
+  <meta name="description" content="GU / Nephrology PA school study hub for learning, testing, and clinical application.">
+  <title>GU / Nephrology</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark">PA</span>
+      <div><strong>GU / Nephrology</strong><span>Study workspace</span></div>
+    </div>
+    <button class="reset-button" id="reset-progress" type="button">Reset progress</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">PA School · PHAS 529</p>
+      <h1>Study what matters.<br><em>Remember it when it counts.</em></h1>
+      <p class="hero-copy">Turn each lecture into focused learning cards, fast recall questions, and clinical application cases.</p>
+      <div class="semester-progress" aria-label="Course progress">
+        <div class="progress-copy"><span>Course progress</span><strong id="progress-label">0%</strong></div>
+        <div class="progress-track"><span id="progress-bar"></span></div>
+      </div>
+    </section>
+
+    <section class="workspace" aria-labelledby="courses-title">
+      <div class="section-heading">
+        <div><p class="eyebrow">Your curriculum</p><h2 id="courses-title">Courses</h2></div>
+        <span id="course-count" class="count-pill"></span>
+      </div>
+      <div id="course-grid" class="course-grid"></div>
+    </section>
+
+    <section id="study-view" class="study-view" hidden>
+      <button class="back-button" id="back-button" type="button">← All courses</button>
+      <!-- Course-specific tools go here as <div class="course-tools" data-course-tools="gu-nephrology" hidden>…</div> -->
+      <div id="study-content"></div>
+    </section>
+  </main>
+
+  <footer><span>GU / Nephrology</span><span>Progress saves on this device.</span></footer>
+
+  <script src="data/lectures-index.js"></script>
+  <script src="data/gu-anatomy-physiology.js"></script>
+  <script src="data/gu-history-physical.js"></script>
+  <script src="data/gu-procedures.js"></script>
+  <script src="data/aki.js"></script>
+  <script src="data/ckd.js"></script>
+  <script src="data/urinary-tract.js"></script>
+  <script src="data/glomerular-disorders.js"></script>
+  <script src="data/acid-base.js"></script>
+  <script src="data/incontinence.js"></script>
+  <script src="data/neurogenic-bladder.js"></script>
+  <script src="data/bph.js"></script>
+  <script src="data/chronic-urinary-retention.js"></script>
+  <script src="data/gu-emergencies.js"></script>
+  <script src="data/electrolytes.js"></script>
+  <script src="data/sodium-disorders.js"></script>
+  <script src="data/mens-health-pharm.js"></script>
+  <script src="data/gu-malignancy.js"></script>
+  <script src="data/application-session.js"></script>
+  <script src="data/central-line-sim.js"></script>
+  <script src="data/pearl-preventive-medicine.js"></script>
+  <script src="data/ddx-schema.js"></script>
+  <script src="data/semester.js"></script>
+  <script src="app.js"></script>
+  <script src="keyboard.js"></script>
+</body>
+</html>
