@@ -20,8 +20,10 @@ data.lectures.forEach((lec) => {
     lo.slides.forEach((s) => {
       if (s.n !== last + 1) err(lec.id + ": slide " + s.n + " out of order (after " + last + ")");
       last = s.n; seen.add(s.n);
-      const img = path.join(root, lec.img.replace("{nn}", String(s.n).padStart(2, "0")).replace("{nnn}", String(s.n).padStart(3, "0")));
-      if (!fs.existsSync(img)) err(lec.id + ": missing picture " + img);
+      if (lec.img) {
+        const img = path.join(root, lec.img.replace("{nn}", String(s.n).padStart(2, "0")).replace("{nnn}", String(s.n).padStart(3, "0")));
+        if (!fs.existsSync(img)) err(lec.id + ": missing picture " + img);
+      }
       if (!s.html && !(TEXT[lec.id] || {})[s.n] && !s.pic) err(lec.id + ": slide " + s.n + " has no text and no pic text");
       if (!s.title) err(lec.id + ": slide " + s.n + " has no title");
       s.q.forEach((q) => qs.push([q, "slide " + s.n]));

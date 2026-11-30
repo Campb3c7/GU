@@ -268,7 +268,7 @@
       '<div class="ss-card-top"><p class="card-number">Slide ' + s.n + '</p>' +
       (compact ? "" : '<button type="button" class="ss-star' + (p.tricky[s.key] ? " on" : "") + '" id="ss-star" title="Mark this slide as tricky">' + (p.tricky[s.key] ? "★ Tricky" : "☆ Mark tricky") + '</button>') + '</div>' +
       '<h3>' + esc(s.title) + '</h3>' +
-      '<a class="ss-img" href="' + esc(img(lec, s.n)) + '" target="_blank" rel="noopener"><img src="' + esc(img(lec, s.n)) + '" alt="Slide ' + s.n + ': ' + esc(s.title) + '" loading="lazy"></a>' +
+      (lec.img ? '<a class="ss-img" href="' + esc(img(lec, s.n)) + '" target="_blank" rel="noopener"><img src="' + esc(img(lec, s.n)) + '" alt="Slide ' + s.n + ': ' + esc(s.title) + '" loading="lazy"></a>' : "") +
       (txt ? '<div class="ss-text"><p class="eyebrow">On the slide</p>' + txt + '</div>' : s.pic ? "" : '<div class="ss-text"><p class="ss-none">Only a picture on this slide.</p></div>') +
       (s.pic ? '<div class="ss-text ss-pic"><p class="eyebrow">In the pictures</p>' + s.pic + '</div>' : "") +
       (s.why ? '<div class="ss-why"><p class="eyebrow">Why / background</p>' + s.why + '</div>' : "") +
