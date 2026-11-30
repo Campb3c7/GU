@@ -42,8 +42,20 @@
 
     <section id="study-view" class="study-view" hidden>
       <button class="back-button" id="back-button" type="button">← All courses</button>
-      <!-- Course-specific tools go here as <div class="course-tools" data-course-tools="gu-nephrology" hidden>…</div> -->
+      <div class="course-tools" data-course-tools="gu-nephrology" hidden>
+        <button class="tiers-launch ss-launch" id="gu-slides-launch" type="button">
+          <span class="tiers-launch-kicker">Slide by slide</span>
+          <strong>Slides + questions</strong>
+          <small>Each lecture LO by LO in slide order: the real slide with everything on it, 2-3 questions about it, a cumulative review after every LO, then a whole-deck Final test.</small>
+          <span class="tiers-launch-status" id="gu-slides-status"></span>
+        </button>
+      </div>
       <div id="study-content"></div>
+    </section>
+
+    <section id="gu-slides-view" class="walkthrough-view" hidden>
+      <button class="back-button" id="gu-slides-back" type="button">← GU / Nephrology</button>
+      <div id="gu-slides-content"></div>
     </section>
   </main>
 
@@ -74,6 +86,11 @@
   <script src="data/pearl-preventive-medicine.js"></script>
   <script src="data/semester.js"></script>
   <script src="app.js"></script>
+  <script src="data/slide-study.js"></script>
+  <script src="data/slide-text-gu-anatomy-physiology.js"></script>
+  <script src="data/slides-gu-anatomy-physiology.js"></script>
+  <script src="data/final-gu-anatomy-physiology.js"></script>
+  <script src="slides-study.js"></script>
   <script src="data/schedule.js"></script>
   <script src="schedule.js"></script>
   <script src="keyboard.js"></script>

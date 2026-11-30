@@ -22,7 +22,15 @@ GU Anatomy & Physiology, GU History & Physical, Men's Health & Pharmacology, AKI
 
 - Anna (2026-11-29) sent her Canvas calendar: build lectures in class order, and show the schedule on the front page. `data/schedule.js` (`window.GU_SCHEDULE.days`: date, items with time, title, who, kind, `lectures` ids) + `schedule.js` (Mon-Fri week grid inside `.workspace`, today highlighted, past days faded, "Next up" box, tapping a class opens its first lecture via `window.PasemOpenLecture`). Classes run Mon 11/30 to Tue 12/15; exam date not known yet. The validator checks schedule lecture ids.
 
-As of 2026-11-30 all are placeholders: one objective per syllabus line, empty cards/test/apply. When building a lecture, the objectives may be regrouped into sections (pasem2 makes one section per objective block) since no progress is saved on empty objectives yet; once content exists, ids are progress keys.
+GU Anatomy & Physiology is built (10 objective blocks, Learn/Test/Apply). Lectures not yet built are placeholders: one objective per syllabus line, empty cards/test/apply. When building a lecture, the objectives may be regrouped into sections (pasem2 makes one section per objective block) since no progress is saved on empty objectives yet; once content exists, ids are progress keys.
+
+## Slide by slide
+
+- Anna (2026-11-30) asked for pasem2's Cardio 3 "Slide by slide" section here too. Launch `#gu-slides-launch` (blue box in the `data-course-tools="gu-nephrology"` row), view `#gu-slides-view`. Engine `slides-study.js` (copied from pasem2; ids renamed `gu-slides-*`, progress `gu:slides:gu-nephrology:progress`).
+- Per lecture: `data/slide-text-<lecture>.js` (generated: `python3 scripts/extract-slides.py source-material` then `node scripts/build-slide-text.cjs <lecture>`; do not hand-edit), `data/slides-<lecture>.js` (`SlideStudy.lecture({...})`, LOs in slide order, every slide exactly once, `S(n, title, { pic, html, why, q })`, `Q(prompt, answer, [3 wrong], why)`), `data/final-<lecture>.js` (whole-deck Final test, `F(slide, ...)`, new questions, every LO). Load order in index.html: slide-study, then per lecture slide-text, slides, final, then `slides-study.js`.
+- Pictures `images/<prefix>-slides/slide-NNN.webp` (deck → PDF with soffice → pdftoppm 1280 px → webp q72). Decks live in `source-material/slides/<lecture>.pptx`. Anatomy slide 108 is a personal photo of children and is blanked.
+- Question ids `<lecture>|s<slide>|<i>`, `<lecture>|<lo>|r|<i>`, `<lecture>|final|<i>`: only append. Run `node scripts/validate-slide-study.cjs` after editing.
+- Built: GU Anatomy & Physiology (Palmer, 108 slides, 10 LO blocks, 60-question final).
 
 ## Content rules (same as pasem2)
 
