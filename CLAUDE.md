@@ -4,7 +4,7 @@ Static GitHub Pages study site for PHAS 529 Nephrology CMM, built as a copy of t
 
 ## Structure
 
-- `index.html`: page shell only; no course content. Loads `data/lectures-index.js`, each lecture file, `data/semester.js`, `app.js`, `data/schedule.js`, `schedule.js`, `keyboard.js`.
+- `index.html`: page shell only; no course content. Every local CSS/JS URL carries `?v=<stamp>` so phones don't mix a new page with cached old files (Anna saw a broken page 2026-11-30): bump the stamp on every change (`sed -i 's/?v=[0-9]*/?v='$(date +%Y%m%d%H%M)'/g' index.html`) and give new script tags one. Loads `data/lectures-index.js`, each lecture file, `data/semester.js`, `app.js`, `data/schedule.js`, `schedule.js`, `keyboard.js`.
 - `styles.css`: shared visual design (copied whole from pasem2, so pasem2 tools' CSS is already there).
 - `app.js`: Learn/Test/Apply/Recall behavior and local progress (keys start with `gu:`).
 - `keyboard.js`: A/B/C/D picks an answer, Space goes to the next question, H shows a hint. New quiz UIs register their Next button id in `NEXT_BUTTONS`.

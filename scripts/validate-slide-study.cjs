@@ -4,7 +4,7 @@
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const root = path.join(__dirname, "..");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
-const files = [...html.matchAll(/<script src="(data\/(?:slide-study|slide-text-[^"]+|slides-[^"]+|final-[^"]+|apply-[^"]+)\.js)"><\/script>/g)].map((m) => m[1]);
+const files = [...html.matchAll(/<script src="(data\/(?:slide-study|slide-text-[^"]+|slides-[^"]+|final-[^"]+|apply-[^"]+)\.js)(?:\?v=[^"]*)?"><\/script>/g)].map((m) => m[1]);
 const ctx = { window: {} }; ctx.window.window = ctx.window; vm.createContext(ctx);
 files.forEach((f) => { vm.runInContext(fs.readFileSync(path.join(root, f), "utf8").replace(/SlideStudy\./g, "window.SlideStudy."), ctx, { filename: f }); });
 const data = ctx.window.SLIDE_STUDY, TEXT = ctx.window.SLIDE_TEXT || {};
