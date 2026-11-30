@@ -1,0 +1,71 @@
+/* GU History & Physical Final test: one whole-deck test, new questions (not repeats of the slide questions),
+   each tied to the slide it tests, every LO covered. F(slide, prompt, answer, [3 wrong], why).
+   Ids "gu-history-physical|final|<i>": only append. */
+(function () {
+  "use strict";
+  var F = SlideStudy.F;
+  SlideStudy.final("gu-history-physical", [
+    /* LO 1: anatomy */
+    F(3, "Why are the upper poles of the kidneys hard to examine?", "They are protected by the ribs superiorly", ["They lie in front of the liver", "They sit inside the pelvis", "They are covered by the bladder"], "The slide says the upper poles are protected by the ribs."),
+    F(7, "The urethral meatus is the tip of the urethra within which structure?", "Corpus spongiosum", ["Corpus cavernosum", "Prepuce", "Tunica albuginea"], "The corpus spongiosum contains the urethra, whose tip is the meatus."),
+    F(7, "The corpus spongiosum extends between which two points?", "From the bulb of the penis to the glans/corona", ["From the pubic symphysis to the scrotum", "From the prostate to the testis", "From the bladder to the bulb only"], "The slide says it runs from the bulb to the glans and corona."),
+    F(8, "Which layer directly covers the testis itself as its capsule?", "Tunica albuginea", ["Tunica dartos", "Scrotal skin", "Cremaster fascia"], "The slide says the testes are covered by tunica albuginea."),
+    F(9, "Which part of the prostate points down toward the urogenital diaphragm?", "The apex", ["The base", "The median sulcus", "The seminal vesicle"], "The pointed apex rests on the urogenital diaphragm fascia."),
+    F(12, "The inguinal canal lies in what relation to the inguinal ligament?", "Medial to and parallel to it", ["Below and perpendicular to it", "Lateral to the ASIS", "Inside the femoral canal"], "The slide says the canal runs medial to and parallel to the ligament."),
+    F(13, "On the groin drawing, which opening is lateral, near the midpoint of the ligament?", "Internal inguinal ring", ["External inguinal ring", "Femoral canal", "Pubic tubercle"], "The internal ring is the lateral, deep opening of the canal."),
+    /* LO 2: history */
+    F(17, "A patient feels pain deep in the perineum and rectum with urinary symptoms. Which organ does the deck point to?", "Prostate", ["Kidney", "Bladder dome", "Testis"], "Prostatic pain is often felt in the perineum and rectum."),
+    F(18, "Which symptom describes a decrease in urine volume?", "Oliguria", ["Polyuria", "Nocturia", "Urgency"], "Oliguria is a decrease in urine volume."),
+    F(19, "A woman has dysuria, urgency and frequency. Which cause is on the deck's list for these symptoms?", "Cystitis", ["Diabetes insipidus", "Dehydration", "Peyronie disease"], "Dysuria, frequency and urgency may indicate cystitis, urethritis, stones, tumors and more."),
+    F(21, "A man has sudden severe colicky pain from the flank to the groin. What causes this kind of pain?", "Sudden distention of the ureter and renal pelvis", ["Slow stretch of the renal capsule", "Bladder wall inflammation", "Prostate swelling"], "Ureteral colic comes from sudden ureteral and renal pelvis distention."),
+    F(24, "A man has a nonhealing ulcer on the glans for three months. Which diagnosis must be considered?", "Penile carcinoma", ["Smegma", "Balanoposthitis only", "Phimosis"], "Nonhealing lesions may indicate penile carcinoma."),
+    F(30, "Which is on the deck's list of causes of scrotal swelling?", "Varicocele", ["Phimosis", "Hypospadias", "Pruritus ani"], "Scrotal swelling may indicate orchitis, hydrocele, varicocele, edema or cancer."),
+    F(33, "A man with urethritis also has conjunctivitis and knee pain. Why does the deck tell you to ask about these?", "STIs can cause associated symptoms beyond the genitals", ["They rule out an STI", "They point to kidney stones", "They only matter in women"], "The deck lists conjunctivitis and joint pain among STI-associated symptoms."),
+    F(35, "A 58-year-old asks about prostate cancer screening. What does the deck say?", "Individualized PSA screening for men 50-69, depending on risk", ["Yearly DRE is mandatory", "No screening exists for prostate cancer", "PSA every 6 months from age 40"], "USPSTF recommends individualized PSA screening for men 50-69."),
+    F(36, "A sexually active man who has sex with men asks how often to test for STIs. What is the answer?", "At least once a year, or more often", ["Once in a lifetime", "Only if he has symptoms", "Every 10 years"], "MSM should have STI testing at least annually."),
+    F(37, "Which counseling item belongs in safe sex practices on the deck?", "STI testing with new or multiple partners", ["Daily PSA tests", "Avoiding all vaccines", "Annual cystoscopy"], "The deck lists condoms, testing with new partners, vaccines and consent."),
+    /* LO 3: positioning and anxiety */
+    F(39, "Who should accompany you during a GU exam, per the deck?", "An assistant or chaperone", ["The patient's partner only", "No one, for privacy", "A second student who examines too"], "The deck says request an assistant or chaperone."),
+    F(40, "Where should the examiner sit for a standing hernia and varicocele exam?", "On a stool in front of the patient", ["Behind the patient", "On the exam table", "Beside the patient's head"], "You sit on a stool while the patient stands."),
+    F(41, "What is the penlight used for in the GU exam?", "Inspection and transillumination", ["Lubrication for the DRE", "Testing the cremasteric reflex", "Guaiac testing"], "A light helps inspection and transilluminating the scrotum (standard teaching)."),
+    F(42, "Put the male exam in the deck's order. Which comes right after palpating the penis and scrotum?", "Special techniques: transillumination, cremasteric reflex, hernia exam", ["The DRE", "Inspection of the penis", "Inspection of the anorectal region"], "Special techniques come after palpation and before the anorectal exam."),
+    /* LO 4: penis and scrotum */
+    F(43, "Where on the penis should you inspect for excoriations or inflammation?", "Ventral and dorsal surfaces and the base, lifting the penis when needed", ["Only the glans", "Only the dorsal surface", "Only the meatus"], "The slide says inspect ventral, dorsal and base, lifting when necessary."),
+    F(46, "Inflammation of the glans alone is called:", "Balanitis", ["Balanoposthitis", "Phimosis", "Priapism"], "Balanitis is inflammation of the glans."),
+    F(48, "Purulent, cloudy or yellow urethral discharge sometimes signals:", "Gonococcal urethritis", ["Nongonococcal urethritis", "Hypospadias", "Peyronie disease"], "Purulent yellow discharge sometimes signals gonococcal urethritis."),
+    F(51, "Which is a common scrotal swelling listed on the deck?", "Hydrocele", ["Peyronie plaque", "Phimosis", "Sentinel tag"], "Hydrocele is among the common scrotal swellings."),
+    F(56, "Where do urethral strictures most commonly occur?", "In the proximal urethra", ["At the meatus only", "In the corpora cavernosa", "In the bladder neck only"], "The slide says strictures most often occur in the proximal urethra."),
+    F(58, "With the one-handed technique, what holds the testis and epididymis?", "Thumb and first two fingers", ["The flat palm", "Two hands at both poles", "A light source behind them"], "The one-handed technique uses thumb and first two fingers."),
+    F(60, "Which feature of the testes is part of the normal exam?", "Descended, symmetric and nontender", ["Hard and fixed", "Absent on one side", "Very tender with light pressure"], "Normal testes are firm, descended, symmetric, nontender and without masses."),
+    F(61, "Which is a cord finding you palpate for along the spermatic cord?", "Bogginess", ["Crepitus", "Fluid wave", "Bruit"], "The slide says palpate for tenderness, bogginess and nodules."),
+    F(63, "A 70-year-old has an acutely tender, swollen scrotal mass that cannot be reduced and he is vomiting. Which cause from the deck fits?", "Strangulated inguinal hernia", ["Hydrocele of the cord", "Epidermoid cyst", "Painless testicular nodule"], "Strangulated hernia is on the list of tender scrotal swellings."),
+    /* LO 5a: transillumination and cremasteric reflex */
+    F(64, "What light source does the deck suggest for transillumination?", "A capped otoscope", ["A wood lamp", "Room light", "A reflex hammer light"], "The slide suggests a strong light such as a capped otoscope."),
+    F(64, "Transillumination tells you whether a scrotal mass is:", "Cystic or solid", ["Tender or nontender", "Bilateral or unilateral", "Reducible or not"], "Light passing through means cystic and blocked light means solid."),
+    F(66, "Which part of the thigh do you stroke for the cremasteric reflex?", "The medial aspect", ["The lateral aspect", "The posterior aspect", "The patellar tendon"], "Stroke the medial thigh."),
+    /* LO 6: hernias */
+    F(69, "During hernia inspection, what are you looking for?", "Bulging areas and asymmetry", ["Discharge from the meatus", "A red glow", "Rectal masses"], "Inspect the inguinal regions and genitalia for bulges and asymmetry."),
+    F(71, "During the inguinal hernia exam, which finger do you use?", "The tip of your dominant index finger", ["Your thumb", "Two fingers together", "Your little finger"], "The slide says use the tip of your dominant index finger."),
+    F(73, "During the direct hernia exam, what do you follow up to the inguinal ligament?", "The spermatic cord", ["The femoral artery", "The ASIS", "The inguinal lymph nodes"], "Follow the spermatic cord upward to the ligament."),
+    F(74, "For the indirect hernia exam, in which direction do you palpate along the inguinal canal?", "Obliquely toward the internal inguinal ring", ["Straight down into the thigh", "Medially toward the pubic symphysis", "Laterally toward the ASIS outside the canal"], "Palpate obliquely along the canal toward the internal ring."),
+    F(76, "Where do you place your fingers for the femoral hernia exam?", "On the anterior thigh medial to the femoral canal region", ["On the scrotum at the external ring", "Above the inguinal ligament", "On the buttock"], "The slide says place fingers on the anterior thigh in the region medial to the femoral canal."),
+    F(78, "What position do you use to sort out a scrotal mass that may be a hernia?", "Have the patient lie down", ["Have the patient stand and cough", "Left lateral position", "Lithotomy"], "Lying down lets a hernia return to the abdomen."),
+    /* LO 4b-5b: anorectal, DRE, guaiac */
+    F(79, "What do you do with your hands after positioning and draping for anorectal inspection?", "Glove and spread the buttocks apart", ["Lubricate and enter immediately", "Palpate the inguinal canal", "Stroke the medial thigh"], "Glove your hands and spread the buttocks."),
+    F(80, "Which finding should you look for at the anus and rectum on inspection?", "External lesions, masses or skin breakdown", ["A red glow", "Meatal discharge", "Cremasteric movement"], "Inspect the anus for external lesions, masses and skin breakdown."),
+    F(82, "Which lesion on the deck's list is caused by HPV around the anus?", "Anal condylomas", ["Anal fissure", "Perianal abscess", "Pruritus ani"], "Anal condylomas are warts caused by HPV (standard teaching)."),
+    F(84, "During the DRE you palpate circumferentially for what?", "Masses, tenderness or breaks in the mucosa", ["Pulses", "Hernias", "The cremasteric reflex"], "Palpate circumferentially for masses, tenderness or mucosal breaks."),
+    F(87, "When you ask the patient to squeeze on DRE, what is the normal response?", "The sphincter closes snugly around your finger", ["No change in tone", "The sphincter relaxes completely", "Pain and spasm"], "Normally the sphincter closes snugly around the finger."),
+    F(89, "Which features of the prostate should you note on DRE?", "Size, shape, symmetry, mobility, consistency, nodules and tenderness", ["Color, smell and pulse", "Only the PSA", "Only tenderness"], "The slide lists size, shape, symmetry, mobility, consistency, nodules and tenderness."),
+    F(90, "What do you do right after withdrawing your finger from the rectum?", "Wipe the anal area or give the patient tissue", ["Repeat the exam immediately", "Retract the foreskin", "Transilluminate the scrotum"], "Withdraw gently and wipe or give the patient tissue."),
+    F(92, "Why is a guaiac test done with the DRE?", "To detect occult blood in the stool", ["To test sphincter tone", "To check PSA", "To culture bacteria"], "Guaiac detects occult fecal blood."),
+    F(93, "Which can the lithotomy rectal exam help you feel in a woman?", "A cancer high in the rectum", ["The prostate", "The femoral canal", "The cremaster muscle"], "Lithotomy allows palpating a high rectal cancer."),
+    F(94, "A firm round structure felt through the anterior rectal wall in a woman might be:", "The cervix", ["The prostate", "A testicular tumor", "A direct hernia"], "The cervix can be felt through the anterior rectal wall."),
+    /* LO 7: documentation */
+    F(96, "Which item is part of the normal male genitalia template?", "Epididymis is nontender", ["Rectal vault without masses", "Median sulcus palpable", "Stool brown"], "Nontender epididymis belongs to the male genitalia template."),
+    F(97, "In the abnormal male genitalia note, how is the right testicle described?", "Smooth", ["Absent", "Enlarged and tender", "Nodular"], "The note says the right testicle is smooth with the nodule on the left."),
+    F(98, "Which order does the normal anorectal note follow?", "Perirectal area, sphincter tone, rectal vault, prostate, stool", ["Stool, prostate, vault, sphincter", "Prostate, testes, hernias", "Hernias, perirectal area, stool"], "The note follows the order of the exam."),
+    F(99, "In the abnormal note where the exam was not possible, what was still documented?", "No ulcerations, warts or discharge", ["Prostate smooth", "Rectal vault without masses", "Stool brown"], "The note records what could be seen: no ulcerations, warts or discharge."),
+    F(100, "In the abnormal prostate note, what is said about the median sulcus?", "Obscured", ["Palpable", "Deepened", "Not examined"], "The note says the median sulcus is obscured.")
+  ]);
+})();
