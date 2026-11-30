@@ -1,0 +1,106 @@
+/* Electrolytes Final test: one whole-deck test, new questions (not repeats of the slide questions),
+   each tied to the slide it tests, every LO covered. Drugs named by generic AND brand.
+   F(slide, prompt, answer, [3 wrong], why). Ids "electrolytes|final|<i>": only append. */
+(function () {
+  "use strict";
+  var F = SlideStudy.F;
+
+  SlideStudy.final("electrolytes", [
+    // Basics
+    F(13, "Which pair are the major intracellular cations?", "Potassium and magnesium", ["Sodium and calcium", "Sodium and potassium", "Calcium and magnesium"], "K and Mg are the main cations inside cells."),
+    F(13, "Interstitial fluid makes up what fraction of the ECF?", "4/5", ["1/5", "1/3", "2/3"], "Interstitial fluid is the larger part of the ECF."),
+    F(16, "A clinician wants Na, K, Cl, CO2, BUN, creatinine and glucose; which panel is that?", "Basic metabolic panel", ["Complete metabolic panel", "Renal function panel with Mg", "Hepatic panel"], "These seven are the BMP."),
+    F(18, "Which urine test is more accurate for electrolyte excretion?", "24-hour urine", ["Spot urine", "Urinalysis dipstick", "Urine culture"], "A full day's collection avoids spot-sample swings."),
+    F(20, "A slow fall in sodium over weeks causes fewer symptoms than a fast fall over hours; why?", "Slow changes are better tolerated", ["Slow changes are always more severe", "Fast changes don't cause symptoms", "The lab value is different"], "The rate of change drives the symptoms."),
+    F(19, "Which can cause a LOW serum electrolyte level?", "Shift of the ion into cells", ["Relative fluid loss", "Excess intake", "Shift out of cells"], "A shift into cells lowers the serum value."),
+    // Potassium generalities
+    F(22, "About what percent of total body potassium is intracellular?", "98%", ["60%", "85%", "50%"], "Almost all potassium sits inside cells."),
+    F(24, "Up to how much potassium can healthy kidneys excrete per day?", "6 mEq/kg/day", ["0.6 mEq/kg/day", "60 mEq/kg/day", "1 mEq/kg/day"], "This high capacity protects against high intake."),
+    F(26, "Under aldosterone, which ion is kept and which is wasted?", "Sodium kept, potassium wasted", ["Potassium kept, sodium wasted", "Both kept", "Both wasted"], "Aldosterone trades K out for Na in."),
+    F(28, "Which role belongs to the sodium-potassium flux?", "Generating the potential for nerve impulses", ["Building bone mineral", "Carrying oxygen", "Forming gastric acid"], "The Na-K gradient is the basis of nerve and muscle electrical activity."),
+    // Hypokalemia
+    F(33, "Which catecholamine drug shifts potassium into cells?", "Epinephrine", ["Propranolol", "Spironolactone", "Heparin"], "Catecholamines speed the Na-K pump."),
+    F(37, "Which antifungal causes hypokalemia by depleting magnesium?", "Amphotericin B (AmBisome)", ["Fluconazole (Diflucan)", "Nystatin (Mycostatin)", "Terbinafine (Lamisil)"], "Amphotericin B is on the Mg-depleting drug list."),
+    F(37, "Which mineralocorticoid drug causes hypokalemia?", "Fludrocortisone (Florinef)", ["Spironolactone (Aldactone)", "Lisinopril (Zestril)", "Heparin"], "Fludrocortisone acts like aldosterone and wastes K."),
+    F(38, "Which syndrome is high cortisol causing renal potassium loss?", "Cushing syndrome", ["Conn syndrome", "Liddle syndrome", "Gitelman syndrome"], "Cortisol excess has mineralocorticoid effects."),
+    F(38, "Which two genetic syndromes causing hypokalemia are autosomal recessive?", "Gitelman and Bartter", ["Liddle and Bartter", "Liddle and Gitelman", "Conn and Cushing"], "Liddle is the dominant one."),
+    F(40, "K is 2.2 and the patient is confused; which other finding is expected at this level?", "Hyporeflexia", ["Hyperreflexia", "Peaked T waves", "Tetany"], "Below 2.5, reflexes fall and muscle breaks down."),
+    F(41, "Which interval may lengthen in hypokalemia?", "QT interval", ["PR interval only", "RR interval only", "PR shortens"], "Low K prolongs the QT."),
+    F(43, "Which tests are part of the hypokalemia supplemental workup?", "Urine K, acid-base status, serum Mg and ECG", ["Lipase, troponin and CBC", "TSH and cortisol only", "CT of the abdomen"], "These find the cause and complications."),
+    F(46, "Serum K is 3.1; how much oral KCl (Klor-Con) brings it to about 3.5?", "40 mEq", ["10 mEq", "20 mEq", "80 mEq"], "Each 10 mEq raises K about 0.1, so 0.4 needs 40 mEq."),
+    F(47, "K is 2.8 and the IV KCl is running; when do you switch to oral?", "When K is above 3.0 and symptoms have resolved", ["When K reaches 5.0", "After the first 10 mEq", "Never, keep IV until discharge"], "Then the mild-moderate oral regimen takes over."),
+    F(47, "Which piece of equipment is required for IV potassium?", "An infusion pump", ["A pressure bag", "A gravity drip only", "A syringe for IV push"], "The pump prevents an accidental rapid bolus."),
+    // Hyperkalemia
+    F(52, "Why can prolonged storage of a blood sample raise potassium?", "Cells deteriorate and leak potassium", ["Potassium evaporates", "Glucose rises in the tube", "Bacteria make potassium"], "Old samples give a spurious high K."),
+    F(53, "Which cardiac drug can shift potassium out of cells?", "Digoxin (Lanoxin)", ["Amiodarone (Cordarone)", "Diltiazem (Cardizem)", "Atorvastatin (Lipitor)"], "Digitalis blocks the Na-K pump."),
+    F(54, "A patient takes several potassium supplements for leg cramps; which category of cause is this?", "High potassium load", ["Pseudohyperkalemia", "Shift out of cells", "Decreased excretion"], "Self-treating cramps adds a potassium load."),
+    F(55, "Which anticoagulant used chronically can raise potassium?", "Heparin", ["Warfarin (Coumadin)", "Apixaban (Eliquis)", "Aspirin"], "Chronic heparin causes hypoaldosteronism."),
+    F(55, "Which pain medication class raises potassium?", "NSAIDs such as ibuprofen (Motrin)", ["Opioids", "Acetaminophen (Tylenol)", "Gabapentin (Neurontin)"], "NSAIDs reduce renin and aldosterone."),
+    F(57, "Which rhythm follows a sine-wave pattern in untreated hyperkalemia?", "Ventricular fibrillation then asystole", ["Atrial flutter", "Sinus tachycardia", "First-degree block only"], "The ladder ends in VF and asystole."),
+    F(59, "K is 6.0, no symptoms, normal ECG, no expected rise; classify it.", "Mild to moderate", ["Severe", "Critical", "Pseudohyperkalemia by definition"], "5.5-6.5 without danger signs is mild to moderate."),
+    F(60, "Calcium chloride 10% is given at what dose?", "10 mL over 10 minutes", ["30 mL over 10 minutes", "100 mL over 1 hour", "1 mL push"], "Calcium chloride is stronger, so the volume is smaller."),
+    F(61, "What is the insulin infusion option in the deck?", "10 units regular insulin in 500 mL D10 over 60 minutes", ["100 units in 50 mL NS over 5 minutes", "1 unit/kg subcutaneous", "10 units glargine (Lantus)"], "Regular insulin with dextrose shifts K into cells."),
+    F(61, "One amp of D50 contains how much glucose?", "25 g", ["5 g", "50 g", "10 g"], "50 mL of 50% dextrose is 25 g."),
+    F(62, "What IV furosemide (Lasix) dose is used to remove potassium?", "40-160 mg", ["5-10 mg", "500 mg", "1 g"], "The deck gives 40-160 mg IV."),
+    F(62, "How does patiromer (Veltassa) lower potassium?", "Exchanges potassium for other cations in the gut", ["Shifts potassium into cells", "Stabilizes the cardiac membrane", "Blocks aldosterone"], "It binds K in the GI tract."),
+    F(64, "A dialysis patient will be NPO before surgery; what prevents hyperkalemia?", "IV dextrose", ["IV potassium chloride", "Oral potassium bicarbonate", "Stopping all IV fluids"], "Dextrose keeps insulin up and K inside cells."),
+    // Magnesium generalities
+    F(67, "What is the average daily magnesium intake?", "360 mg", ["36 mg", "1600 mg", "3 g"], "The deck gives 360 mg per day."),
+    F(68, "Why does a low magnesium persist in the blood?", "Bone stores take weeks to refill the ECF", ["The kidney cannot reabsorb Mg", "Mg is destroyed in the liver", "PTH lowers Mg"], "Mg doesn't move readily out of bone."),
+    F(69, "Magnesium assists which blood function?", "Coagulation and platelet aggregation", ["Oxygen transport", "Antibody production", "Red cell production"], "Mg is a cofactor in clotting."),
+    F(70, "How much magnesium do the kidneys normally excrete daily?", "About 120 mg", ["About 12 mg", "About 1200 mg", "About 360 mg"], "The deck gives about 120 mg per day."),
+    // Hypomagnesemia
+    F(73, "Which alcohol-related problem contributes to hypomagnesemia?", "Steatorrhea from pancreatitis", ["Polycythemia", "Hypercalcemia", "Hyperkalemia"], "Fat malabsorption loses Mg in stool."),
+    F(75, "Which antibiotic class causes hypomagnesemia?", "Aminoglycosides such as gentamicin", ["Penicillins", "Macrolides", "Tetracyclines"], "Aminoglycosides cause renal Mg wasting."),
+    F(76, "Low magnesium leads to low vitamin D through which hormone?", "PTH", ["Aldosterone", "Insulin", "Calcitonin"], "Without PTH action, calcitriol isn't made."),
+    F(78, "Which cardiac effect besides arrhythmia fits hypomagnesemia?", "Coronary spasm", ["Pericarditis", "Valve calcification", "Heart block from high Mg"], "The deck lists arrhythmias and coronary spasms."),
+    F(81, "Which oral magnesium is NOT one of the deck's products?", "Magnesium citrate laxative", ["Slo-Mag", "Mag-Delay", "Magnesium oxide"], "Mg citrate is a laxative that can cause high Mg."),
+    F(82, "Which finding makes hypomagnesemia an ER or admission case?", "Tetany, arrhythmia or seizures", ["Mild fatigue only", "Mg of 1.3 with no symptoms", "Chronic PPI use"], "Symptomatic or severe cases need monitoring."),
+    F(83, "Magnesium infusions continue until serum Mg is above what level?", "0.8 mEq/L", ["2.5 mEq/L", "4 mEq/L", "1.5 mEq/L"], "The deck repeats the infusion until above 0.8."),
+    F(85, "Which diuretic could help a patient with renal Mg wasting keep magnesium?", "Amiloride (Midamor)", ["Furosemide (Lasix)", "Hydrochlorothiazide (Microzide)", "Acetazolamide (Diamox)"], "K-sparing diuretics increase Mg reabsorption."),
+    // Hypermagnesemia
+    F(89, "Rectal magnesium sulfate can raise plasma Mg as high as what?", "6-16 mEq/L", ["2-3 mEq/L", "1.5-2.5 mEq/L", "30-40 mEq/L"], "Large enemas give very high levels."),
+    F(89, "Magnesium citrate raises Mg more in patients with which condition?", "GI disease such as ulcer or colitis", ["Hypertension", "Asthma", "Hypothyroidism"], "Inflamed gut absorbs more magnesium."),
+    F(90, "How does high magnesium cause hypocalcemia?", "It inhibits PTH secretion", ["It increases calcitonin", "It binds calcium in plasma", "It increases urinary calcium"], "Both high and low Mg disturb PTH."),
+    F(91, "Which symptom appears first as magnesium climbs past 4?", "Nausea and flushing", ["Apnea", "Complete heart block", "Flaccid quadriplegia"], "The 4-6 range brings mild symptoms."),
+    F(92, "Mg is 7; which ECG change is expected?", "Prolonged QT interval", ["U waves", "Peaked T waves", "Shortened PR"], "High Mg lengthens PR, QRS and QT."),
+    F(95, "How much IV elemental calcium is given for severe hypermagnesemia with GFR below 15?", "100-200 mg over 5-10 minutes", ["1-2 g over 2 minutes", "10 g over 1 hour", "None, only dialysis"], "Calcium bridges until dialysis."),
+    // Chloride
+    F(98, "Chloride is the major anion of which compartment?", "Extracellular fluid", ["Intracellular fluid", "Bone", "Red cells"], "Chloride pairs with sodium outside cells."),
+    F(99, "Chloride is reabsorbed in proportion to what?", "Sodium and water", ["Potassium only", "Phosphate", "Glucose"], "Cl follows Na and water in the proximal tubule."),
+    F(100, "Which causes a high serum chloride without extra chloride?", "Loss of fluid from the ECF", ["Addition of fluid", "Diuretic use", "Vomiting"], "Losing water concentrates chloride."),
+    F(103, "Burns cause hypochloremia by which route?", "Extrarenal loss", ["Renal salt wasting", "Dilution", "Genetic defect"], "Burns lose fluid through the skin."),
+    F(104, "Adrenal insufficiency causes hypochloremia by which mechanism?", "Salt-losing nephropathy", ["GI loss", "Excess saline", "Metabolic alkalosis"], "Without aldosterone the kidney wastes salt."),
+    F(106, "Which psychiatric drug class is linked to dilutional hypochloremia?", "Tricyclic antidepressants", ["Benzodiazepines", "Stimulants", "Lithium"], "Tricyclics are on the deck's list."),
+    F(107, "Which respiratory state is linked to hypochloremia?", "Compensated respiratory acidosis", ["Acute respiratory alkalosis", "Normal ventilation", "Hyperventilation"], "Retained bicarbonate in chronic CO2 retention lowers chloride."),
+    F(108, "Which hormone drug is on the hypochloremia list?", "ACTH", ["Insulin", "Levothyroxine (Synthroid)", "Estrogen"], "ACTH and corticosteroids lower chloride."),
+    F(111, "What is the maximum IV KCl rate given for chloride replacement?", "20 mEq per hour", ["40 mEq per hour", "5 mEq per hour", "100 mEq per hour"], "The deck gives KCl 20 mEq/h IV."),
+    F(113, "Hyperchloremia usually accompanies which sodium disorder?", "Hypernatremia", ["Hyponatremia", "Normal sodium always", "SIADH"], "High chloride follows high sodium."),
+    // Phosphate
+    F(117, "What share of ECF phosphate is bound to proteins?", "About 10%", ["About 50%", "About 85%", "About 1%"], "30-40% is bound to Na, Ca and Mg."),
+    F(118, "What share of dietary phosphate is absorbed?", "70-90%", ["About 33%", "10-20%", "100%"], "Most phosphate is absorbed in the small intestine."),
+    F(119, "Phosphate is a component of which molecule?", "Nucleic acids (DNA and RNA)", ["Hemoglobin's iron", "Cholesterol", "Bile salts"], "Phosphate forms the DNA backbone."),
+    F(123, "FGF23 blocks the conversion of calcidiol to what?", "Calcitriol", ["Cholecalciferol", "Calcitonin", "PTH"], "Less calcitriol means less phosphate absorption."),
+    F(126, "Where does glycolysis mainly occur?", "Liver and skeletal muscle", ["Bone and teeth", "Kidney and bladder", "Lungs and skin"], "These tissues pull phosphate in to make ATP."),
+    F(127, "Which hormone besides insulin can lower phosphate during treatment?", "Glucagon", ["PTH", "Aldosterone", "ADH"], "Insulin, glucose, glucagon and epinephrine all speed glycolysis."),
+    F(128, "Which calcimimetic drug can trigger hungry bone syndrome?", "Cinacalcet (Sensipar)", ["Calcitriol (Rocaltrol)", "Alendronate (Fosamax)", "Sevelamer (Renvela)"], "Cinacalcet lowers PTH and bone soaks up minerals."),
+    F(129, "Chronic phosphate intake below what amount eventually causes hypophosphatemia?", "100 mg per day", ["1000 mg per day", "500 mg per day", "1600 mg per day"], "Very low intake over time overwhelms renal saving."),
+    F(133, "Which IV drug can cause renal phosphate wasting?", "IV iron", ["IV calcium", "IV magnesium", "IV potassium"], "IV iron is listed with chemotherapy and osmotic diuresis."),
+    F(135, "Which smooth muscle problems appear in severe hypophosphatemia?", "Ileus and dysphagia", ["Hypertension and tachycardia", "Diarrhea and polyuria", "Bronchospasm"], "Low ATP weakens gut smooth muscle."),
+    F(136, "Low platelet function in hypophosphatemia shows as what?", "Petechial hemorrhages", ["Clots in the legs", "Purple striae", "Spider angiomas"], "Platelet dysfunction causes petechiae."),
+    F(138, "A spot urine phosphate of 8% in hypophosphatemia means what?", "Renal wasting", ["Appropriate renal saving", "GI loss", "Refeeding"], "5% or more on a spot urine is renal wasting."),
+    F(141, "250 mmol three times a day equals what total oral phosphate dose?", "750 mmol", ["250 mmol", "1000 mmol", "500 mmol"], "Three doses of 250 make 750."),
+    F(142, "Severe hypophosphatemia is treated with which IV product?", "Sodium phosphate", ["Calcium phosphate", "Magnesium sulfate", "Potassium chloride"], "IV sodium phosphate is indicated below 1.0."),
+    F(144, "Hypophosphatemia from chronic malabsorption should be referred to whom?", "Gastroenterology", ["Endocrinology", "Nephrology", "Neurology"], "GI causes go to GI."),
+    F(148, "Which pituitary disease raises phosphate?", "Acromegaly", ["Prolactinoma", "Diabetes insipidus", "Sheehan syndrome"], "Growth hormone increases renal phosphate reabsorption."),
+    F(148, "How does vitamin D toxicity raise phosphate?", "More gut absorption and less renal excretion", ["More renal excretion", "Shift into cells", "Assay interference"], "Vitamin D drives phosphate in and keeps it."),
+    F(149, "Why does an acute phosphate load need to be rapid to cause hyperphosphatemia?", "Slow loads are matched by urinary excretion", ["Phosphate is not absorbed slowly", "Bone takes it all up within minutes", "PTH stops working"], "It must outpace the kidney over hours."),
+    F(151, "Which clot-dissolving drug can falsely raise phosphate?", "Alteplase (Activase)", ["Warfarin (Coumadin)", "Clopidogrel (Plavix)", "Aspirin"], "Recombinant tPA interferes with the assay."),
+    F(152, "High phosphate lowers vitamin D, which lowers what?", "Calcium absorption from the gut", ["Potassium excretion", "Sodium absorption", "Magnesium excretion"], "Less calcitriol means less gut calcium."),
+    F(156, "Acute hyperphosphatemia in a patient with impaired kidneys is treated with what?", "Hemodialysis", ["Saline infusion only", "Phosphate binder only", "IV sodium phosphate"], "Saline won't work without kidney function."),
+    F(158, "Why use a calcium-containing binder with caution?", "It can cause hypercalcemia", ["It raises potassium", "It doesn't bind phosphate", "It must be taken IV"], "Extra calcium can overshoot."),
+    // Review
+    F(162, "Calcitonin, calcitriol, Mg, binders or vitamin D: which is NOT used for mild hypophosphatemia and would lower phosphate further?", "Phosphate binders", ["Vitamin D", "Treating the cause", "Monitoring levels"], "Binders block phosphate absorption."),
+    F(165, "What is the clinical consequence of magnesium being the orphan?", "Abnormal levels correct slowly because no hormone adjusts them", ["Mg levels are never abnormal", "Mg is controlled by PTH", "Mg is not measured in labs"], "Bone and kidney adjust Mg only slowly.")
+  ]);
+})();
