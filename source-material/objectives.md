@@ -267,7 +267,14 @@ Syllabus group: Urologic Disorders.
 - Review the pathophysiology of and etiologies of SIADH and contrast SIADH to cerebral salt wasting.
 
 ## Kidney Stones {kidney-stones}
-On the schedule (Raaf, Tue 12/8) but the syllabus lists no separate objectives. Nephrolithiasis pathophysiology is in GU Anatomy & Physiology objective 12. Add objectives here when the deck arrives.
+On the schedule (Raaf, Tue 12/8) but the syllabus lists no separate objectives. Nephrolithiasis pathophysiology is in GU Anatomy & Physiology objective 12. The objectives below are NOT from the syllabus: they come from the deck's own outline (slide 2, "Today's outline") and are used as this lecture's objectives on the site (added 2026-12-01).
+- Describe how kidney stones form and the four stone types (calcium, struvite, uric acid, cystine) with their causes and clues.
+- Explain why stones cause pain, how obstruction affects kidney function, and what determines spontaneous passage.
+- Recognize the clinical presentation of nephrolithiasis, its important mimics and differential diagnosis, and risk factors for a poor outcome.
+- Describe the diagnostic workup: labs and the choice of imaging.
+- Describe treatment and disposition: pain and nausea control, who is admitted, medical expulsion therapy, surgical options and when each is used, discharge and follow-up.
+- Describe the evaluation of recurrent stones and prevention by diet and by medication for each stone type.
+- Describe the presentation, imaging and treatment of kidney stones in pregnancy.
 
 ## Central Line Simulation {central-line-sim}
 Upon completion of this simulation, students will:

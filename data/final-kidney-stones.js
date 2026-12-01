@@ -1,0 +1,105 @@
+/* Kidney Stones Final test: one whole-deck test, new questions (not repeats of the slide questions),
+   each tied to the slide it tests, every outline block covered. No doses or statistics (no LO asks);
+   size cutoffs that decide management are tested. Drugs named by generic AND brand.
+   F(slide, prompt, answer, [3 wrong], why). Ids "kidney-stones|final|<i>": only append. */
+(function () {
+  "use strict";
+  var F = SlideStudy.F;
+  SlideStudy.final("kidney-stones", [
+    /* lo1 */
+    F(4, "A marathon runner drinks little water on a hot day and later passes a stone. What mechanism explains it?", "Less solvent made the urine supersaturated", ["More solvent diluted the urine", "Infection split urea", "An inherited tubule defect"], "Dehydration concentrates solutes until crystals form."),
+    F(4, "Crystals in supersaturated urine grow into what?", "A stone", ["A cast of red cells", "A blood clot", "A cyst"], "Crystals aggregate into a larger structure."),
+    F(6, "Which pair of problems combine to make most kidney stones?", "Too much solute and too little water", ["Too much water and too little solute", "Infection and hypertension", "Anemia and dehydration"], "Stones are metabolic imbalance plus dehydration."),
+    F(8, "Which presentation is classic for nephrolithiasis?", "Acute flank pain radiating to the groin with nausea", ["Painless jaundice", "Slowly progressive bilateral leg swelling", "Fever and rash with joint pain"], "Colicky flank-to-groin pain is the classic story."),
+    /* lo2 */
+    F(10, "A woman has recurrent calcium stones and a high serum calcium. Which disorder should you suspect?", "Primary hyperparathyroidism", ["Cystinuria", "Gout", "Proteus infection"], "High PTH drives calcium into the urine."),
+    F(10, "What is renal hypercalciuria?", "The kidney loses too much calcium into the urine", ["The gut absorbs too much calcium", "Bone breaks down from bed rest", "Dietary calcium is too high"], "Renal leak is the kidney's own calcium loss."),
+    F(11, "Where do most calcium oxalate stones start?", "On Randall's plaque at an injured papilla", ["On a struvite staghorn", "In the bladder", "On a uric acid crystal in the urethra"], "Randall's plaque is the anchoring surface."),
+    F(12, "Why does dietary calcium protect against calcium oxalate stones?", "It binds oxalate in the gut so less oxalate reaches the urine", ["It lowers PTH so the kidneys keep calcium", "It acidifies the urine", "It increases urine volume"], "Gut calcium acts like a sponge for oxalate."),
+    F(13, "A recurrent calcium oxalate stone former wants to stop all dairy. What happens to his stone risk?", "It rises", ["It falls", "It does not change", "He will form uric acid stones instead"], "A low-calcium diet paradoxically increases stones."),
+    F(15, "Which bacteria are urea-splitting and linked to struvite stones?", "Proteus, Providencia, Klebsiella and Staphylococcus", ["Escherichia coli and Enterococcus only", "Chlamydia and Neisseria", "Streptococcus pyogenes and Pseudomonas only"], "These organisms make urease."),
+    F(15, "Which patient is most likely to form a struvite stone?", "A woman with recurrent urinary tract infections", ["A man with gout", "A child with cystinuria", "A bedbound man after a fracture"], "Struvite are infection stones."),
+    F(16, "Why do struvite stones often present without typical colic?", "They grow slowly in the kidney with mild symptoms like UTI and mild flank pain", ["They are always in the bladder", "They dissolve before causing pain", "They cause only fever"], "Suspect struvite from infection signs rather than colic."),
+    F(17, "Why is an untreated struvite staghorn dangerous?", "It can cause urosepsis and loss of kidney function", ["It turns into cancer", "It causes gout", "It always passes and blocks the urethra"], "Infection persists and the kidney deteriorates."),
+    F(18, "Which crystals appear only in alkaline urine?", "Coffin-lid struvite crystals", ["Hexagonal cystine crystals", "Uric acid crystals", "Calcium oxalate crystals"], "Struvite forms in alkaline urine."),
+    F(19, "A stone is seen on CT but not on KUB. What is the stone most likely made of?", "Uric acid", ["Calcium oxalate", "Calcium phosphate", "Struvite with calcium"], "Uric acid has no calcium, so it is radiolucent."),
+    F(19, "Which condition commonly leads to uric acid stones?", "Gout", ["Hyperparathyroidism", "Recurrent UTI", "Cystinuria"], "Gout raises uric acid in the urine."),
+    F(20, "Why does cystinuria cause stones?", "Cystine is poorly soluble in urine", ["Cystine makes the urine alkaline", "Cystine is made by bacteria", "Cystine binds calcium in the gut"], "Unreabsorbed cystine precipitates."),
+    F(20, "In which population are cystine stones relatively more common?", "Children", ["Older men with gout", "Women with recurrent UTI", "Bedbound adults"], "An inherited defect shows up early."),
+    /* lo3 */
+    F(21, "What structure does a dilated kidney press against to cause flank pain?", "Gerota's fascia", ["The diaphragm", "The psoas tendon", "The bladder wall"], "Stretching of the renal capsule and fascia hurts."),
+    F(22, "Urine that backs up behind a ureteral stone causes what?", "Hydronephrosis", ["Hydrocele", "Hematocele", "Polycystic kidney"], "The renal pelvis and calyces dilate."),
+    F(23, "Why can most ureteral stones be observed rather than removed right away?", "They rarely cause complete obstruction", ["They always pass within a day", "They never cause pain", "Creatinine always rises"], "Partial obstruction allows a trial of passage."),
+    F(25, "Which feature makes a stone less likely to pass?", "Irregular or sharp edges", ["Smooth shape", "Distal location", "Size of 3 mm"], "Irregular stones snag in the ureter."),
+    F(25, "A 2 mm stone is found at the UVJ. What is the likely course?", "It will probably pass on its own", ["It will need PCNL", "It will need open surgery", "It cannot pass"], "Stones 4 mm or smaller usually pass."),
+    F(26, "Why is the UVJ the most common place for a stone to stick?", "It is the most constricted part, where the ureter crosses the bladder muscle", ["It is where the renal pelvis narrows", "It is where the ureter crosses the iliac vessels", "It is the widest part of the ureter"], "The intramural ureter is narrowest."),
+    F(26, "Where does the renal pelvis narrow into the ureter?", "Ureteropelvic junction (UPJ)", ["Ureterovesical junction (UVJ)", "Pelvic brim", "Bladder neck"], "The UPJ is the first narrow point."),
+    F(28, "Stones look how on CT compared with x-ray?", "Smaller on CT than on x-ray", ["Larger on CT than on x-ray", "The same on both", "Invisible on CT"], "X-ray magnifies stones."),
+    /* lo4 */
+    F(30, "Which features describe renal colic pain?", "Crampy, intermittent and varying in intensity", ["Steady and burning only with eating", "Pleuritic and positional", "Tearing pain radiating to the back with a pulse deficit"], "Colic waxes and wanes without full relief."),
+    F(31, "A stone patient's UA has leukocyte esterase and WBCs. What does this raise concern for?", "A superimposed UTI", ["Uric acid stone", "Cystinuria", "Normal finding with all stones"], "Infection signs mean a possible infected stone."),
+    F(32, "A stone in the mid-ureter typically causes pain where?", "Lower quadrant of the abdomen", ["Upper back", "Chest", "Shoulder"], "Mid-ureteral stones refer pain lower."),
+    F(32, "A stone at the UVJ can be misdiagnosed as what?", "Cystitis", ["Pneumonia", "Appendicitis only in children", "Hepatitis"], "Bladder irritation causes urgency, frequency and dysuria."),
+    F(33, "A stone sitting in the bladder may cause which symptoms?", "Frequent urination, weak stream and retention", ["Severe flank colic", "No symptoms at all ever", "Chest pain"], "Bladder stones affect voiding."),
+    F(34, "A patient's father and brother both have had kidney stones. How does this change her risk?", "Her risk is higher", ["Her risk is lower", "No change", "Only her sons are at risk"], "Family history raises stone risk."),
+    F(35, "A patient lies still with a board-like abdomen and severe pain. Is this a typical stone?", "No, suspect an acute abdomen", ["Yes, classic stone", "Yes, a uric acid stone", "Yes, a cystine stone"], "Stone patients move; peritonitis patients lie still."),
+    F(36, "Which finding argues against a simple kidney stone and for a ruptured AAA?", "Hypotension", ["Hematuria", "Flank pain to the groin", "Nausea"], "Stones do not cause hypotension."),
+    F(37, "Which symptoms can renal artery infarction share with a kidney stone?", "Flank pain and hematuria", ["Fever and rash", "Polyuria and thirst", "Cough and dyspnea"], "An infarcted, swollen kidney mimics a stone."),
+    F(38, "Which renal diagnosis is on the stone differential?", "Pyelonephritis", ["Glomerulonephritis from strep only", "Diabetic nephropathy", "Polycystic kidney disease"], "Pyelonephritis causes flank pain and hematuria."),
+    F(39, "Which gastrointestinal diagnosis is on the stone differential?", "Appendicitis", ["Gastroesophageal reflux", "Celiac disease", "Hemorrhoids"], "Right lower quadrant pain can be either."),
+    F(40, "Which kidney anatomy puts a stone patient at risk of a poor outcome?", "Horseshoe kidney", ["Two normal kidneys", "A normal-size kidney with simple cyst", "Duplicated renal vein"], "Abnormal anatomy is a listed renal risk."),
+    /* lo5 */
+    F(42, "A stone is suspected because of what lab finding, and confirmed how?", "Hematuria, then imaging", ["Glucosuria, then biopsy", "High lipase, then ultrasound", "Proteinuria, then cystoscopy"], "Hematuria raises suspicion and imaging confirms."),
+    F(43, "Why send a urine culture in a stone patient with an abnormal UA?", "To guide antibiotics if there is infection", ["To measure stone size", "To find uric acid", "To check kidney function"], "Culture and sensitivities pick the right drug."),
+    F(44, "Which stone details does imaging define?", "Location, size and density", ["Color, odor and taste", "Age and cause only", "Only whether it is calcium"], "These guide management."),
+    F(45, "Which secondary CT sign suggests a ureter is obstructed?", "Dilation of the collecting system", ["A simple renal cyst", "Gallstones", "Splenomegaly"], "Backed-up urine dilates the system."),
+    F(47, "A patient with suspected stone may also have appendicitis or an abscess. Why can noncontrast CT be limited?", "Without IV contrast, some other diagnoses are less well seen", ["It cannot see the abdomen", "It only images bones", "It cannot detect stones"], "Contrast improves sensitivity for other pathology."),
+    F(48, "Which patient should get ultrasound instead of CT for a suspected stone?", "A patient who is not a CT candidate, such as in pregnancy", ["Every adult with a first stone", "A patient with suspected AAA", "A patient needing exact stone size"], "Ultrasound avoids radiation."),
+    F(49, "Why might a renal ultrasound be poor quality in one patient and good in another?", "Accuracy depends on the operator and body habitus", ["It depends on the time of day", "It depends on the urine color", "It never varies"], "Ultrasound is operator-dependent."),
+    F(50, "Which stones are hard to see on KUB?", "Struvite, cystine and uric acid", ["Calcium oxalate only", "All calcium stones", "None, all stones are seen"], "Low-calcium stones show poorly or not at all."),
+    /* lo6 */
+    F(52, "What is the first goal of stone treatment in the ED?", "Relieve pain", ["Dissolve the stone", "Start allopurinol (Zyloprim)", "Order a 24-hour urine"], "Pain relief comes first."),
+    F(53, "What does the ED treatment of symptomatic stones address?", "Pain and nausea, antibiotics if infected, and medical expulsion therapy", ["Surgery for every stone", "Diet change only", "Calcium restriction"], "These are the ED steps."),
+    F(54, "Which drug class is the mainstay of renal colic pain control?", "NSAIDs", ["Benzodiazepines", "Antihistamines", "Anticholinergics"], "NSAIDs are first line when the kidneys allow."),
+    F(55, "A 58-year-old with diabetes, CKD and a history of GI bleed has renal colic. Is ketorolac (Toradol) a good choice?", "No, these are reasons to avoid it", ["Yes, it is first line for everyone", "Yes, at a higher dose", "Yes, only orally"], "Comorbidities make NSAIDs unsafe."),
+    F(56, "What is the generic name of Percocet?", "Oxycodone (with acetaminophen)", ["Hydrocodone", "Hydromorphone", "Morphine"], "Percocet contains oxycodone."),
+    F(56, "What is the generic name of Vicodin?", "Hydrocodone (with acetaminophen)", ["Oxycodone", "Hydromorphone", "Ketorolac"], "Vicodin contains hydrocodone."),
+    F(57, "A stone patient with a long QT on ECG is vomiting. Which caution applies to ondansetron (Zofran) and metoclopramide (Reglan)?", "Both can prolong the QT", ["Both cause hyperkalemia", "Both are nephrotoxic", "Neither has cardiac effects"], "QT prolongation is shared."),
+    F(57, "What is the generic name of Zofran?", "Ondansetron", ["Metoclopramide", "Promethazine", "Prochlorperazine"], "Zofran is ondansetron."),
+    F(58, "A stone patient with a creatinine rise from renal insufficiency. What is the disposition?", "Admit to the hospital", ["Discharge with tamsulosin (Flomax)", "Discharge with ketorolac (Toradol)", "Outpatient CT in a month"], "Renal insufficiency is an admission criterion."),
+    F(58, "Which antibiotic is listed for an admitted patient with an infected stone?", "Cefepime", ["Nitrofurantoin (Macrobid)", "Fosfomycin (Monurol)", "Doxycycline (Vibramycin)"], "IV broad-spectrum agents are used."),
+    F(59, "A 4 mm mid-ureteral stone. How strong is the recommendation for an alpha-blocker?", "Conditional", ["Strong", "Contraindicated", "Required by law"], "MET is strongly recommended only for distal stones."),
+    F(60, "What is the generic name of Flomax?", "Tamsulosin", ["Terazosin", "Finasteride", "Doxazosin"], "Flomax is tamsulosin."),
+    /* lo7 */
+    F(61, "An asymptomatic 3 mm kidney stone is found on CT for back pain. What is the plan?", "No surgery; observe", ["Ureteroscopy", "PCNL", "Open surgery"], "Small asymptomatic stones do not need surgery."),
+    F(62, "Which procedure is rarely needed now for stones?", "Open surgery", ["Ureteroscopy", "Shock wave lithotripsy", "Ureteral stent"], "Less invasive options replaced it."),
+    F(63, "How does shock wave lithotripsy break a stone?", "High-energy shock waves from outside the body", ["A laser through a scope", "A flank incision and nephroscope", "Medication that dissolves it"], "SWL is extracorporeal."),
+    F(65, "Which procedure uses a laser through a scope passed up the urethra?", "Ureteroscopy (URS)", ["Shock wave lithotripsy", "PCNL", "Open stone surgery"], "URS is retrograde with a laser and basket."),
+    F(66, "A ureter was perforated during ureteroscopy. What is placed?", "A ureteral stent", ["Nothing", "A Foley only", "A chest tube"], "Injury is an indication for stenting."),
+    F(67, "What may be left in place after PCNL?", "A drainage tube or stent", ["A chest tube", "A permanent catheter in the urethra", "Nothing ever"], "Drainage is often left after PCNL."),
+    F(68, "A stone patient has a concurrent UTI but no sepsis. What comes before stone removal?", "Treat the UTI first", ["Immediate lithotripsy", "Open surgery", "Stop all antibiotics"], "Infection is treated before the stone."),
+    F(68, "An 8 mm distal stone with mild pain and no infection. What can be tried first?", "Up to 4 weeks of tamsulosin (Flomax)", ["Immediate PCNL", "Open surgery", "Nephrectomy"], "Stones up to 10 mm may get a trial of MET."),
+    F(69, "A 1.5 cm stone in the upper pole of the kidney. Which options fit the AUA guideline?", "SWL or URS", ["PCNL only", "Tamsulosin (Flomax) only", "Open surgery"], "1-2 cm stones outside the lower pole get SWL or URS."),
+    F(70, "A 2.5 cm renal stone. What does the guideline recommend first line?", "PCNL", ["SWL", "Tamsulosin (Flomax)", "URS only"], "Stones over 2 cm get PCNL."),
+    F(71, "Which stone patient is a candidate for open surgery?", "One whose endoscopic removal failed", ["One with a first 4 mm stone", "One with a uric acid stone", "One who is pregnant with a small stone"], "Open surgery is for failed or complex cases."),
+    /* lo8 */
+    F(73, "Which drink habit raises stone risk because of sugar?", "Drinking a lot of soda", ["Drinking a lot of water", "Drinking milk", "Drinking unsweetened tea in moderation"], "Fructose and sucrose raise stone risk."),
+    F(74, "Which foods should a calcium oxalate stone former limit?", "Spinach, beets, nuts and chocolate", ["Water and lemon", "Milk and yogurt", "White rice and bread"], "These are high-oxalate foods."),
+    F(75, "What calcium intake is advised for stone prevention?", "Normal calcium", ["Very low calcium", "No calcium at all", "Very high calcium supplements"], "Normal calcium binds gut oxalate."),
+    F(76, "Why do recurrent stone formers need a metabolic evaluation?", "Kidney damage is more likely with recurrent stones", ["To choose a pain medicine", "To decide on CT contrast", "It is never needed"], "Finding the cause prevents deterioration."),
+    F(76, "A recurrent stone patient has uric acid stones. Which blood test is added?", "Serum uric acid", ["Serum lipase", "TSH", "Troponin"], "Uric acid stones need a uric acid level."),
+    F(77, "What guides the choice of a stone prevention drug?", "Stone type and the 24-hour urine", ["Patient age only", "Pain severity", "Number of ED visits"], "Prevention targets the cause."),
+    F(77, "What is the mechanism by which allopurinol (Zyloprim) prevents stones?", "It lowers uric acid production", ["It raises urine pH", "It lowers urine calcium", "It relaxes the ureter"], "It blocks uric acid formation (standard teaching)."),
+    /* lo9 */
+    F(78, "A 4 mm stone, normal creatinine, no fever, pain controlled with NSAIDs. Admit or discharge?", "Discharge with urology follow-up", ["Admit for IV antibiotics", "Admit for surgery", "Admit for observation of all stones"], "Small uncomplicated stones go home."),
+    F(78, "Which patient with a stone should be hospitalized?", "One with worsening renal function", ["One with a 3 mm distal stone and normal labs", "One whose pain is controlled", "One with a nonobstructing stone"], "Worsening function is a listed indication."),
+    F(79, "Why save a stone that passes at home?", "Analysis guides prevention if stones recur", ["To prove the patient passed it", "To measure kidney function", "To culture bacteria in all cases"], "Stone type directs prevention."),
+    F(80, "A discharged stone patient keeps vomiting and cannot keep fluids down. What should she do?", "Return to the ED", ["Wait a week", "Stop drinking fluids", "Double the tamsulosin (Flomax)"], "Vomiting is a return precaution."),
+    F(81, "What is the purpose of the urology visit after a stone?", "To work up the cause and plan prevention", ["Only to remove stitches", "To start dialysis", "To check the pregnancy"], "Urology finds the cause and prevents recurrence."),
+    /* lo10 */
+    F(83, "How does the presentation of a stone in pregnancy compare with nonpregnant patients?", "It is similar: flank pain and hematuria", ["It is always painless", "It always presents with fever", "It presents only with vomiting"], "The presentation is the same."),
+    F(83, "What is the diagnostic study of choice for a stone in pregnancy?", "Ultrasound to look for hydronephrosis", ["Noncontrast CT", "KUB", "IV pyelogram"], "Ultrasound avoids radiation."),
+    F(84, "Who should be involved before CT or MRI for a stone in pregnancy?", "Urology and OB", ["Only radiology", "Only the patient", "Cardiology"], "Imaging decisions are shared."),
+    F(84, "Is an alpha-blocker acceptable for a stone in pregnancy?", "Yes, it is acceptable", ["No, it is absolutely contraindicated", "Only after delivery", "Only in the first trimester"], "Alpha-blockers are listed as acceptable.")
+  ]);
+})();
