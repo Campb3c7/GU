@@ -74,6 +74,6 @@
     F(104, "Which organisms cause most pyelonephritis?", "Gram-negative bacteria, mostly Escherichia coli", ["Gram-positive cocci", "Fungi", "Anaerobes only"], "Gram-negative organisms, led by Escherichia coli, are most common."),
     F(105, "A man with spinal cord injury and a flaccid bladder is at risk for which kind of kidney infection?", "Ascending pyelonephritis", ["Hematogenous pyelonephritis", "Glomerulonephritis", "Interstitial cystitis"], "A flaccid, poorly emptying bladder predisposes to ascending infection."),
     F(107, "What three things decide whether stones form?", "Concentration of stone components, their ability to complex, and lack of inhibitors", ["Urine color, pH and volume only", "Age, sex and race", "Kidney size, ureter length and bladder volume"], "The slide lists component concentration, complexing ability and absence of inhibitors."),
-    F(107, "Uric acid stones make up about what share of kidney stones?", "9%", ["70%", "25%", "1%"], "The slide gives uric acid stones at about 9%.")
+    F(107, "A patient passes a stone. Statistically, which type is it most likely to be?", "Calcium oxalate", ["Uric acid", "Struvite", "Cystine"], "Calcium-based stones are most common, mostly calcium oxalate.")
   ]);
 })();

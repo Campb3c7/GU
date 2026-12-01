@@ -11,7 +11,7 @@
     F(6, "Which pelvic condition raises UTI risk by impairing emptying?", "Uterine prolapse", ["Ovarian cyst", "Endometriosis", "Fibroid-free uterus"], "Prolapse is listed with neurogenic bladder and BPH."),
     F(6, "Which life stage raises UTI risk through hormonal change?", "Menopause", ["Puberty", "Adolescence", "Lactation"], "Postmenopausal changes are on the list."),
     F(7, "Which organism on the common pathogen list is also a skin organism?", "Staphylococcus", ["Klebsiella", "Proteus", "Enterobacter"], "Staph is the gram-positive on the list."),
-    F(8, "What share of pregnant women have asymptomatic bacteriuria?", "10%", ["50%", "100%", "1%"], "The slide gives 10%."),
+    F(8, "Which group with asymptomatic bacteriuria should be screened and treated?", "Pregnant women", ["Nursing home residents", "Patients with long-term catheters", "Healthy older men"], "Treatment in pregnancy prevents pyelonephritis."),
     /* lo2 */
     F(11, "An uncomplicated UTI patient has what temperature status?", "Afebrile", ["Febrile over 101°F", "Hypothermic", "Rigors"], "Fever suggests spread beyond the bladder."),
     F(12, "Which voiding symptom is listed for simple cystitis besides dysuria and urgency?", "Hesitancy", ["Incontinence only", "Polyuria from diabetes", "Anuria"], "Hesitancy is on the symptom list."),
@@ -31,7 +31,7 @@
     F(30, "Is hematuria on a dipstick specific for UTI?", "No, it is less specific", ["Yes, it confirms UTI", "Yes, it rules in pyelonephritis", "Only in men"], "Blood has many causes."),
     F(31, "What do nitrite-positive bacteria convert?", "Nitrate to nitrite", ["Urea to ammonia", "Glucose to lactate", "Protein to urobilinogen"], "Gram-negative enterics reduce nitrate."),
     F(32, "Which organism is nitrite-negative?", "Acinetobacter", ["E. coli", "Klebsiella", "Enterobacter"], "Acinetobacter doesn't make nitrite."),
-    F(33, "What normal urine specific gravity range is on the slide?", "1.020-1.025", ["1.000-1.002", "1.040-1.050", "0.900-1.000"], "The table lists 1.020 to 1.025."),
+    F(33, "Which dipstick result is abnormal and suggests a UTI?", "Positive leukocyte esterase", ["Pale yellow color", "pH 6.0", "Negative glucose"], "Leukocyte esterase shows white cells in the urine."),
     F(34, "How does urine appear in UTI?", "Cloudy or turbid", ["Always clear", "Green", "Black"], "Pus and bacteria cloud it."),
     F(35, "What is another name for microscopic urinalysis?", "Complete urinalysis", ["Quick read", "Dipstick", "Culture"], "The slide calls it complete urinalysis."),
     F(36, "How are bacteria reported on microscopic UA?", "Few, moderate or many", ["CFU/mL", "Positive or negative only", "Grams per liter"], "Microscopy grades bacteria by amount."),
@@ -81,7 +81,7 @@
     F(74, "What technique should be used when placing a urinary catheter?", "Sterile technique", ["Clean technique only", "No gloves", "Any technique"], "Sterile placement lowers CAUTI risk."),
     F(75, "Which urinary finding counts toward symptomatic CAUTI?", "Acute hematuria", ["Cloudy urine alone", "Positive culture alone", "Odor alone"], "Acute hematuria is a listed criterion."),
     F(76, "How does the growing uterus raise UTI risk?", "Compresses the bladder causing stasis", ["Raises urine pH", "Blocks the urethra completely", "Causes diabetes"], "Less capacity and incomplete emptying."),
-    F(77, "Of pregnant women with symptomatic UTI from untreated bacteriuria, what share develop pyelonephritis?", "30%", ["3%", "70%", "100%"], "The slide gives 30%."),
+    F(77, "Why is untreated pyelonephritis dangerous in pregnancy?", "It can cause preterm birth, low birth weight and preeclampsia", ["It causes gestational diabetes", "It causes neural tube defects", "It has no effect on the baby"], "That is why asymptomatic bacteriuria is treated in pregnancy."),
     F(78, "Which organism is most often isolated in pregnant women with bacteriuria?", "E. coli", ["Group B strep", "Enterococcus", "Staphylococcus"], "The same gut organism leads in pregnancy too."),
     F(79, "Which penicillin is preferred for UTI in pregnancy?", "Amoxicillin (Amoxil)", ["Piperacillin", "Nafcillin", "Ticarcillin"], "Amoxicillin is on the preferred list."),
     F(79, "Which antibiotic class besides fluoroquinolones is avoided in pregnancy?", "Tetracyclines", ["Penicillins", "Cephalosporins", "Nitrofurans"], "Tetracyclines affect fetal bones and teeth (standard teaching)."),
@@ -104,7 +104,7 @@
     F(96, "What imaging fits an intermediate-risk hematuria patient?", "Kidney and bladder ultrasound", ["CT urography", "Repeat UA only", "No imaging"], "Intermediate risk gets ultrasound."),
     F(98, "Hematuria from anticoagulants becomes more common after what age?", "50", ["20", "30", "80"], "The table gives over 50."),
     F(98, "In which men is BPH a hematuria cause?", "Men over 40", ["Boys under 10", "Men under 20", "Only men over 90"], "The table lists males over 40."),
-    F(99, "What is the cancer probability with gross hematuria in an adult?", "Over 10%", ["Under 1%", "Exactly 50%", "100%"], "The slide gives consistently over 10%."),
+    F(99, "A 55-year-old has painless gross hematuria. What is the next step?", "Prompt urology referral", ["Reassure and recheck in a year", "Treat as a UTI without testing", "No workup needed"], "Gross hematuria in an adult carries a real cancer risk."),
     F(100, "When is a urine culture added to a hematuria workup?", "UTI symptoms or positive LE or nitrite", ["Always", "Never", "Only in children"], "Culture when infection is suggested.")
   ]);
 })();

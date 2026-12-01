@@ -25,7 +25,7 @@
     F(16, "Which combination warrants an expedited renal biopsy?", "AKI with fever, arthralgias and lung lesions", ["AKI after vomiting with dry mucous membranes", "AKI with hydronephrosis", "AKI on day 7 of gentamicin"], "That triad suggests a systemic vasculitis."),
     F(17, "A patient with stage 3b CKD reports poor appetite, nausea and feeling less sharp. Why?", "Uremic symptoms begin around stage 3b", ["These are side effects of the eGFR equation", "They mean she has AKI on CKD", "They are unrelated to CKD"], "Symptoms such as anorexia, nausea and declining cognition start in stage 3b."),
     /* lo10: labs and workup */
-    F(18, "What is the normal serum phosphorus range?", "2.5-4.5 mg/dL", ["0.8-1.1 mg/dL", "8-25 mg/dL", "3.5-5 mg/dL"], "Phosphorus normally runs 2.5-4.5 mg/dL."),
+    F(18, "Which lab pattern fits AKI?", "High creatinine, BUN, potassium and phosphorus with low bicarbonate", ["Low creatinine and low potassium", "High bicarbonate and low phosphorus", "Normal BUN with high calcium"], "Failing kidneys retain waste, K and phosphate and lose the ability to clear acid."),
     F(19, "In pre-renal AKI, by how many mechanisms does BUN rise compared with creatinine?", "Two for BUN, one for creatinine", ["One for each", "Two for creatinine, one for BUN", "Neither rises"], "Less filtration plus more urea reabsorption raise BUN."),
     F(20, "BUN 45 and creatinine 3.0 (ratio 15:1) after septic shock. Which type of AKI does the ratio favor?", "Intrinsic AKI", ["Pre-renal AKI", "Normal kidneys", "Pure volume depletion"], "A ratio near 15:1 fits tubular injury."),
     F(21, "Ketones in the urine are expected in:", "Fasting", ["Normal hydration", "UTI", "BPH"], "The slide says ketones appear during fasting."),
@@ -39,7 +39,7 @@
     F(29, "AKI does not improve with conservative care, and pre-renal and ATN causes seem unlikely. What is next?", "Renal biopsy", ["Discharge home", "Start an NSAID", "Repeat the UA in a year"], "Biopsy is indicated when the usual causes are unlikely and AKI persists."),
     /* lo14: urgent HD */
     F(30, "Above what potassium level does hyperkalemia become life-threatening on the slide?", "5.5 mEq/L", ["4.0 mEq/L", "5.0 mEq/L", "8.0 mEq/L"], "The slide says K+ over 5.5 becomes life-threatening."),
-    F(31, "What is the normal serum bicarbonate range?", "22-26 mEq/L", ["10-15 mEq/L", "35-45 mEq/L", "135-145 mEq/L"], "Normal bicarbonate is 22-26."),
+    F(31, "An AKI patient's bicarbonate falls to 17 mEq/L. Why?", "The kidneys cannot excrete the daily acid load", ["Vomiting", "Excess saline", "Hyperventilation"], "AKI causes a metabolic acidosis that is tolerated while bicarbonate stays above 15."),
     F(32, "Which uremic complication can cause bleeding?", "Coagulopathy", ["Itching", "Nausea", "Hypertension"], "Uremia causes a coagulopathy."),
     F(33, "A patient with AKI and a BUN of 110 has a GI bleed and nausea. Which urgent HD indication fits?", "Effects of uremia", ["Hyperkalemia", "Volume overload", "Metabolic acidosis"], "Uremic effects include coagulopathy, N/V and GI bleeding."),
     F(33, "Which mnemonic summarizes urgent dialysis indications?", "AEIOU", ["MUDPILES", "CRAB", "SAD CHILD"], "Acidosis, Electrolytes, Ingestions, Overload, Uremia (standard teaching)."),
@@ -52,7 +52,7 @@
     F(41, "After a blocked kidney is drained, what is needed for function to recover?", "Good supportive care", ["A renal biopsy", "Long-term dialysis", "Contrast CT"], "Function improves after relief with good supportive care."),
     F(42, "A ureteral stent runs between which two structures?", "The kidney and the bladder", ["The bladder and the urethra", "The kidney and the skin", "The aorta and the kidney"], "A stent keeps the ureter open from kidney to bladder."),
     /* lo11: ATN pathophysiology and ischemia */
-    F(43, "Which share of intrinsic AKI is NOT ATN?", "About 15%", ["About 50%", "About 85%", "None"], "ATN is 85%, so GN and rare causes make up about 15%."),
+    F(43, "A patient develops ATN after a hypotensive episode, and another after gentamicin. Which two categories of ATN cause do they show?", "Ischemia and toxins", ["Obstruction and dehydration", "Heart failure and cirrhosis", "Glomerulonephritis and vasculitis"], "Toxins can be exogenous like drugs or endogenous like myoglobin."),
     F(44, "Why are the straight proximal tubule and thick ascending limb most vulnerable?", "They do the most active transport in a low-oxygen area", ["They have no blood supply at all", "They are outside the kidney", "They filter protein"], "High energy use in the oxygen-poor medulla makes them fragile (standard teaching)."),
     F(45, "Which step of ATN pathophysiology happens when blood flow returns?", "Free radical damage", ["Back-leak of filtrate", "Loss of Na/K pumps", "Casts form"], "Free radicals cause the most damage at reperfusion."),
     F(46, "A patient in the maintenance phase of ATN has diuretics stopped too late. What risk does this add in recovery?", "Worse salt and water loss with hypovolemia", ["Hyperkalemia", "Volume overload", "Kidney stones"], "Diuretics used in maintenance worsen the recovery diuresis."),
@@ -83,7 +83,7 @@
     F(70, "Which diuretics are used to prevent volume overload in ATN?", "Loop diuretics, daily or as a drip", ["Thiazides only", "Potassium-sparing diuretics", "Osmotic diuretics only"], "The slide recommends loop diuretics."),
     F(71, "A patient with ATN has K+ 6.8 that does not respond to medical treatment. What is indicated?", "Hemodialysis", ["Observation", "Potassium supplement", "An ACE inhibitor"], "Life-threatening K+ not controlled medically is a dialysis indication."),
     F(72, "Why is careful drug dosing important in ATN?", "Many drugs build up when kidney function is low", ["Drugs raise GFR", "Kidney failure speeds drug clearance", "Dosing does not matter"], "Dosing drugs for kidney function avoids toxicity."),
-    F(73, "Mortality from ATN can reach:", "50% or more", ["Under 1%", "About 5%", "100% in every case"], "The slide says mortality can approach 50% or more."),
+    F(73, "What signals that a patient is recovering from ATN?", "A diuresis after the oliguric phase", ["Worsening oliguria", "Rising potassium", "New hematuria"], "Urine output rises as the tubules recover."),
     /* lo13: discharge */
     F(74, "Who receives the post-discharge chemistry result after AKI?", "The patient's PCP", ["Only the patient", "The pharmacy", "The radiologist"], "The result is sent to the PCP for follow-up."),
     F(75, "Which tool best confirms that a low-vision patient understands discharge instructions?", "Teach-back in an accessible format", ["A longer printed handout", "A signature on the form", "A yes-or-no question"], "Having her explain the plan back shows real understanding (speaker notes).")

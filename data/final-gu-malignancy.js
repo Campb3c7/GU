@@ -16,10 +16,10 @@
     F(10, "What does the radiologist describe on the RCC CT?", "Size, consistency, location, enhancement and extension", ["Only the color", "PSA level", "Bone density only"], "CT characterizes and stages the mass."),
     F(11, "Why is a CT-guided needle biopsy usually skipped before RCC surgery?", "Tissue is obtained at nephrectomy", ["Biopsy is always negative", "CT can't see the kidney", "It requires general anesthesia"], "The presumptive diagnosis goes straight to resection."),
     F(12, "Which patients with localized RCC get adjuvant immunotherapy?", "Those with over 30% 5-year recurrence risk", ["Everyone after nephrectomy", "Only those with VHL", "Nobody"], "Adjuvant Keytruda is for higher-risk patients."),
-    F(13, "What is the 5-year survival for RCC diagnosed early?", "93%", ["15%", "50%", "75%"], "Early RCC has excellent survival."),
+    F(13, "Why does the stage at diagnosis matter so much in RCC?", "Survival is high when found early and low once metastatic", ["RCC is always cured", "Stage does not affect survival", "Only grade matters"], "Most RCC is now found early, often incidentally."),
     /* wilms */
     F(14, "Which Wilms tumor symptom besides a mass might be present?", "Hypertension", ["Gynecomastia", "Bone pain", "Night blindness"], "Abdominal pain, hematuria, N/V, fever and HTN may be present."),
-    F(14, "What share of Wilms tumors occur with recognized malformations?", "10%", ["90%", "50%", "None"], "Most occur in healthy children."),
+    F(14, "Which syndrome is linked to Wilms tumor?", "WAGR syndrome (11p deletion)", ["Von Hippel-Lindau", "Down syndrome", "Klinefelter syndrome"], "Some Wilms tumors occur with WAGR malformations."),
     F(15, "How is the definitive diagnosis of Wilms tumor made?", "Tissue pathology from biopsy or surgery", ["Ultrasound alone", "Urine catecholamines", "CXR"], "Pathology confirms it."),
     F(15, "Which CT is ordered for a Wilms tumor?", "Abdominal CT with and without contrast", ["Head CT without contrast", "CT angiogram of the chest only", "No CT"], "It assesses extension and nodes."),
     /* bladder */
@@ -35,7 +35,7 @@
     F(27, "How many intravesical chemotherapy instillations does every NMIBC patient get right after surgery?", "One", ["None", "Six weekly", "Daily for life"], "A single post-op instillation is given to all."),
     F(28, "Why does MIBC need more aggressive management than NMIBC?", "It risks nodal and distant spread", ["It is always benign", "It never recurs", "It only affects women"], "Muscle invasion opens the way to spread."),
     F(29, "What follows neoadjuvant chemotherapy in MIBC?", "Radical cystectomy", ["TURBT only", "Observation", "Intravesical BCG only"], "Chemo then cystectomy is the gold standard."),
-    F(30, "What is the 5-year survival of regional bladder cancer?", "About 40%", ["Over 95%", "About 70%", "8%"], "Regional disease survival is about 40%."),
+    F(30, "Which bladder cancer stage has the best prognosis?", "Carcinoma in situ", ["Localized muscle-invasive", "Regional", "Metastatic"], "Survival falls as the cancer spreads."),
     /* penile */
     F(33, "Where in the world is penile cancer 10-20% of male cancers?", "Resource-limited countries", ["The US", "Western Europe", "Japan"], "It is far more common where resources are limited."),
     F(34, "Which possible risk factor for penile cancer is marked with a question mark on the slide?", "HIV", ["HPV", "Phimosis", "Tobacco"], "HIV has suggested but uncertain evidence."),
@@ -43,9 +43,9 @@
     F(36, "Which signs mean an infectious cause should be treated first for a penile lesion?", "Erythema, edema, discharge and warmth", ["A painless hard lump", "A lesion for 6 months", "Inguinal nodes"], "Signs of infection get treated first."),
     F(37, "Which test samples a palpable inguinal node in penile cancer?", "Fine-needle aspiration", ["CT scan", "Ultrasound only", "PET only"], "Palpable LAD gets FNA."),
     F(38, "Which treatment is for a larger penile tumor with higher recurrence risk?", "Total penectomy", ["Laser ablation", "Partial excision only", "Topical cream"], "Larger tumors need penile amputation."),
-    F(39, "What is the 5-year survival of penile cancer with distant metastases?", "About 10%", ["About 80%", "About 50%", "About 95%"], "Distant disease is about 10%."),
+    F(39, "Why is early biopsy of a penile lesion important?", "Survival drops sharply once it spreads", ["Penile cancer never spreads", "It is always benign", "Biopsy is never needed"], "Localized penile cancer does much better than distant disease."),
     /* testis */
-    F(42, "How many new testicular cancers are diagnosed in the US each year?", "About 9000", ["About 90", "About 900,000", "About 90,000"], "About 9000 new cases a year."),
+    F(42, "What is the main emphasis in testicular cancer care?", "Early detection with self-examination", ["Routine CT screening", "Yearly PSA testing", "Routine tumor markers in all men"], "It is rare but highly treatable when found early."),
     F(43, "Which testicular tumor is made of pure primitive germ cells?", "Seminoma", ["Teratoma", "Embryonal carcinoma", "Yolk sac tumor"], "Seminomas are pure germ cells."),
     F(44, "Which testicular tumor shows a microcystic pattern with vacuoles on histology?", "Yolk sac tumor", ["Seminoma", "Teratoma", "Choriocarcinoma"], "Figure B shows the yolk sac microcystic pattern."),
     F(45, "Which prenatal exposure has suggested evidence for testicular cancer?", "Exogenous estrogen in utero", ["Folic acid", "Iron", "Vitamin D"], "In-utero estrogen exposure is listed."),
@@ -57,7 +57,7 @@
     F(52, "A pure seminoma can raise which two markers besides PLAP?", "β-hCG and LDH", ["AFP and PSA", "CEA and CA-125", "AFP only"], "β-hCG and LDH rise in either GCT."),
     F(53, "Before orchiectomy, which specialist referral does the deck recommend?", "Fertility specialist", ["Cardiology", "Dermatology", "Psychiatry only"], "Sperm cryopreservation is discussed first."),
     F(54, "When is cisplatin-based chemotherapy added for testicular cancer?", "When staging shows advanced disease", ["Before any imaging", "For every stage I tumor", "Never"], "Advanced disease gets chemo."),
-    F(55, "What is the 5-year survival of stage I testicular cancer?", "99%", ["71%", "50%", "15%"], "Localized disease is almost always cured."),
+    F(55, "A man is diagnosed with stage I testicular cancer. What is his outlook?", "Excellent, nearly always cured", ["Poor", "About half survive", "Untreatable"], "Localized testicular cancer is highly curable."),
     F(56, "What does the TSE poster say to do if you feel something?", "Say something and see a doctor promptly", ["Wait a year", "Ignore it if painless", "Squeeze it harder"], "Early reporting saves lives."),
     /* prostate */
     F(59, "At what age is prostate cancer rarely diagnosed?", "Under 40", ["Over 65", "Over 70", "Over 80"], "It is mostly diagnosed over 65."),
@@ -72,6 +72,6 @@
     F(67, "Which option besides ADT is listed for metastatic prostate cancer?", "Chemotherapy, immunotherapy or palliative care", ["Partial nephrectomy", "Intravesical chemo", "Active surveillance"], "Advanced disease gets systemic therapy."),
     F(69, "In which situation is ADT combined with radiation?", "High-risk localized cancer", ["Low-risk cancer", "BPH", "After a normal PSA"], "Neoadjuvant ADT improves radiation in high risk."),
     F(70, "After radiation, the PSA nadir was 0.5. Which PSA signals relapse?", "Over 2.5", ["0.6", "Any detectable PSA", "Under 0.1"], "A rise of more than 2 above nadir is relapse."),
-    F(71, "What is the 5-year survival of metastatic prostate cancer?", "30-80%", ["Nearly 100%", "Under 5%", "Exactly 50%"], "Survival varies widely in metastatic disease.")
+    F(71, "How does prostate cancer survival compare between localized and metastatic disease?", "Localized is nearly 100%; metastatic varies widely", ["Both are under 10%", "Both are nearly 100%", "Metastatic is better"], "Spread is what drives prostate cancer mortality.")
   ]);
 })();

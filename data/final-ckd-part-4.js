@@ -24,7 +24,7 @@
     F(13, "Why do CKD patients develop true iron deficiency?", "Blood loss plus poor oral iron absorption", ["Too much iron in the diet", "Dialysis adds iron", "EPO destroys iron"], "Bleeding and hepcidin-blocked absorption deplete iron."),
     F(14, "What does the deck say ESAs cause in the marrow?", "Pulsatile red cell production with high iron demand", ["Steady white cell production", "Platelet production only", "Marrow shutdown"], "ESA-driven bursts of erythropoiesis use iron fast."),
     F(15, "What is the preferred route for ESAs in a dialysis patient?", "IV", ["Oral", "Inhaled", "Rectal"], "The deck lists IV as preferred, with SQ also possible."),
-    F(15, "What is the usual ESA dose and frequency on the deck?", "50-100 units/kg three times a week", ["5 units once a year", "1000 units/kg daily", "10 mg twice daily by mouth"], "The deck gives 50-100 units/kg IV or SQ three times weekly."),
+    F(15, "What is the main indication for an ESA such as epoetin alfa (Epogen)?", "Anemia of CKD or ESRD", ["Iron deficiency from bleeding", "Polycythemia", "Hyperkalemia"], "Failing kidneys make too little erythropoietin."),
     F(16, "What must be done before starting an ESA for anemia in CKD?", "Exclude other causes of anemia", ["Start dialysis", "Give a transfusion", "Stop all iron"], "ESAs are started only after other causes are ruled out."),
     F(17, "Which dosing approach does the ESA boxed warning recommend?", "The lowest dose that reduces transfusions", ["The highest tolerated dose", "A dose to reach Hgb 15", "A fixed dose for everyone"], "Lowest effective dose limits death, CV events and stroke."),
     F(17, "A patient with active breast cancer and CKD anemia is considering an ESA. Which warning applies?", "Risk of tumor progression and shorter survival", ["Risk of hypoglycemia", "Risk of hearing loss", "No added risk"], "ESAs carry a boxed warning for cancer progression."),
@@ -50,7 +50,7 @@
     F(34, "Which calcium measure is low in secondary HPT besides total calcium?", "Ionized calcium", ["Urine calcium only", "Calcium in hair", "No other measure"], "The deck lists low ionized calcium."),
     F(35, "Which protein foods are high in phosphate?", "Oysters, organ meats and sardines", ["Chicken breast and egg whites", "Tofu and lentils only", "Apples and rice"], "The deck lists oysters, organ meats, caviar and sardines."),
     F(36, "When are phosphate binders added in CKD?", "When phosphate stays high despite diet", ["Before any diet change", "Only after transplant", "When phosphate is low"], "Diet first, then binders if phosphate persists."),
-    F(37, "What is the dose of calcium acetate (PhosLo) on the deck?", "667 mg three times daily with meals", ["10 mg once daily at bedtime", "5 g once a week", "1 mg IV with dialysis"], "PhosLo is 667 mg tid with meals."),
+    F(37, "When must calcium acetate (PhosLo) be taken?", "With meals", ["At bedtime", "On an empty stomach", "Once a week"], "Binders trap phosphate from food."),
     F(37, "What is the brand name of sucroferric oxyhydroxide?", "Velphoro", ["Fosrenol", "Renvela", "PhosLo"], "Velphoro is the iron-based non-calcium binder."),
     F(37, "Which of these phosphate binders is calcium-free?", "Renagel", ["PhosLo", "Eliphos", "Phoslyra"], "Renagel (sevelamer) contains no calcium."),
     /* lo20: vitamin D, cinacalcet, surgery, tertiary, hungry bones */

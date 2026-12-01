@@ -15,7 +15,7 @@
     F(19, "Which can cause a LOW serum electrolyte level?", "Shift of the ion into cells", ["Relative fluid loss", "Excess intake", "Shift out of cells"], "A shift into cells lowers the serum value."),
     // Potassium generalities
     F(22, "About what percent of total body potassium is intracellular?", "98%", ["60%", "85%", "50%"], "Almost all potassium sits inside cells."),
-    F(24, "Up to how much potassium can healthy kidneys excrete per day?", "6 mEq/kg/day", ["0.6 mEq/kg/day", "60 mEq/kg/day", "1 mEq/kg/day"], "This high capacity protects against high intake."),
+    F(24, "Why is dietary potassium alone rarely enough to cause hyperkalemia in healthy people?", "The kidneys can raise excretion a great deal", ["The gut does not absorb potassium", "Cells destroy excess potassium", "Sweat removes most of it"], "Healthy kidneys have a very high capacity to excrete K."),
     F(26, "Under aldosterone, which ion is kept and which is wasted?", "Sodium kept, potassium wasted", ["Potassium kept, sodium wasted", "Both kept", "Both wasted"], "Aldosterone trades K out for Na in."),
     F(28, "Which role belongs to the sodium-potassium flux?", "Generating the potential for nerve impulses", ["Building bone mineral", "Carrying oxygen", "Forming gastric acid"], "The Na-K gradient is the basis of nerve and muscle electrical activity."),
     // Hypokalemia
@@ -41,14 +41,14 @@
     F(60, "Calcium chloride 10% is given at what dose?", "10 mL over 10 minutes", ["30 mL over 10 minutes", "100 mL over 1 hour", "1 mL push"], "Calcium chloride is stronger, so the volume is smaller."),
     F(61, "What is the insulin infusion option in the deck?", "10 units regular insulin in 500 mL D10 over 60 minutes", ["100 units in 50 mL NS over 5 minutes", "1 unit/kg subcutaneous", "10 units glargine (Lantus)"], "Regular insulin with dextrose shifts K into cells."),
     F(61, "One amp of D50 contains how much glucose?", "25 g", ["5 g", "50 g", "10 g"], "50 mL of 50% dextrose is 25 g."),
-    F(62, "What IV furosemide (Lasix) dose is used to remove potassium?", "40-160 mg", ["5-10 mg", "500 mg", "1 g"], "The deck gives 40-160 mg IV."),
+    F(62, "In severe hyperkalemia, which drug class removes potassium through the urine?", "Loop diuretics such as furosemide (Lasix)", ["Potassium-sparing diuretics", "Beta-blockers", "ACE inhibitors"], "Loop diuretics increase renal potassium loss."),
     F(62, "How does patiromer (Veltassa) lower potassium?", "Exchanges potassium for other cations in the gut", ["Shifts potassium into cells", "Stabilizes the cardiac membrane", "Blocks aldosterone"], "It binds K in the GI tract."),
     F(64, "A dialysis patient will be NPO before surgery; what prevents hyperkalemia?", "IV dextrose", ["IV potassium chloride", "Oral potassium bicarbonate", "Stopping all IV fluids"], "Dextrose keeps insulin up and K inside cells."),
     // Magnesium generalities
-    F(67, "What is the average daily magnesium intake?", "360 mg", ["36 mg", "1600 mg", "3 g"], "The deck gives 360 mg per day."),
+    F(67, "Where is most of the body's magnesium stored?", "Bone", ["Plasma", "Liver", "Red blood cells"], "About 60% of body Mg is in the skeleton and under 1% is in serum."),
     F(68, "Why does a low magnesium persist in the blood?", "Bone stores take weeks to refill the ECF", ["The kidney cannot reabsorb Mg", "Mg is destroyed in the liver", "PTH lowers Mg"], "Mg doesn't move readily out of bone."),
     F(69, "Magnesium assists which blood function?", "Coagulation and platelet aggregation", ["Oxygen transport", "Antibody production", "Red cell production"], "Mg is a cofactor in clotting."),
-    F(70, "How much magnesium do the kidneys normally excrete daily?", "About 120 mg", ["About 12 mg", "About 1200 mg", "About 360 mg"], "The deck gives about 120 mg per day."),
+    F(70, "Which organ is the main regulator of magnesium?", "Kidney", ["Parathyroid gland", "Adrenal gland", "Liver"], "No hormone controls Mg, so the kidney does most of the work."),
     // Hypomagnesemia
     F(73, "Which alcohol-related problem contributes to hypomagnesemia?", "Steatorrhea from pancreatitis", ["Polycythemia", "Hypercalcemia", "Hyperkalemia"], "Fat malabsorption loses Mg in stool."),
     F(75, "Which antibiotic class causes hypomagnesemia?", "Aminoglycosides such as gentamicin", ["Penicillins", "Macrolides", "Tetracyclines"], "Aminoglycosides cause renal Mg wasting."),
@@ -59,12 +59,12 @@
     F(83, "Magnesium infusions continue until serum Mg is above what level?", "0.8 mEq/L", ["2.5 mEq/L", "4 mEq/L", "1.5 mEq/L"], "The deck repeats the infusion until above 0.8."),
     F(85, "Which diuretic could help a patient with renal Mg wasting keep magnesium?", "Amiloride (Midamor)", ["Furosemide (Lasix)", "Hydrochlorothiazide (Microzide)", "Acetazolamide (Diamox)"], "K-sparing diuretics increase Mg reabsorption."),
     // Hypermagnesemia
-    F(89, "Rectal magnesium sulfate can raise plasma Mg as high as what?", "6-16 mEq/L", ["2-3 mEq/L", "1.5-2.5 mEq/L", "30-40 mEq/L"], "Large enemas give very high levels."),
+    F(89, "Which over-the-counter products can cause hypermagnesemia?", "Epsom salts and magnesium laxatives or enemas", ["Calcium carbonate antacids", "Potassium chloride tablets", "Iron supplements"], "These deliver large magnesium loads."),
     F(89, "Magnesium citrate raises Mg more in patients with which condition?", "GI disease such as ulcer or colitis", ["Hypertension", "Asthma", "Hypothyroidism"], "Inflamed gut absorbs more magnesium."),
     F(90, "How does high magnesium cause hypocalcemia?", "It inhibits PTH secretion", ["It increases calcitonin", "It binds calcium in plasma", "It increases urinary calcium"], "Both high and low Mg disturb PTH."),
     F(91, "Which symptom appears first as magnesium climbs past 4?", "Nausea and flushing", ["Apnea", "Complete heart block", "Flaccid quadriplegia"], "The 4-6 range brings mild symptoms."),
     F(92, "Mg is 7; which ECG change is expected?", "Prolonged QT interval", ["U waves", "Peaked T waves", "Shortened PR"], "High Mg lengthens PR, QRS and QT."),
-    F(95, "How much IV elemental calcium is given for severe hypermagnesemia with GFR below 15?", "100-200 mg over 5-10 minutes", ["1-2 g over 2 minutes", "10 g over 1 hour", "None, only dialysis"], "Calcium bridges until dialysis."),
+    F(95, "Hypermagnesemia with GFR of 10 and bradycardia: which combination is used?", "IV calcium and hemodialysis", ["Stopping Mg only", "Normal saline only", "Oral phosphate binder"], "Severely impaired kidneys need dialysis, with calcium as a bridge."),
     // Chloride
     F(98, "Chloride is the major anion of which compartment?", "Extracellular fluid", ["Intracellular fluid", "Bone", "Red cells"], "Chloride pairs with sodium outside cells."),
     F(99, "Chloride is reabsorbed in proportion to what?", "Sodium and water", ["Potassium only", "Phosphate", "Glucose"], "Cl follows Na and water in the proximal tubule."),
@@ -74,11 +74,11 @@
     F(106, "Which psychiatric drug class is linked to dilutional hypochloremia?", "Tricyclic antidepressants", ["Benzodiazepines", "Stimulants", "Lithium"], "Tricyclics are on the deck's list."),
     F(107, "Which respiratory state is linked to hypochloremia?", "Compensated respiratory acidosis", ["Acute respiratory alkalosis", "Normal ventilation", "Hyperventilation"], "Retained bicarbonate in chronic CO2 retention lowers chloride."),
     F(108, "Which hormone drug is on the hypochloremia list?", "ACTH", ["Insulin", "Levothyroxine (Synthroid)", "Estrogen"], "ACTH and corticosteroids lower chloride."),
-    F(111, "What is the maximum IV KCl rate given for chloride replacement?", "20 mEq per hour", ["40 mEq per hour", "5 mEq per hour", "100 mEq per hour"], "The deck gives KCl 20 mEq/h IV."),
+    F(111, "If normal saline is not enough for hypochloremia, what adds more chloride?", "Potassium chloride", ["Sodium bicarbonate", "Magnesium sulfate", "Calcium carbonate"], "KCl supplies extra chloride by mouth or IV."),
     F(113, "Hyperchloremia usually accompanies which sodium disorder?", "Hypernatremia", ["Hyponatremia", "Normal sodium always", "SIADH"], "High chloride follows high sodium."),
     // Phosphate
-    F(117, "What share of ECF phosphate is bound to proteins?", "About 10%", ["About 50%", "About 85%", "About 1%"], "30-40% is bound to Na, Ca and Mg."),
-    F(118, "What share of dietary phosphate is absorbed?", "70-90%", ["About 33%", "10-20%", "100%"], "Most phosphate is absorbed in the small intestine."),
+    F(117, "Most body phosphate is bound to which ion in bone?", "Calcium", ["Sodium", "Potassium", "Chloride"], "Bone mineral is calcium phosphate."),
+    F(118, "Which factor lowers intestinal phosphate absorption?", "Antacids containing aluminum, calcium or magnesium", ["Calcitriol", "Growth hormone", "High-protein meals"], "Antacids bind phosphate in the gut."),
     F(119, "Phosphate is a component of which molecule?", "Nucleic acids (DNA and RNA)", ["Hemoglobin's iron", "Cholesterol", "Bile salts"], "Phosphate forms the DNA backbone."),
     F(123, "FGF23 blocks the conversion of calcidiol to what?", "Calcitriol", ["Cholecalciferol", "Calcitonin", "PTH"], "Less calcitriol means less phosphate absorption."),
     F(126, "Where does glycolysis mainly occur?", "Liver and skeletal muscle", ["Bone and teeth", "Kidney and bladder", "Lungs and skin"], "These tissues pull phosphate in to make ATP."),
