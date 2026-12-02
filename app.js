@@ -105,7 +105,11 @@
   function setNav(which) {
     document.getElementById("nav-lectures").classList.toggle("active", which === "lectures");
     document.getElementById("nav-schedule").classList.toggle("active", which === "schedule");
+    var q = document.getElementById("nav-questions"); if (q) q.classList.toggle("active", which === "questions");
   }
+  // The Questions hub (questions-hub.js) opens its own view through these.
+  window.PasemSetNav = setNav;
+  window.PasemHideAll = function () { clearSessions(); studyView.hidden = true; workspace.hidden = true; };
   function showSchedule() {
     clearSessions(); studyView.hidden = true;
     document.querySelectorAll(".walkthrough-view").forEach(function (view) { view.hidden = true; });
@@ -395,6 +399,7 @@
     if (!window.confirm("Reset all saved GU progress on this device?")) return;
     progress = {}; Object.keys(localStorage).forEach(function (key) { if (key.indexOf("gu:") === 0) localStorage.removeItem(key); });
     clearSessions(); writeStore(progressKey, progress); renderProgress(); if (!studyView.hidden) renderStudy();
+    var qv = document.getElementById("questions-view"); if (qv && !qv.hidden && window.PasemOpenQuestions) window.PasemOpenQuestions();
   });
   renderProgress();
   if (semester.courses.length) openCourse(semester.courses[0]);
