@@ -628,4 +628,24 @@
     },
     flashOtherLabel: "Other"
   });
+  createDiseasesTool({
+    data: window.GU_MEDICATIONS,
+    title: "Medications", one: "medication", many: "medications",
+    groupOne: "drug class", groupMany: "drug classes",
+    launchId: "gu-meds-launch", viewId: "gu-meds-view", contentId: "gu-meds-content", backId: "gu-meds-back",
+    progressKey: "gu:medications:gu-nephrology:progress",
+    brands: window.GU_BRANDS, brandsLaunchId: "gu-brands-launch",
+    eyebrow: "GU / Nephrology · every drug you need to know",
+    intro: "Every drug in the GU lectures, grouped by class instead of by lecture because the same drugs come back across lectures (loop diuretics in AKI, CKD, Glomerular and Electrolytes; NSAIDs in Stones, AKI and Glomerular). Each one has the same five parts: what it treats, how it works, contraindications, side effects, and must-know pearls, with the lectures that teach it.",
+    note: "Use Flashcards to drill one part at a time (for example only contraindications), and Practice for case-style questions with a one-line why. \"Which drug when\" ties it together: the hyperkalemia pillars, drugs that hurt the kidney, UTI antibiotic choice, poisonings, testosterone and ED. Doses appear only where the lecture objectives ask for them (Electrolytes). Facts not on the slides are marked (standard teaching).",
+    flashcards: true,
+    flashPrompts: {
+      uses: { label: "What it treats", prompt: "What does it treat?" },
+      moa: { label: "How it works", prompt: "How does it work?" },
+      avoid: { label: "Contraindications", prompt: "Contraindications and cautions?" },
+      se: { label: "Side effects", prompt: "Side effects?" },
+      pearls: { label: "Pearls", prompt: "Must-know pearls?" }
+    },
+    flashOtherLabel: "Which-drug-when tables"
+  });
 }());
