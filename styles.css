@@ -685,3 +685,43 @@ button.flash-topic{font:inherit;font-size:13px}
 .qh-slides{margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}.qh-slide-btn{border:1px solid var(--border);background:var(--surface);color:var(--text);border-radius:8px;padding:3px 9px;font:inherit;font-size:12px;cursor:pointer}#qh-slide-box{flex-basis:100%}.qh-slide-img{width:100%;border-radius:10px;margin-top:8px;border:1px solid var(--border)}
 @media(max-width:640px){.qh-stats{grid-template-columns:1fr 1fr 1fr;gap:6px}.qh-stats div{padding:9px 10px}.qh-stats b{font-size:17px}.qh-sub{grid-template-columns:auto 1fr}.qh-count{grid-column:2}}
 @media(max-width:480px){.site-header{padding-left:16px;padding-right:16px}.brand div{display:none}.brand{gap:0}.top-nav{gap:4px;margin-right:6px}.nav-btn{padding:6px 8px}.reset-button{max-width:46px;font-size:10px}}
+/* GU figure kit (gu-figures.js) */
+.gf-on{stroke:var(--gold)!important}.c3-glom.gf-on{fill:rgba(232,194,122,.3)}.c3-tubule.gf-on{stroke:rgba(232,194,122,.9)}
+.gf-bowman{fill:rgba(111,150,210,.08);stroke:rgba(111,150,210,.6);stroke-width:1.5}.gf-pipe{stroke:rgba(220,142,137,.75);stroke-linecap:round}.gf-pipe.gf-on{stroke:var(--gold)}
+.gf-tuft{fill:none;stroke:var(--red);stroke-width:2}
+.gf-blood{fill:rgba(220,142,137,.14);stroke:rgba(220,142,137,.4)}.gf-urine{fill:rgba(232,194,122,.08);stroke:rgba(232,194,122,.35)}.gf-prot{fill:#83b6e3}
+.gf-endo{stroke:rgba(242,237,228,.65);stroke-width:4;fill:none}.gf-gbm{fill:rgba(182,165,224,.35);stroke:rgba(182,165,224,.7)}.gf-foot{fill:rgba(126,194,148,.35);stroke:rgba(126,194,148,.8)}
+.gf-on .gf-endo{stroke:var(--gold)}.gf-on .gf-gbm,.gf-on .gf-foot{stroke:var(--gold);stroke-width:2}
+.gf-kid{fill:rgba(220,142,137,.22);stroke:rgba(220,142,137,.75);stroke-width:1.6}.gf-kid.gf-on{fill:rgba(232,194,122,.22)}
+.gf-pelvis{fill:rgba(232,194,122,.35);stroke:rgba(232,194,122,.8)}.gf-hydro{fill:rgba(111,150,210,.45);stroke:#83b6e3}
+.gf-ureter{fill:none;stroke:rgba(232,194,122,.7);stroke-width:4;stroke-linecap:round}.gf-ureter.gf-wide{stroke:#83b6e3;stroke-width:8}.gf-ureter.gf-on{stroke-width:6}
+.gf-bladder{fill:rgba(232,194,122,.18);stroke:rgba(232,194,122,.8);stroke-width:1.6}.gf-bladder.gf-full{fill:rgba(111,150,210,.35);stroke:#83b6e3}.gf-bladder.gf-on{stroke-width:3}
+.gf-prostate{fill:rgba(182,165,224,.35);stroke:rgba(182,165,224,.85)}.gf-prostate.gf-big{fill:rgba(220,142,137,.4);stroke:var(--red)}
+.gf-narrow{fill:none;stroke:var(--gold);stroke-width:2}.gf-block{fill:var(--red)}.gf-stone{fill:#d9cbb0;stroke:#8a7a5c}
+.gf-up{fill:none;stroke:var(--red);stroke-width:2;stroke-dasharray:5 4;animation:sx-dash 1.2s linear infinite}
+.gf-cortex{fill:rgba(220,142,137,.2);stroke:rgba(220,142,137,.75);stroke-width:1.6}.gf-pyr{fill:rgba(220,142,137,.42);stroke:rgba(220,142,137,.7)}
+.gf-calyx{fill:rgba(232,194,122,.35);stroke:rgba(232,194,122,.8)}.gf-pelvisx{fill:rgba(232,194,122,.35);stroke:rgba(232,194,122,.8)}
+.gf-cortex.gf-on,.gf-pyr.gf-on,.gf-calyx.gf-on,.gf-pelvisx.gf-on{stroke:var(--gold);stroke-width:2.5}
+.gf-art{stroke:var(--red);stroke-width:6;stroke-linecap:round}.gf-vein{stroke:#6f96d2;stroke-width:7;stroke-linecap:round}
+.gf-axis{display:grid;gap:10px;max-width:520px;margin:0 auto}.gf-ax-col{display:flex;flex-direction:column;align-items:center;gap:6px}
+.gf-ax-box{position:relative;min-width:180px;text-align:center;background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:8px 12px}.gf-ax-box span{display:block;font-size:20px}.gf-ax-box b{display:block}.gf-ax-box small{color:var(--muted)}
+.gf-ax-box.broken{border-color:var(--red);background:rgba(220,142,137,.12)}.gf-ax-box em{display:block;color:var(--red);font:600 11px "DM Mono",monospace;font-style:normal}
+.gf-ax-pair{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.gf-ax-pair .gf-ax-box{min-width:150px}.gf-ax-arrow{color:var(--muted);font:500 12px "DM Mono",monospace;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
+.gf-chip{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid var(--border);background:var(--surface)}.gf-chip.bad{border-color:var(--red);color:var(--red)}.gf-chip.ok{border-color:var(--green);color:var(--green)}
+.gf-ax-fb{font-size:13px;color:var(--muted);text-align:center;border-top:1px dashed var(--border);padding-top:8px}
+.gf-labs{max-width:520px;margin:0 auto;border:1px solid var(--border);border-radius:12px;overflow:hidden;background:var(--surface)}.gf-labs-head{padding:8px 12px;font:600 12px "DM Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border)}
+.gf-lab{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:7px 12px;border-bottom:1px solid var(--border)}.gf-lab:last-child{border-bottom:0}.gf-lab b{text-align:right;font-family:"DM Mono",monospace}.gf-lab small{grid-column:1/-1;color:var(--muted)}
+.gf-lab i{font-style:normal}.gf-lab.hi b,.gf-lab.crit b{color:var(--red)}.gf-lab.lo b{color:#83b6e3}.gf-lab.crit{background:rgba(220,142,137,.1)}
+.gf-abg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:460px;margin:0 auto}.gf-abg-cell{text-align:center;background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:10px 6px}
+.gf-abg-cell small,.gf-abg-cell em{display:block;color:var(--muted);font:500 11px "DM Mono",monospace;font-style:normal}.gf-abg-cell strong{display:block;font-size:22px}.gf-abg-cell b{display:block}
+.gf-abg-cell.hi b{color:var(--red)}.gf-abg-cell.lo b{color:#83b6e3}.gf-abg-cell.ok b{color:var(--green)}.gf-abg-read{grid-column:1/-1;text-align:center;margin:4px 0 0;font-weight:600}
+.gf-grid{stroke:rgba(220,142,137,.12);stroke-width:.7}.gf-trace{fill:none;stroke:var(--text);stroke-width:2;stroke-linejoin:round}
+.gf-kdigo{display:grid;grid-template-columns:auto repeat(3,1fr);gap:4px;max-width:440px;margin:0 auto;font:500 12px "DM Mono",monospace;text-align:center}.gf-kdigo b{font-weight:600}.gf-kdigo b small{display:block;color:var(--muted);font-weight:400;font-size:10px}
+.gf-kg{text-align:left;padding-right:6px}.gf-kc{border-radius:6px;min-height:30px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#14110f}
+.gf-kc.g{background:rgba(126,194,148,.75)}.gf-kc.y{background:rgba(232,214,122,.8)}.gf-kc.o{background:rgba(232,160,100,.85)}.gf-kc.r{background:rgba(220,110,106,.9)}.gf-kc.on{outline:3px solid var(--text);outline-offset:1px}
+.gf-kdigo-note{grid-column:1/-1;color:var(--muted);font-size:12px;font-family:inherit;margin:6px 0 0}
+.gf-pin{fill:var(--gold);stroke:#14110f;stroke-width:1.5}.gf-pin.bad{fill:var(--red)}.gf-pin.blue{fill:#83b6e3}.gf-pin.good{fill:var(--green)}
+.gf-lig{stroke:rgba(242,237,228,.7);stroke-width:4;stroke-linecap:round}.gf-canal{stroke:rgba(232,194,122,.35);stroke-width:14;stroke-linecap:round;fill:none}
+.gf-ring{fill:#14110f;stroke:rgba(242,237,228,.6);stroke-width:1.5}.gf-ring.gf-on{stroke:var(--red);stroke-width:3}.gf-tri{fill:rgba(182,165,224,.12);stroke:rgba(182,165,224,.5);stroke-dasharray:3 3}.gf-tri.gf-on{fill:rgba(220,142,137,.2);stroke:var(--red)}
+.gf-bulge{fill:none;stroke:var(--red);stroke-width:3;stroke-dasharray:6 4;animation:sx-dash 1.2s linear infinite}.gf-bulgec{fill:rgba(220,142,137,.35);stroke:var(--red);stroke-width:2}
+.gf-slide{max-width:640px;margin:0 auto;position:relative}.gf-slide img{width:100%;border-radius:10px;border:1px solid var(--border);display:block;background:#fff}.gf-slide span{position:absolute;right:8px;bottom:8px;background:rgba(20,17,15,.75);color:var(--text);font:500 11px "DM Mono",monospace;padding:2px 8px;border-radius:999px}

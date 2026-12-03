@@ -58,6 +58,14 @@ Built with Learn/Test/Apply/Recall: GU Anatomy & Physiology (10 objective blocks
 - Questions are generated, two per hallmark. Hallmark texts must be unique within a lecture. Ids `hm-*`; question ids `<condition id>|<index>`: only APPEND hallmarks. Progress `gu:hallmarks:gu-nephrology:progress`.
 - Built (2026-12-03): all 14 lectures, 240 conditions, 856 hallmarks, 1712 questions. AKI Part I (physiology) uses the states and drugs the deck ties to each kidney job. Add a file for each new lecture. Run `node scripts/validate-hallmarks.cjs` after editing.
 
+## Tiers
+
+- Anna (2026-12-03, ported from pasem2 Cardio 3; "do it good, don't fake out"): the course in three passes (Tier 1 Foundations, Tier 2 Standard details, Tier 3 The weeds), each split by lecture into small chunks. Launch `#gu-tiers-launch` (after Hallmarks in the `data-course-tools="gu-nephrology"` row), view `#gu-tiers-view`.
+- `tiers.js` (engine, copied from pasem2) + `data/tiers-gu.js` (`window.GU_TIERS`: tiers with `tools` launch buttons, `lectures` in schedule order, `titles`, placeholder `units`) + one file per lecture `data/tiers-gu-<lecture id>.js` (Slide by slide ids), script tags after `data/tiers-gu.js` and before `tiers.js` (`scripts/add-script.sh data/tiers-gu-<lec>.js tiers.js`). Each sets `units["<tier>|<lecture>"] = { chunks: [{ id, title, goal, pages: [{ title, fig, html }], remember, check: [Q x3+], bank: [Q] }] }`.
+- Learn is a STORY: one idea per page, a picture on every page, patient stories welcome; no text-card pages. Figures come from `gu-figures.js` (`window.GUFigure`, loaded before `brain-maps.js` so map boxes can use them too); every type is listed at its top: generic tiles/flow/cycle/grid/quad/eq/bars/line/meter/ladder/vs/patient/slider/monitor, real `slide` pictures, and GU drawings `nephron`, `glom` (two taps), `barrier`, `tract`, `kidney`, `axis`, `labs`, `abg`, `kwave`, `kdigo`, `body`, `hernia`.
+- Progress `gu:tiers:gu-nephrology:progress`; ids `<tier>|<lecture>|<chunk>` and `...|check|<i>` / `...|bank|<i>`: never rename a chunk, only append pages and questions. Same question rules as everywhere (LO-testable only, one-sentence why). Run `node scripts/validate-tiers.cjs` after editing (checks figure types and slide pictures exist).
+- Built: GU Anatomy & Physiology (25 chunks, 100 questions).
+
 ## Questions hub
 
 - Anna (2026-12-02): she wants MORE questions (not an Anki deck), each tied to what it covers so new batches fill gaps instead of repeating. Header button `#nav-questions` opens `#questions-view`: Practice tab (per-lecture rounds of 20, unanswered first, per-LO practice, my misses; a miss comes back once; "What this tests" lists the sub-objectives, and on a miss offers the slide pictures) and Coverage tab (every lecture → objectives → sub-objectives with question count and answered count; red = no questions, gold = 1-2, green = 3+; filters Everything / Gaps / Not answered yet).
