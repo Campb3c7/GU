@@ -141,7 +141,7 @@
       Q("moa", "Why does a PDE-5 inhibitor do nothing without sexual stimulation?", ["It only preserves cGMP made after NO is released", "It needs testosterone to activate it", "It works only at night", "It blocks prostaglandin E1"], 0, "PDE-5 inhibitors slow cGMP breakdown, but stimulation must first release NO to make cGMP.")
     ]),
 
-    Med("med-alprostadil", "Alprostadil (Caverject, Edex, MUSE)", "Prostaglandin E1 injected into the penis or placed in the urethra; works without nitric oxide", MH, {
+    Med("med-alprostadil", "Alprostadil (Caverject, Edex, MUSE)", "Prostaglandin E1 injected into the penis or placed in the urethra; works without nitric oxide", MH.concat(["GU Emergencies"]), {
       uses: ul(["ED that fails or can't use PDE-5 inhibitors.", "<strong>Caverject and Edex</strong>: intracavernosal injection, the <strong>most effective</strong> drug for ED, but not first line because it's an injection.",
         "<strong>MUSE</strong>: intraurethral pellet, much less effective than injection."]),
       moa: "<p>Prostaglandin E1 activates adenylyl cyclase → more <strong>cAMP</strong> → less calcium in smooth muscle → the corpora and penile arteries dilate. It <strong>doesn't need nitric oxide</strong>, so it can work when the NO pathway is damaged (diabetes, after radical prostatectomy).</p>",
@@ -154,7 +154,8 @@
       Q("uses", "Which alprostadil product is placed in the urethra?", ["MUSE", "Caverject", "Edex", "Stendra"], 0, "MUSE is the intraurethral alprostadil pellet."),
       Q("se", "A man using Caverject has an erection lasting 5 hours. What is this?", ["Priapism, an emergency", "A normal response to the drug", "A sign he needs more drug", "Peyronie disease"], 0, "Priapism is a known risk of intracavernosal alprostadil."),
       Q("se", "After several months of injections, a man feels a firm plaque on the side of his penis. What caused it?", ["Fibrosis at the injection site", "A testicular tumor", "A urethral stricture", "Secondary testosterone exposure"], 0, "Plaques and fibrosis at the injection site are adverse effects of intracavernosal alprostadil."),
-      Q("se", "A man using MUSE has burning in the urethra and now struggles to void. Why?", ["Intraurethral alprostadil can cause pain and stricture", "MUSE causes kidney stones", "MUSE raises the PSA", "MUSE causes priapism only"], 0, "Urethral pain and stricture are the intraurethral form's adverse effects.")
+      Q("se", "A man using MUSE has burning in the urethra and now struggles to void. Why?", ["Intraurethral alprostadil can cause pain and stricture", "MUSE causes kidney stones", "MUSE raises the PSA", "MUSE causes priapism only"], 0, "Urethral pain and stricture are the intraurethral form's adverse effects."),
+      Q("se", "A 58-year-old who injects Caverject for ED has a painful erection lasting 6 hours, and ice packs failed. What is the ED treatment with urology?", ["Corporal aspiration with phenylephrine", "Another Caverject dose", "Sildenafil (Viagra) by mouth", "Watchful waiting overnight"], 0, "Priapism from ED therapy is treated by aspirating the corpus cavernosum and injecting an alpha agonist.")
     ]),
 
     Med("med-pe-drugs", "Premature ejaculation drugs (paroxetine (Paxil), other SSRIs, lidocaine-prilocaine spray)", "SSRIs (paroxetine first) and topical anesthetics delay ejaculation", MH, {

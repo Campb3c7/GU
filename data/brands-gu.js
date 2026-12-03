@@ -124,7 +124,19 @@
       B("br-mycophenolate", "mycophenolate mofetil", ["CellCept"], "Immunosuppressants and cancer", ["med-transplant-immuno"]),
       B("br-pembrolizumab", "pembrolizumab", ["Keytruda"], "Immunosuppressants and cancer", ["med-pembrolizumab"], "Adjuvant for 1 year after nephrectomy in high-risk RCC."),
       B("br-axitinib", "axitinib", ["Inlyta"], "Immunosuppressants and cancer", ["med-pembrolizumab"]),
-      B("br-leuprolide", "leuprolide", ["Lupron Depot", "Eligard"], "Immunosuppressants and cancer", ["med-adt"], "Androgen deprivation for prostate cancer.")
+      B("br-leuprolide", "leuprolide", ["Lupron Depot", "Eligard"], "Immunosuppressants and cancer", ["med-adt"], "Androgen deprivation for prostate cancer."),
+      // GU Emergencies
+      B("br-doxycycline", "doxycycline", ["Vibramycin", "Doryx"], "GU emergency drugs", ["med-doxycycline"], "With ceftriaxone (Rocephin) for STI-type infections in men 35 or younger."),
+      B("br-clindamycin", "clindamycin", ["Cleocin"], "GU emergency drugs", ["med-clindamycin", "med-necrotizing"]),
+      B("br-meropenem", "meropenem", ["Merrem"], "GU emergency drugs", ["med-necrotizing"], "An IV carbapenem: one Fournier's option."),
+      B("br-vancomycin", "vancomycin", ["Vancocin"], "GU emergency drugs", ["med-necrotizing"]),
+      B("br-clotrimazole", "clotrimazole cream", ["Lotrimin"], "GU emergency drugs", ["med-topical-antifungal"]),
+      B("br-miconazole", "miconazole cream", ["Micatin", "Monistat-Derm"], "GU emergency drugs", ["med-topical-antifungal"]),
+      B("br-betamethasone", "betamethasone cream", ["Diprolene"], "GU emergency drugs", ["med-topical-steroid"], "For phimosis."),
+      B("br-hydrocortisone", "hydrocortisone 1% cream", ["Cortaid"], "GU emergency drugs", ["med-topical-steroid"], "For contact-dermatitis balanitis."),
+      B("br-phenylephrine", "phenylephrine", ["Neo-Synephrine"], "GU emergency drugs", ["med-priapism-alpha"]),
+      B("br-epinephrine", "epinephrine", ["Adrenalin"], "GU emergency drugs", ["med-priapism-alpha"]),
+      B("br-pseudoephedrine", "pseudoephedrine", ["Sudafed"], "GU emergency drugs", ["med-priapism-alpha"], "Also a cause of urinary retention.")
     ]
   };
 }());

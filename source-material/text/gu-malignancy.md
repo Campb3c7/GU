@@ -646,5 +646,6 @@
 
 - ‘Herd’ it’s the end of the presentation…
 - Many ways to contact me:
+- Pamela.wireman@kc.edu
 - Discussion Board
 - Office Hours

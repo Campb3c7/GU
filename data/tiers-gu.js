@@ -23,12 +23,12 @@
       tools: [{ label: "Go slide by slide", launch: "gu-slides-launch" }] }
   ];
   var lectures = ["gu-anatomy-physiology", "gu-history-physical", "mens-health-pharm", "aki-part-1", "aki-part-2", "ckd-part-3", "ckd-part-4",
-    "gu-malignancy", "gu-procedures", "acid-base", "glomerular-disorders", "urinary-tract", "kidney-stones", "electrolytes"];
+    "gu-malignancy", "gu-procedures", "acid-base", "glomerular-disorders", "urinary-tract", "gu-emergencies", "kidney-stones", "electrolytes"];
 
   var titles = { "gu-anatomy-physiology": "GU Anatomy & Physiology", "gu-history-physical": "GU History & Physical", "mens-health-pharm": "Men's Health & Pharmacology",
     "aki-part-1": "AKI Part I: renal physiology", "aki-part-2": "AKI Part II", "ckd-part-3": "CKD Part III", "ckd-part-4": "CKD Part IV: complications",
     "gu-malignancy": "GU Malignancy", "gu-procedures": "GU Procedures", "acid-base": "Acid-Base", "glomerular-disorders": "Glomerular Disorders",
-    "urinary-tract": "GU Infections", "kidney-stones": "Kidney Stones", "electrolytes": "Electrolytes (K, Mg, Cl, Phos)" };
+    "urinary-tract": "GU Infections", "gu-emergencies": "GU Emergencies", "kidney-stones": "Kidney Stones", "electrolytes": "Electrolytes (K, Mg, Cl, Phos)" };
 
   function placeholder() {
     return { placeholder: true, chunks: [{ id: "main", title: "Coming soon", goal: "", pages: [{ title: "Coming soon", html: "<p>This part hasn't been written yet.</p>" }], remember: [], check: [], bank: [] }] };
