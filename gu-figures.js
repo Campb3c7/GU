@@ -24,7 +24,8 @@
      kdigo {g: G1|G2|G3a|G3b|G4|G5, a: A1|A2|A3}                               the CKD heat map
      body {pins: [[spot, label, tone]], sex}   spots: brain, eyes, mouth, neck, heart, lungs, liver, stomach,
                                                kidneyL, kidneyR, flankL, flankR, bladder, groinL, groinR, genitals, hands, legs, feet, skin, bones
-     hernia {hi: direct|indirect|femoral}                                      the right groin with rings, ligament, vessels */
+     hernia {hi: direct|indirect|femoral}                                      the right groin with rings, ligament, vessels
+     erect {hi: [no|cgmp|pde|pde5|nitrate|pge|camp|alprost|relax|fill|erect]}  the two erection pathways and where ED drugs act */
 (function () {
   "use strict";
   var uid = 0;
@@ -294,6 +295,20 @@
       '<div class="gf-ax-fb">↺ testosterone (+ inhibin) tells the brain “enough, slow down”' + (b === "primary" ? ': with the brake gone, LH and FSH climb' : b === "secondary" ? ': the brain is the broken part, so LH and FSH stay low' : "") + '</div></div>';
   };
 
+  /* ======================= erection pathways (where ED drugs act) ======================= */
+  F.erect = function (f) {
+    var hi = [].concat(f.hi || []);
+    function st(t, k) { return '<span class="gf-er-step' + (hi.indexOf(k) >= 0 ? " on" : "") + '">' + t + '</span>'; }
+    function drug(t, k, tone) { return '<span class="gf-er-drug ' + (tone || "") + (hi.indexOf(k) >= 0 ? " on" : "") + '">' + t + '</span>'; }
+    var a = '<div class="gf-er-col"><b class="gf-er-h">Pathway 1 · nitric oxide</b>' + st("Stimulus → ACh → NO", "no") + '<i>↓</i>' + st("guanylate cyclase: GTP → cGMP", "cgmp") +
+      '<div class="gf-er-side">' + drug("PDE-5 breaks cGMP down", "pde", "bad") + drug("PDE-5 inhibitors block that", "pde5", "ok") + drug("Nitrates also raise cGMP → BP crash", "nitrate", "bad") + '</div></div>';
+    var b = '<div class="gf-er-col"><b class="gf-er-h">Pathway 2 · prostaglandin</b>' + st("Stimulus → ACh or PGE", "pge") + '<i>↓</i>' + st("adenylyl cyclase: ATP → cAMP", "camp") +
+      '<div class="gf-er-side">' + drug("Alprostadil (PGE1) drives this directly, no NO needed", "alprost", "ok") + '</div></div>';
+    return '<div class="gf-erect"><div class="gf-er-two">' + a + b + '</div><i class="gf-er-join">↓ both ↓</i>' +
+      st("Ca²⁺ in smooth muscle falls → cavernous sinuses + penile arteries relax", "relax") + '<i class="gf-er-join">↓</i>' +
+      st("Blood rushes in, pressure rises, emissary veins squeezed shut", "fill") + '<i class="gf-er-join">↓</i>' + st("Erection", "erect") + '</div>';
+  };
+
   /* ======================= lab report ======================= */
   F.labs = function (f) {
     var mark = { hi: "▲", lo: "▼", crit: "‼", ok: "" };
@@ -365,7 +380,9 @@
     s += '<g class="c3-body"><circle cx="160" cy="44" r="28"/><path d="M118,84 L202,84 Q224,86 226,108 L232,232 L88,232 L94,108 Q96,86 118,84 Z"/>' +
       '<path d="M94,100 L64,190 L74,262 L90,262 L88,196 L110,130"/><path d="M226,100 L256,190 L246,262 L230,262 L232,196 L210,130"/>' +
       '<path d="M92,232 L118,394 L152,394 L156,262 L164,262 L168,394 L202,394 L228,232 Z"/></g></g>';
-    var pins = (f.pins || []).map(function (p) { var at = SPOT[p[0]] || [160, 200]; return { p: p, x: at[0] + 120, y: at[1], right: at[0] >= 160 }; });
+    var pins = (f.pins || []).map(function (p) { var at = SPOT[p[0]] || [160, 200]; return { p: p, x: at[0] + 120, y: at[1], right: at[0] > 160, mid: at[0] === 160 }; });
+    var nr = pins.filter(function (q) { return q.right; }).length, nl = pins.filter(function (q) { return !q.right && !q.mid; }).length;
+    pins.forEach(function (q) { if (q.mid) { q.right = nr <= nl; if (q.right) nr += 1; else nl += 1; } });
     [true, false].forEach(function (side) {
       var list = pins.filter(function (q) { return q.right === side; }).sort(function (a, b) { return a.y - b.y; }), last = -99;
       list.forEach(function (q) { q.ly = Math.max(q.y, last + 34, 20); last = q.ly; });
