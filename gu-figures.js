@@ -5,7 +5,7 @@
      grid {cols, rows, hiCol}                          quad {x:[l,r], y:[t,b], cells: [[title, text, tone] x4], hi}
      eq {terms: [[name, arrow, sub, hi] | "=" | "×"]}  bars {items: [[label, 0-100, shown, tone]], note}
      line {points: [[label, value, shown?]], max, unit, xlabel, ylabel, band: [lo, hi, text], tone, note}
-     meter {label, value, pin, unit, max, bands: [[upTo, text, tone, outlined?]]}
+     meter {label, value, pin, unit, min (default 0), max, bands: [[upTo, text, tone, outlined?]]}
      ladder {steps: [[label, text, tone]], hi, note}   vs {a: [title, tone, [lines]], b: [...], mid}
      patient {icon, name, line, chips: [[label, value, tone]]}
      slider {label, min, max, step, value, unit, bands: [[upTo|null, title, text, tone, scaleText?]], caption}  (interactive)
@@ -102,11 +102,11 @@
     return s + '</svg>' + (f.note ? '<p class="lh-caption">' + f.note + '</p>' : "");
   };
   F.meter = function (f) {
-    var max = f.max, prev = 0, ticks = [], hasV = f.value != null;
-    var pos = hasV ? Math.max(0, Math.min(100, f.value / max * 100)) : 0;
+    var max = f.max, min = f.min || 0, span = max - min, prev = min, ticks = [], hasV = f.value != null;
+    var pos = hasV ? Math.max(0, Math.min(100, (f.value - min) / span * 100)) : 0;
     var band = f.bands.map(function (b) {
-      var end = Math.min(b[0], max), w = (end - prev) / max * 100; prev = end;
-      if (end < max) ticks.push('<span style="left:' + (end / max * 100) + '%">' + end + '</span>');
+      var end = Math.min(b[0], max), w = (end - prev) / span * 100; prev = end;
+      if (end < max) ticks.push('<span style="left:' + ((end - min) / span * 100) + '%">' + end + '</span>');
       return '<span class="' + b[2] + (b[3] ? " hi" : "") + '" style="width:' + w + '%">' + b[1] + '</span>';
     }).join("");
     return '<div class="tr-meter">' + (hasV ? '<div class="tr-meter-pin"><b style="left:' + pos + '%">' + (f.pin || f.value) + '</b></div>' : "") +
