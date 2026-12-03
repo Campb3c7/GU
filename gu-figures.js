@@ -361,14 +361,20 @@
     kidneyL: [184, 178], kidneyR: [136, 178], flankL: [196, 186], flankR: [124, 186], bladder: [160, 236], groinL: [184, 246], groinR: [136, 246], genitals: [160, 262],
     hands: [80, 250], legs: [140, 320], feet: [180, 384], skin: [234, 150], bones: [146, 300] };
   F.body = function (f) {
-    var s = '<svg class="c3-svg gf-body" viewBox="0 0 320 400" role="img" aria-label="Body map">';
+    var s = '<svg class="c3-svg gf-body" viewBox="0 0 560 400" role="img" aria-label="Body map"><g transform="translate(120 0)">';
     s += '<g class="c3-body"><circle cx="160" cy="44" r="28"/><path d="M118,84 L202,84 Q224,86 226,108 L232,232 L88,232 L94,108 Q96,86 118,84 Z"/>' +
       '<path d="M94,100 L64,190 L74,262 L90,262 L88,196 L110,130"/><path d="M226,100 L256,190 L246,262 L230,262 L232,196 L210,130"/>' +
-      '<path d="M92,232 L118,394 L152,394 L156,262 L164,262 L168,394 L202,394 L228,232 Z"/></g>';
-    (f.pins || []).forEach(function (p, i) {
-      var at = SPOT[p[0]] || [160, 200], right = at[0] >= 160, lx = right ? 300 : 20, ly = 24 + i * (360 / Math.max(1, (f.pins || []).length));
-      s += '<line class="lh-lead" x1="' + at[0] + '" y1="' + at[1] + '" x2="' + (right ? lx - 4 : lx + 4) + '" y2="' + f1(ly) + '"/><circle class="gf-pin ' + (p[2] || "") + '" cx="' + at[0] + '" cy="' + at[1] + '" r="6"/>' +
-        '<text class="sx-lbl sx-lbl-strong" x="' + lx + '" y="' + f1(ly + 4) + '" text-anchor="' + (right ? "end" : "start") + '">' + esc(p[1]) + '</text>';
+      '<path d="M92,232 L118,394 L152,394 L156,262 L164,262 L168,394 L202,394 L228,232 Z"/></g></g>';
+    var pins = (f.pins || []).map(function (p) { var at = SPOT[p[0]] || [160, 200]; return { p: p, x: at[0] + 120, y: at[1], right: at[0] >= 160 }; });
+    [true, false].forEach(function (side) {
+      var list = pins.filter(function (q) { return q.right === side; }).sort(function (a, b) { return a.y - b.y; }), last = -99;
+      list.forEach(function (q) { q.ly = Math.max(q.y, last + 34, 20); last = q.ly; });
+      var over = last - 392; if (over > 0) list.forEach(function (q) { q.ly -= over; });
+    });
+    pins.forEach(function (q) {
+      var lx = q.right ? 392 : 168, p = q.p;
+      s += '<line class="lh-lead" x1="' + q.x + '" y1="' + q.y + '" x2="' + (q.right ? lx - 6 : lx + 6) + '" y2="' + f1(q.ly - 4) + '"/><circle class="gf-pin ' + (p[2] || "") + '" cx="' + q.x + '" cy="' + q.y + '" r="6"/>' +
+        '<text class="sx-lbl sx-lbl-strong" x="' + lx + '" y="' + f1(q.ly) + '" text-anchor="' + (q.right ? "start" : "end") + '">' + esc(p[1]) + '</text>';
     });
     return s + '</svg>';
   };
@@ -376,7 +382,7 @@
   /* ======================= groin hernias (right side, patient facing you) ======================= */
   F.hernia = function (f) {
     var hi = f.hi, id = "gfh" + (uid += 1);
-    var s = '<svg class="c3-svg" viewBox="0 0 430 260" role="img" aria-label="Groin: inguinal ligament, rings and femoral vessels">' + arrowDefs(id);
+    var s = '<svg class="c3-svg" viewBox="0 0 430 300" role="img" aria-label="Groin: inguinal ligament, rings and femoral vessels">' + arrowDefs(id);
     s += '<line class="gf-lig" x1="40" y1="60" x2="250" y2="170"/><text class="sx-lbl" x="20" y="50">ASIS</text><text class="sx-lbl" x="256" y="182">pubic tubercle</text>';
     s += '<text class="sx-lbl sx-lbl-strong" x="44" y="80" transform="rotate(27 44 80)">inguinal lig.</text>';
     s += '<path class="gf-canal" d="M110,74 L216,128"/><text class="sx-lbl" x="128" y="66" transform="rotate(27 128 66)">inguinal canal</text>';
@@ -386,9 +392,9 @@
     s += '<line class="gf-art" x1="150" y1="122" x2="140" y2="250"/><line class="gf-vein" x1="170" y1="132" x2="164" y2="250"/>';
     s += '<text class="sx-lbl" x="100" y="246">artery</text><text class="sx-lbl" x="170" y="246">vein</text>';
     s += '<ellipse class="gf-ring' + (hi === "femoral" ? " gf-on" : "") + '" cx="190" cy="168" rx="9" ry="8"/><text class="sx-lbl" x="204" y="206">femoral canal (medial to the vein)</text><line class="lh-lead" x1="196" y1="176" x2="210" y2="196"/>';
-    if (hi === "indirect") s += '<path class="gf-bulge" d="M112,78 L214,130 L220,170" marker-end="url(#' + id + ')"/><text class="sx-lbl sx-bad sx-lbl-strong" x="20" y="150">INDIRECT: in at the internal ring,</text><text class="sx-lbl sx-bad" x="20" y="164">down the canal, can reach the scrotum</text>';
-    if (hi === "direct") s += '<circle class="gf-bulgec" cx="196" cy="104" r="14"/><text class="sx-lbl sx-bad sx-lbl-strong" x="20" y="150">DIRECT: straight through the weak floor,</text><text class="sx-lbl sx-bad" x="20" y="164">near the external ring, medial</text>';
-    if (hi === "femoral") s += '<circle class="gf-bulgec" cx="190" cy="186" r="13"/><text class="sx-lbl sx-bad sx-lbl-strong" x="20" y="150">FEMORAL: BELOW the ligament,</text><text class="sx-lbl sx-bad" x="20" y="164">medial to the femoral vein</text>';
+    if (hi === "indirect") s += '<path class="gf-bulge" d="M112,78 L214,130 L220,170" marker-end="url(#' + id + ')"/><text class="sx-lbl sx-bad sx-lbl-strong" x="20" y="276">INDIRECT: in at the internal ring,</text><text class="sx-lbl sx-bad" x="20" y="292">down the canal, can reach the scrotum</text>';
+    if (hi === "direct") s += '<circle class="gf-bulgec" cx="196" cy="104" r="14"/><text class="sx-lbl sx-bad sx-lbl-strong" x="20" y="276">DIRECT: straight through the weak floor,</text><text class="sx-lbl sx-bad" x="20" y="292">near the external ring, medial</text>';
+    if (hi === "femoral") s += '<circle class="gf-bulgec" cx="190" cy="186" r="13"/><text class="sx-lbl sx-bad sx-lbl-strong" x="20" y="276">FEMORAL: BELOW the ligament,</text><text class="sx-lbl sx-bad" x="20" y="292">medial to the femoral vein</text>';
     return s + '</svg>';
   };
 

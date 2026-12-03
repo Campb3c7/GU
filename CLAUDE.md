@@ -64,7 +64,7 @@ Built with Learn/Test/Apply/Recall: GU Anatomy & Physiology (10 objective blocks
 - `tiers.js` (engine, copied from pasem2) + `data/tiers-gu.js` (`window.GU_TIERS`: tiers with `tools` launch buttons, `lectures` in schedule order, `titles`, placeholder `units`) + one file per lecture `data/tiers-gu-<lecture id>.js` (Slide by slide ids), script tags after `data/tiers-gu.js` and before `tiers.js` (`scripts/add-script.sh data/tiers-gu-<lec>.js tiers.js`). Each sets `units["<tier>|<lecture>"] = { chunks: [{ id, title, goal, pages: [{ title, fig, html }], remember, check: [Q x3+], bank: [Q] }] }`.
 - Learn is a STORY: one idea per page, a picture on every page, patient stories welcome; no text-card pages. Figures come from `gu-figures.js` (`window.GUFigure`, loaded before `brain-maps.js` so map boxes can use them too); every type is listed at its top: generic tiles/flow/cycle/grid/quad/eq/bars/line/meter/ladder/vs/patient/slider/monitor, real `slide` pictures, and GU drawings `nephron`, `glom` (two taps), `barrier`, `tract`, `kidney`, `axis`, `labs`, `abg`, `kwave`, `kdigo`, `body`, `hernia`.
 - Progress `gu:tiers:gu-nephrology:progress`; ids `<tier>|<lecture>|<chunk>` and `...|check|<i>` / `...|bank|<i>`: never rename a chunk, only append pages and questions. Same question rules as everywhere (LO-testable only, one-sentence why). Run `node scripts/validate-tiers.cjs` after editing (checks figure types and slide pictures exist).
-- Built: GU Anatomy & Physiology (25 chunks, 100 questions).
+- Built: GU Anatomy & Physiology (25 chunks, 100 questions), GU History & Physical (22 chunks, 88 questions).
 
 ## Questions hub
 
