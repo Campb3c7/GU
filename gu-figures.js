@@ -168,7 +168,7 @@
   };
   F.nephron = function (f) {
     var hi = [].concat(f.hi || []), sites = f.sites || [], any = hi.length || sites.length;
-    var s = '<svg class="c3-svg gf-neph" viewBox="0 0 480 262" role="img" aria-label="Nephron">';
+    var s = '<svg class="c3-svg gf-neph" viewBox="0 0 560 262" role="img" aria-label="Nephron">';
     s += '<circle class="gf-bowman" cx="38" cy="58" r="30"/>';
     Object.keys(SEG).forEach(function (k) {
       var on = !any || has(hi, k) || sites.some(function (x) { return x[0] === k; });
