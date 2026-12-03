@@ -251,7 +251,7 @@
     if (f.ascend) s += '<path class="gf-up" d="M150,300 L150,268 M146,226 C110,190 104,140 86,100" marker-end="url(#' + id + ')"/><text class="sx-lbl sx-bad" x="10" y="300">bacteria climb</text>';
     s += '<text class="sx-lbl" x="6" y="140">right kidney</text><text class="sx-lbl" x="314" y="140" text-anchor="end">left kidney</text>';
     s += '<text class="sx-lbl" x="224" y="250">bladder</text><text class="sx-lbl" x="170" y="' + (m ? 312 : 292) + '">urethra</text>' + (m ? '<text class="sx-lbl" x="186" y="284">prostate</text>' : "");
-    if (b) s += '<text class="sx-lbl sx-bad sx-lbl-strong" x="160" y="12" text-anchor="middle">' + (b === "outlet" ? "outlet blocked: both kidneys swell" : "ureter blocked: that kidney swells") + '</text>';
+    if (b) s += '<text class="sx-lbl sx-bad sx-lbl-strong" x="160" y="12" text-anchor="middle">' + (b === "outlet" ? "outlet blocked: both kidneys swell" : b === "both" ? "both ureters blocked: both kidneys swell" : "ureter blocked: that kidney swells") + '</text>';
     return s + '</svg>';
   };
 
