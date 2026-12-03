@@ -51,6 +51,13 @@ Built with Learn/Test/Apply/Recall: GU Anatomy & Physiology (10 objective blocks
 - Progress `gu:brain-maps:gu-nephrology:progress`. Map ids and box positions are progress keys: add boxes at the END of a kids list.
 - Built (2026-12-03): all 14 Slide by slide lectures, 149 maps (each lecture starts with a "whole lecture on one page" map linking to the others). Facts from the deck; anything else "(standard teaching)"; no doses or statistics except where the LO asks (Electrolytes). Add a map file for each new lecture (Urology Disorders, Emergencies, Sodium) when its deck is built. Run `node scripts/validate-brain-maps.cjs` after editing (`scripts/add-script.sh <src> brain-maps.js` adds a script tag and bumps the stamp).
 
+## Hallmarks
+
+- Anna (2026-12-03, ported from pasem2 Cardio 3): every disease/condition in every GU lecture with its hallmarks, then 4-choice quizzing. Launch `#gu-hallmarks-launch` (after the brain maps box in the `data-course-tools="gu-nephrology"` row), view `#gu-hallmarks-view`.
+- Engine: `diseases.js` (pasem2's `createDiseasesTool`, one call at its bottom with `hideItemName`, `requeueMisses`, `flashcards`; add later tools such as Medications as more calls there). `data/hallmarks.js` (registry `window.GU_HALLMARKS`, `Hallmarks.C(id, name, oneLiner, think, [[cat, text, why, xOverride?]], { g, x })`, `Hallmarks.lecture(id, title, conditions, groups)`; categories include `ua` and `img`) + one file per Slide by slide lecture `data/hallmarks-<lecture id>.js`, script tags in schedule order before `diseases.js` (`scripts/add-script.sh data/hallmarks-<lec>.js diseases.js`).
+- Questions are generated, two per hallmark. Hallmark texts must be unique within a lecture. Ids `hm-*`; question ids `<condition id>|<index>`: only APPEND hallmarks. Progress `gu:hallmarks:gu-nephrology:progress`.
+- Built (2026-12-03): all 14 lectures, 240 conditions, 856 hallmarks, 1712 questions. AKI Part I (physiology) uses the states and drugs the deck ties to each kidney job. Add a file for each new lecture. Run `node scripts/validate-hallmarks.cjs` after editing.
+
 ## Questions hub
 
 - Anna (2026-12-02): she wants MORE questions (not an Anki deck), each tied to what it covers so new batches fill gaps instead of repeating. Header button `#nav-questions` opens `#questions-view`: Practice tab (per-lecture rounds of 20, unanswered first, per-LO practice, my misses; a miss comes back once; "What this tests" lists the sub-objectives, and on a miss offers the slide pictures) and Coverage tab (every lecture → objectives → sub-objectives with question count and answered count; red = no questions, gold = 1-2, green = 3+; filters Everything / Gaps / Not answered yet).

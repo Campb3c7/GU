@@ -5,7 +5,7 @@ const path = require("path");
 const vm = require("vm");
 
 const root = path.join(__dirname, "..");
-const LECTURES = ["gu-anatomy-physiology", "gu-history-physical", "mens-health-pharm", "aki-part-1", "aki-part-2", "ckd-part-3", "ckd-part-4", "gu-malignancy", "gu-procedures", "acid-base", "glomerular-disorders", "urinary-tract", "kidney-stones", "electrolytes"].filter((id) => fs.existsSync(path.join(root, `data/hallmarks-${id}.js`)));
+const LECTURES = ["gu-anatomy-physiology", "gu-history-physical", "mens-health-pharm", "aki-part-1", "aki-part-2", "ckd-part-3", "ckd-part-4", "gu-malignancy", "gu-procedures", "acid-base", "glomerular-disorders", "urinary-tract", "kidney-stones", "electrolytes"];
 const files = ["data/hallmarks.js"].concat(LECTURES.map((id) => `data/hallmarks-${id}.js`));
 
 const sandbox = { window: {}, console };
