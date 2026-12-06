@@ -13,7 +13,7 @@ const data = context.window.GU_MEDICATIONS;
 const globals = Object.keys(context.window).filter(k => /^GU_MEDS_/.test(k));
 assert(data && data.lectures.length === globals.length, `every GU_MEDS_* global must be gathered in medications-gu.js (${data.lectures.length} of ${globals.length})`);
 const lectureTitles = new Set(["GU Anatomy & Physiology", "GU History & Physical", "Men's Health & Pharmacology", "AKI Part I", "AKI Part II", "CKD Part III", "CKD Part IV",
-  "GU Malignancy", "GU Procedures", "Acid-Base", "Glomerular Disorders", "GU Infections", "GU Emergencies", "Kidney Stones", "Electrolytes"]);
+  "GU Malignancy", "GU Procedures", "Acid-Base", "Glomerular Disorders", "GU Infections", "Urology Disorders", "GU Emergencies", "Kidney Stones", "Electrolytes"]);
 const medSections = ["uses", "moa", "avoid", "se", "pearls"];
 const idPattern = /^[a-z0-9-]+$/;
 const plain = (label, text) => {

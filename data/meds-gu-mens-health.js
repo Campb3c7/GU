@@ -118,9 +118,9 @@
 
   window.GU_MEDS_SEXUAL = L("meds-sexual", "Erectile and ejaculatory dysfunction", [
 
-    Med("med-pde5", "PDE-5 inhibitors (sildenafil (Viagra), vardenafil (Levitra, Staxyn), tadalafil (Cialis), avanafil (Stendra))", "First-line ED drugs; never with nitrates", MH, {
+    Med("med-pde5", "PDE-5 inhibitors (sildenafil (Viagra), vardenafil (Levitra, Staxyn), tadalafil (Cialis), avanafil (Stendra))", "First-line ED drugs; never with nitrates", MH.concat(["Urology Disorders"]), {
       uses: ul(["<strong>First-line treatment of erectile dysfunction</strong>: effective, easy to use, few side effects; all four are about equally effective.",
-        "Also helpful in <strong>premature ejaculation</strong> when ED coexists.", "Tadalafil (Cialis) is the only one with a <strong>daily low-dose</strong> option."]) +
+        "Also helpful in <strong>premature ejaculation</strong> when ED coexists.", "Tadalafil (Cialis) is the only one with a <strong>daily low-dose</strong> option.", "<strong>Tadalafil</strong> is also FDA approved for <strong>BPH</strong>: a good first pick for a man with both (Urology Disorders)."]) +
         Tbl(["Drug", "Onset / duration", "Standout"], [
           ["Sildenafil (<strong>Viagra</strong>)", "30 min / 4 h", "PDE-6: blue vision; food slows it"],
           ["Vardenafil (<strong>Levitra</strong>; <strong>Staxyn</strong> dissolves on the tongue)", "30-60 min / 4-6 h", "Food slows Levitra"],
@@ -138,7 +138,8 @@
       Q("se", "A man on daily tadalafil (Cialis) has back pain and muscle aches. Why?", ["Tadalafil also inhibits PDE-11 in muscle", "Tadalafil causes kidney stones", "It is an allergic reaction", "It lowers testosterone"], 0, "Tadalafil is the PDE-11 culprit, causing myalgias."),
       Q("pearls", "A man says sildenafil failed after one try with no foreplay right after a heavy meal. What should you advise?", ["Use it with sexual stimulation, avoid big meals, try 5-8 doses", "Switch straight to a penile prosthesis", "Double the dose and take it daily", "Stop all ED treatment"], 0, "PDE-5s need stimulation, food slows sildenafil, and 5-8 tries are needed before calling failure."),
       Q("uses", "A man wants an ED pill that works for a whole weekend without timing it. Which fits?", ["Tadalafil (Cialis)", "Sildenafil (Viagra)", "Vardenafil (Levitra)", "Avanafil (Stendra)"], 0, "Tadalafil lasts 24-36 hours and also has a daily low-dose option."),
-      Q("moa", "Why does a PDE-5 inhibitor do nothing without sexual stimulation?", ["It only preserves cGMP made after NO is released", "It needs testosterone to activate it", "It works only at night", "It blocks prostaglandin E1"], 0, "PDE-5 inhibitors slow cGMP breakdown, but stimulation must first release NO to make cGMP.")
+      Q("moa", "Why does a PDE-5 inhibitor do nothing without sexual stimulation?", ["It only preserves cGMP made after NO is released", "It needs testosterone to activate it", "It works only at night", "It blocks prostaglandin E1"], 0, "PDE-5 inhibitors slow cGMP breakdown, but stimulation must first release NO to make cGMP."),
+      Q("uses", "A 63-year-old has moderate BPH symptoms and erectile dysfunction. Which PDE-5 inhibitor is FDA approved for BPH?", ["Tadalafil (Cialis)", "Sildenafil (Viagra)", "Vardenafil (Levitra)", "Avanafil (Stendra)"], 0, "Tadalafil carries the BPH approval and treats ED too.")
     ]),
 
     Med("med-alprostadil", "Alprostadil (Caverject, Edex, MUSE)", "Prostaglandin E1 injected into the penis or placed in the urethra; works without nitric oxide", MH.concat(["GU Emergencies"]), {

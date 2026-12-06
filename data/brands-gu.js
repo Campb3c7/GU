@@ -53,7 +53,7 @@
       B("br-estradiol-tab", "estradiol vaginal tablet", ["Vagifem"], "Urinary and prostate", ["med-vaginal-estrogen"]),
       B("br-estradiol-ring", "estradiol vaginal ring", ["Estring"], "Urinary and prostate", ["med-vaginal-estrogen"]),
       B("br-tamsulosin", "tamsulosin", ["Flomax"], "Urinary and prostate", ["med-tamsulosin"]),
-      B("br-finasteride", "finasteride", ["Proscar"], "Urinary and prostate", ["med-5ari"], "Halves the PSA."),
+      B("br-finasteride", "finasteride", ["Proscar", "Propecia"], "Urinary and prostate", ["med-5ari"], "Halves the PSA; Propecia is the hair-loss brand."),
       B("br-dutasteride", "dutasteride", ["Avodart"], "Urinary and prostate", ["med-5ari"]),
       // Diuretics
       B("br-furosemide", "furosemide", ["Lasix"], "Diuretics", ["med-loop"]),
@@ -136,7 +136,23 @@
       B("br-hydrocortisone", "hydrocortisone 1% cream", ["Cortaid"], "GU emergency drugs", ["med-topical-steroid"], "For contact-dermatitis balanitis."),
       B("br-phenylephrine", "phenylephrine", ["Neo-Synephrine"], "GU emergency drugs", ["med-priapism-alpha"]),
       B("br-epinephrine", "epinephrine", ["Adrenalin"], "GU emergency drugs", ["med-priapism-alpha"]),
-      B("br-pseudoephedrine", "pseudoephedrine", ["Sudafed"], "GU emergency drugs", ["med-priapism-alpha"], "Also a cause of urinary retention.")
+      B("br-pseudoephedrine", "pseudoephedrine", ["Sudafed"], "GU emergency drugs", ["med-priapism-alpha"], "Also a cause of urinary retention."),
+      // Urology Disorders: bladder drugs and BPH alpha-blockers
+      B("br-oxybutynin", "oxybutynin", ["Ditropan", "Ditropan XL", "Oxytrol"], "Bladder drugs", ["med-oxybutynin"], "Oxytrol is the patch: less dry mouth, sold OTC."),
+      B("br-tolterodine", "tolterodine", ["Detrol", "Detrol LA"], "Bladder drugs", ["med-oab-antimuscarinics"], "Modestly prolongs QT."),
+      B("br-trospium", "trospium", ["Sanctura"], "Bladder drugs", ["med-oab-antimuscarinics"], "Adjusted for kidney function only."),
+      B("br-fesoterodine", "fesoterodine", ["Toviaz"], "Bladder drugs", ["med-oab-antimuscarinics"]),
+      B("br-darifenacin", "darifenacin", ["Enablex"], "Bladder drugs", ["med-oab-antimuscarinics"]),
+      B("br-solifenacin", "solifenacin", ["Vesicare"], "Bladder drugs", ["med-oab-antimuscarinics"], "Modestly prolongs QT."),
+      B("br-mirabegron", "mirabegron", ["Myrbetriq"], "Bladder drugs", ["med-mirabegron"], "Beta-3 agonist: watch blood pressure."),
+      B("br-onabotulinumtoxina", "onabotulinumtoxinA", ["Botox"], "Bladder drugs", ["med-botox-bladder"], "Injected into the detrusor; must accept self-catheterization."),
+      B("br-bethanechol", "bethanechol", ["Urecholine"], "Bladder drugs", ["med-bethanechol"], "Helps a hypotonic bladder squeeze."),
+      B("br-duloxetine", "duloxetine", ["Cymbalta"], "Bladder drugs", ["med-duloxetine-sui"], "Off label for stress incontinence with depression."),
+      B("br-terazosin", "terazosin", ["Hytrin"], "Urinary and prostate", ["med-alpha-blockers-bph"], "2nd generation: first-dose syncope, start at bedtime."),
+      B("br-doxazosin", "doxazosin", ["Cardura"], "Urinary and prostate", ["med-alpha-blockers-bph"], "2nd generation: first-dose syncope, start at bedtime."),
+      B("br-alfuzosin", "alfuzosin", ["Uroxatral"], "Urinary and prostate", ["med-alpha-blockers-bph"], "3rd generation, uroselective."),
+      B("br-silodosin", "silodosin", ["Rapaflo"], "Urinary and prostate", ["med-alpha-blockers-bph"], "3rd generation, uroselective."),
+      B("br-prazosin", "prazosin", ["Minipress"], "Urinary and prostate", ["med-alpha-blockers-bph"], "Short half-life: not recommended for BPH.")
     ]
   };
 }());

@@ -357,9 +357,13 @@
 
   // A "Flashcards" card at the top of each covered lecture's Learn/Test/Apply page.
   window.PasemLectureIntros = window.PasemLectureIntros || {};
+  // `also` lists more lecture ids that share one flashcard deck (Urology Disorders covers four syllabus lectures).
   data.lectures.forEach(function (l) {
-    if (!l.lecture || window.PasemLectureIntros[l.lecture]) return;
-    window.PasemLectureIntros[l.lecture] = function (slot) {
+    [l.lecture].concat(l.also || []).forEach(function (lecId) { if (lecId) intro(l, lecId); });
+  });
+  function intro(l, lecId) {
+    if (window.PasemLectureIntros[lecId]) return;
+    window.PasemLectureIntros[lecId] = function (slot) {
       if (!slot) return;
       var c = counts(cardsOf(l));
       slot.innerHTML = '<button type="button" class="gfc-intro" id="gfc-intro-' + esc(l.id) + '"><span class="gfc-intro-k">Flashcards</span>' +
@@ -367,5 +371,5 @@
         (c.mastered ? c.mastered + ' mastered so far.' : 'Flip or pick from 4; misses come back.') + '</small>' + bar(c) + '</button>';
       slot.querySelector("button").addEventListener("click", function () { openLecture(l.id); });
     };
-  });
+  }
 }());
