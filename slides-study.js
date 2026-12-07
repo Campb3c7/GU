@@ -92,6 +92,8 @@
     if (data.lectures.length === 1) renderLecture(data.lectures[0]); else renderHome();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+  // The Study plan opens one lecture straight from a block.
+  window.GUSlides = { openLecture: function (id) { open(); var l = lecById(id); if (l) { renderLecture(l); window.scrollTo({ top: 0 }); } } };
   function close() { session = null; view.hidden = true; studyView.hidden = false; content.innerHTML = ""; updateLaunch(); window.scrollTo({ top: 0, behavior: "smooth" }); }
   function updateLaunch() {
     var p = load(), s = el("gu-slides-status");

@@ -4,7 +4,7 @@ Static GitHub Pages study site for PHAS 529 Nephrology CMM, built as a copy of t
 
 ## Structure
 
-- `index.html`: page shell only; no course content. Every local CSS/JS URL carries `?v=<stamp>` so phones don't mix a new page with cached old files (Anna saw a broken page 2026-11-30): bump the stamp on every change (`sed -i 's/?v=[0-9]*/?v='$(date +%Y%m%d%H%M)'/g' index.html`) and give new script tags one. Loads `data/lectures-index.js`, each lecture file, `data/semester.js`, `app.js`, `data/schedule.js`, `schedule.js`, `keyboard.js`.
+- `index.html`: page shell only; no course content. Every local CSS/JS URL carries `?v=<stamp>` so phones don't mix a new page with cached old files (Anna saw a broken page 2026-11-30): bump the stamp on every change (`sed -i 's/?v=[0-9]*/?v='$(date +%Y%m%d%H%M)'/g' index.html`) and give new script tags one. Loads `data/lectures-index.js`, each lecture file, `data/semester.js`, `app.js`, `data/schedule.js`, `schedule.js`, `keyboard.js`, `data/study-plan.js`, `study-plan.js`.
 - `styles.css`: shared visual design (copied whole from pasem2, so pasem2 tools' CSS is already there).
 - `app.js`: Learn/Test/Apply/Recall behavior and local progress (keys start with `gu:`).
 - `keyboard.js`: A/B/C/D picks an answer, Space goes to the next question, H shows a hint. New quiz UIs register their Next button id in `NEXT_BUTTONS`.
@@ -99,6 +99,12 @@ Built with Learn/Test/Apply/Recall: GU Anatomy & Physiology (10 objective blocks
 - Explanations (Anna, 2026-12-02: "make sure that they have good explanations"): hub whys may run to two sentences: why the answer is right, and where it helps, why the tempting wrong choice is wrong.
 - Anna goes one lecture at a time in schedule order, 100 questions each. Built: GU Anatomy & Physiology `b1` (100 questions, every one of its 78 subs covered).
 - Run `node scripts/validate-questions.cjs` after editing (files loaded in order, ids in order, slide refs in range, tags exist, 3 distinct wrong answers, no repeated prompt in a lecture).
+
+## Study plan
+
+- Anna (2026-12-06, burnt out): a followable, timed plan for the GU block, Mon 12/7 to the exam Fri 12/18. Header button `#nav-plan` ("Study plan", "Plan" on phones) opens `#plan-view`; while the plan runs (and the night before) the site opens on it; a "Today's plan" card (`#plan-today`) sits at the top of the course page.
+- `data/study-plan.js` (`window.GU_STUDY_PLAN`: rules + days of timed blocks `B(id, start, end, kind, title, steps, links)`; kinds new/hard/review/prep/admin get checkboxes, catch is optional, rest/meal/off are plain) + `study-plan.js` (engine). Links open tools: `lec`, `slides` (via `window.GUSlides.openLecture`), `flash`, `cases` (starts that lecture's round), `tool` (a launch button id), `questions`. Progress `gu:plan:progress` (`done[block id]`): never rename a block id. Unchecked blocks from earlier days show under Catch up.
+- Shape: weekdays home 4:30, study 5:00, dinner 7:00-7:45, end 9:45-10:45; hard topics first, easier after dinner; Acid-Base, Glomerular and Electrolytes split in two first-pass halves plus 1-2 later passes; Sat ends 3:30; study days end ~4.
 
 ## Content rules (same as pasem2)
 
