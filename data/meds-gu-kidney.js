@@ -12,7 +12,7 @@
 
   window.GU_MEDS_DIURETICS = L("meds-diuretics", "Diuretics", [
 
-    Med("med-loop", "Loop diuretics (furosemide (Lasix), torsemide (Demadex), bumetanide (Bumex))", "Block Na-K-2Cl in the thick ascending limb; the strongest diuretics; waste potassium and magnesium", ["AKI Part I", "AKI Part II", "CKD Part IV", "Glomerular Disorders", "Electrolytes"], {
+    Med("med-loop", "Loop diuretics (furosemide (Lasix), torsemide (Demadex), bumetanide (Bumex))", "Block Na-K-2Cl in the thick ascending limb; the strongest diuretics; waste potassium and magnesium", ["AKI Part I", "AKI Part II", "CKD Part IV", "Glomerular Disorders", "Electrolytes", "Sodium Disorders"], {
       uses: ul(["Volume overload: AKI (daily dose or a <strong>Lasix drip</strong> to avoid oliguria and overload), CKD edema (higher doses in stage 3b-4), heart failure in CKD, nephrotic edema.",
         "<strong>Hyperkalemia</strong>: removes potassium (pillar 3); hypermagnesemia with GFR above 15 (with saline when GFR is 15-45)."]),
       moa: "<p>Inhibit the <strong>Na/K/2Cl co-transporter</strong> in the <strong>thick ascending limb of the loop of Henle</strong>, the segment that reabsorbs the most salt and also calcium and magnesium.</p>",
@@ -27,7 +27,7 @@
       Q("uses", "A 70-year-old with ESRD has a potassium of 6.8 after calcium and insulin. Which drug removes potassium if he still makes urine?", ["IV furosemide (Lasix)", "Spironolactone (Aldactone)", "Potassium chloride", "Amiloride (Midamor)"], 0, "Pillar 3 removes potassium: IV furosemide, a GI binder or dialysis.")
     ]),
 
-    Med("med-thiazide", "Thiazide diuretics (hydrochlorothiazide (Microzide), chlorthalidone)", "Block NaCl in the distal convoluted tubule; lower urine calcium (stone prevention); cause low Na and K", ["AKI Part I", "Kidney Stones", "Electrolytes"], {
+    Med("med-thiazide", "Thiazide diuretics (hydrochlorothiazide (Microzide), chlorthalidone)", "Block NaCl in the distal convoluted tubule; lower urine calcium (stone prevention); cause low Na and K", ["AKI Part I", "Kidney Stones", "Electrolytes", "Sodium Disorders"], {
       uses: ul(["<strong>Calcium stone prevention</strong> when the 24-hour urine shows high urine calcium.", "Hypertension and edema (standard teaching); mild-moderate hyperkalemia (loop or thiazide)."]),
       moa: "<p>Inhibit <strong>NaCl reabsorption in the distal convoluted tubule</strong> (about 5% of filtered NaCl); they also increase calcium reabsorption there, lowering urine calcium (standard teaching).</p>",
       avoid: ul(["Volume depletion (pre-renal AKI).", "Poor effect at low GFR (standard teaching)."]),

@@ -9,5 +9,5 @@ window.GU_MEDICATIONS = {
   lectures: [window.GU_MEDS_TESTOSTERONE, window.GU_MEDS_SEXUAL, window.GU_MEDS_ANTIBIOTICS, window.GU_MEDS_UROLOGY, window.GU_MEDS_BLADDER,
     window.GU_MEDS_DIURETICS, window.GU_MEDS_CKD, window.GU_MEDS_ANEMIA, window.GU_MEDS_MBD,
     window.GU_MEDS_POTASSIUM, window.GU_MEDS_MG_PHOS, window.GU_MEDS_STONES, window.GU_MEDS_ACID_BASE,
-    window.GU_MEDS_IMMUNO, window.GU_MEDS_ONCOLOGY, window.GU_MEDS_EMERGENCY, window.GU_MEDS_GUIDES].filter(Boolean)
+    window.GU_MEDS_IMMUNO, window.GU_MEDS_ONCOLOGY, window.GU_MEDS_EMERGENCY, window.GU_MEDS_SODIUM, window.GU_MEDS_GUIDES].filter(Boolean)
 };

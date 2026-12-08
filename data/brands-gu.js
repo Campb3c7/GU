@@ -152,7 +152,10 @@
       B("br-doxazosin", "doxazosin", ["Cardura"], "Urinary and prostate", ["med-alpha-blockers-bph"], "2nd generation: first-dose syncope, start at bedtime."),
       B("br-alfuzosin", "alfuzosin", ["Uroxatral"], "Urinary and prostate", ["med-alpha-blockers-bph"], "3rd generation, uroselective."),
       B("br-silodosin", "silodosin", ["Rapaflo"], "Urinary and prostate", ["med-alpha-blockers-bph"], "3rd generation, uroselective."),
-      B("br-prazosin", "prazosin", ["Minipress"], "Urinary and prostate", ["med-alpha-blockers-bph"], "Short half-life: not recommended for BPH.")
+      B("br-prazosin", "prazosin", ["Minipress"], "Urinary and prostate", ["med-alpha-blockers-bph"], "Short half-life: not recommended for BPH."),
+      // Sodium disorders
+      B("br-tolvaptan", "tolvaptan", ["Samsca"], "Sodium and fluid", ["med-tolvaptan"], "Oral V2 blocker: start in hospital, max 30 days, not in liver disease."),
+      B("br-conivaptan", "conivaptan", ["Vaprisol"], "Sodium and fluid", ["med-conivaptan"], "IV V1A + V2 blocker, max 4 days, mainly heart failure.")
     ]
   };
 }());
