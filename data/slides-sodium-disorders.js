@@ -1,0 +1,1215 @@
+/* Sodium Disorders: "Disorders of Sodium and Fluid Balance" (Gulczinski, Tue 12/8), slide by slide. Slide text:
+   data/slide-text-sodium-disorders.js (generated from source-material/text/sodium-disorders.md). Pictures: images/na-slides/
+   (slide 52's personal photo is blanked). 145 slides in 17 blocks in slide order, labeled by LO. Class questions on the
+   slides (8, 23, 25, 51, 58, 68, 108, 117) and the patient cases are answered in the "why" notes; slides 89 and 131 leave
+   blanks for class and have html overrides with the answer and an .ss-note. Numbers are tested only where the LOs ask
+   (correction rates, sodium bands, osmolality cutoffs, the 3% bolus). Question ids "sodium-disorders|s<slide>|<i>",
+   "sodium-disorders|<lo>|r|<i>": only append. */
+(function () {
+  "use strict";
+  var S = SlideStudy.S, Q = SlideStudy.Q;
+  var NOTE = "<p class=\"ss-note\">The deck leaves this blank for class; the filled-in answer follows the deck's own slides.</p>";
+  var OURS = "<p class=\"ss-note\">The deck gives no answer for this case; this is our read from the deck's rules.</p>";
+
+  SlideStudy.lecture({
+    id: "sodium-disorders",
+    title: "Sodium Disorders",
+    short: "Sodium",
+    by: "Gulczinski",
+    img: "images/na-slides/slide-{nnn}.webp",
+    los: [
+      /* ============================================================ 1-16 */
+      {
+        id: "lo1-compartments", label: "LO 1", title: "Water compartments and the fluid rules",
+        objective: "LO 1: Describe the mechanisms by which the body maintains normal fluid, osmolality and volume homeostasis.",
+        slides: [
+          S(1, "Title: Disorders of Sodium and Fluid Balance", {
+            why: "<p>The lecture runs <b>water and volume</b> (compartments, RAAS, ADH, third space) → <b>hypovolemia and hypervolemia</b> → <b>hyponatremia</b> (symptoms, work-up by tonicity and volume, treatment, correction rates, ODS) → <b>hypernatremia</b> → <b>SIADH vs cerebral salt wasting</b> → cases.</p>"
+          }),
+          S(2, "Water balance: three compartments", {
+            pic: "<ul><li>Three boxes sized 1 (intravascular), 3 (interstitial) and 8 (intracellular).</li></ul>",
+            why: "<p>Think of boxes <b>1 : 3 : 8</b>. Vessels + interstitium = the <b>extracellular</b> space. Fluid enters or leaves the body only through <b>box 1</b> (the blood: IV, gut, kidney). Every box sits at the <b>same osmolality, about 300</b>.</p>",
+            q: [
+              Q("What are the relative sizes of the intravascular, interstitial and intracellular compartments?", "1 : 3 : 8", ["1 : 1 : 1", "3 : 1 : 8", "8 : 3 : 1"], "The cells hold the most water and the vessels the least."),
+              Q("Through which compartment can fluid be added or removed?", "The intravascular space", ["The intracellular space", "The interstitial space", "Any compartment directly"], "IV fluid, gut absorption and urine all go through the blood first.")
+            ]
+          }),
+          S(3, "Water balance: the two membranes", {
+            pic: "<ul><li>Green arrow between boxes 1 and 3; blue arrow between boxes 3 and 8.</li></ul>",
+            why: "<p>The vessel wall lets <b>water and sodium</b> through (not protein). The cell membrane lets <b>only water</b> through. That is why salt water stays outside cells and free water goes everywhere.</p>",
+            q: [
+              Q("What can cross the membrane between the vessels and the interstitium?", "Water and sodium", ["Water only", "Sodium only", "Protein and water"], "Capillary pores pass small solutes but hold back protein."),
+              Q("What can cross the cell membrane between ECF and ICF freely?", "Only water", ["Water and sodium", "Sodium only", "Protein"], "Sodium is pumped out, so only water moves freely.")
+            ]
+          }),
+          S(4, "Water balance: volume vs osmolality", {
+            pic: "<ul><li>Two dials, Volume and Osmolality, each low-normal-high.</li></ul>",
+            why: "<p>Two separate dials. <b>Volume → RAAS</b>. <b>Osmolality → ADH</b>. In extreme volume loss, ADH also defends volume, even at the cost of osmolality (that is how hypovolemic hyponatremia happens).</p>",
+            q: [
+              Q("Which system is the body's main tool for volume homeostasis?", "RAAS", ["ADH", "Thyroid hormone", "Insulin"], "Aldosterone retains sodium and water follows."),
+              Q("Which hormone is the body's main tool for osmolality homeostasis?", "Anti-diuretic hormone", ["Aldosterone", "Renin", "Cortisol"], "ADH adds or removes free water to fix osmolality."),
+              Q("When does ADH also defend volume?", "In extreme volume loss", ["Never", "Only in hypernatremia", "Only at night"], "Severe hypovolemia overrides the osmotic control of ADH.")
+            ]
+          }),
+          S(5, "Volume homeostasis: the response to low volume", {
+            why: "<p>Fast: <b>tachycardia and vasoconstriction</b> (seconds). Slow: the kidney turns on <b>RAAS over 12-24 hours</b>, and if depletion is severe, <b>ADH</b> from the posterior pituitary.</p>",
+            q: [
+              Q("What is the immediate response to low intravascular volume?", "Tachycardia and vasoconstriction", ["RAAS activation", "ADH release", "Thirst only"], "Hemodynamic reflexes act within seconds."),
+              Q("How long does the renal response to low volume take?", "12-24 hours", ["Seconds", "1 week", "1 month"], "RAAS-driven sodium retention is slow.")
+            ]
+          }),
+          S(6, "Tonicity", {
+            why: "<p><b>Isotonic</b>: same concentration, no net water movement. <b>Hypertonic</b>: more solute, pulls water in. <b>Hypotonic</b>: less solute, loses water. Water always moves toward the higher solute concentration.</p>",
+            q: [
+              Q("Two isotonic solutions are separated by a water-permeable membrane. What happens?", "No net water movement", ["Water moves to the left", "Water moves to the right", "Solutes cross"], "Equal concentrations mean no osmotic gradient."),
+              Q("Which way does water move between a hypotonic and a hypertonic solution?", "Toward the hypertonic solution", ["Toward the hypotonic solution", "It doesn't move", "Both ways equally"], "Water follows the higher solute concentration.")
+            ]
+          }),
+          S(7, "Osmolality and the formula", {
+            why: "<p><b>Osm = 2 × Na + BUN/2.8 + glucose/18</b>; it can also be measured. The notes: <b>tonicity = 2 × Na + glucose/18</b>, leaving out BUN because urea crosses cell membranes freely and moves no water.</p>",
+            q: [
+              Q("Which formula calculates serum osmolality?", "2 × Na + BUN/2.8 + glucose/18", ["Na + K + Cl", "2 × Na + glucose/2.8", "Na/2 + BUN + glucose"], "Sodium (with its anions) dominates, plus urea and glucose."),
+              Q("Why does tonicity leave out BUN?", "Urea crosses cell membranes freely and moves no water", ["BUN is always zero", "BUN is a protein", "BUN is measured separately"], "Only solutes that stay on one side pull water.")
+            ]
+          }),
+          S(8, "Water balance: drinking water vs saline", {
+            pic: "<ul><li>The 1 : 3 : 8 boxes again with two class questions.</li></ul>",
+            why: "<p><b>Answers</b>: 1200 mL of <b>water</b> spreads through all three boxes in proportion, so most (8/12) goes into <b>cells</b> and only about 1/12 stays in the vessels. <b>NS or LR</b> stays in the <b>ECF</b> (boxes 1 + 3), because its sodium can't enter cells: about 1/4 stays in the vessels.</p>",
+            q: [
+              Q("You drink 1200 mL of water. Where does most of it go?", "Into the cells", ["Into the vessels", "Into the interstitium only", "Out in the urine before absorbing"], "Free water follows the compartment sizes, and the cells are biggest."),
+              Q("Where does an infused liter of LR go?", "The extracellular space (vessels and interstitium)", ["Mostly into cells", "Only the vessels", "Only the interstitium"], "Its sodium keeps it outside the cells.")
+            ]
+          }),
+          S(9, "Normal fluid balance: total body water", {
+            why: "<p><b>50-60%</b> of body weight is water, in two compartments: intracellular and extracellular. Fluid in excess of normal in either one is \"<b>third space</b>\" fluid.</p>",
+            q: [
+              Q("What share of body weight is water?", "50-60%", ["20-30%", "70-80%", "90%"], "The deck's range covers women and men."),
+              Q("What is 'third space' fluid?", "Fluid in excess of normal volume in a compartment", ["Fluid in the bladder", "Fluid inside cells", "Fluid in the vessels"], "Excess fluid hidden outside the circulation is third-spaced.")
+            ]
+          }),
+          S(10, "Normal fluid balance: the splits and the sensors", {
+            why: "<p><b>ICF 2/3, ECF 1/3</b>; ECF is <b>75% interstitial, 25% vascular</b>. Baroreceptors that keep volume: <b>atria, pulmonary vessels, carotids, aortic arch and juxtaglomerular apparatus</b>, plus the kidney.</p>",
+            q: [
+              Q("What share of total body water is extracellular?", "One third", ["Two thirds", "One quarter", "One half"], "ICF holds 2/3, leaving 1/3 outside cells."),
+              Q("What share of the ECF is interstitial?", "75%", ["25%", "50%", "10%"], "Most extracellular water sits between cells."),
+              Q("Which structure is NOT a baroreceptor site in the deck?", "The hypothalamic third ventricle", ["The atria", "The carotid sinus", "The juxtaglomerular apparatus"], "The third ventricle holds osmoreceptors, not baroreceptors.")
+            ]
+          }),
+          S(11, "Hydrostatic vs osmotic pressure", {
+            why: "<p><b>Hydrostatic</b> = physical pressure of the contents; <b>pushes water out</b> (or makes walls bulge). <b>Osmotic</b> = chemical pull of molecules; <b>draws water in</b>.</p>",
+            q: [
+              Q("What does hydrostatic pressure do to water?", "Pushes it out of a compartment", ["Pulls it in", "Locks it in place", "Converts it to vapor"], "It is the physical pressure of the contents."),
+              Q("What does osmotic pressure do to water?", "Draws it into a compartment", ["Pushes it out", "Has no effect", "Moves it only into cells"], "Solutes pull water toward themselves.")
+            ]
+          }),
+          S(12, "Vasculature vs interstitium", {
+            why: "<p><b>Proteins can't cross the vessel pores</b>, so plasma has a high osmotic (oncotic) pressure that <b>keeps water in the vessels</b>. Lose albumin (liver failure, nephrotic syndrome) and water leaks out.</p>",
+            q: [
+              Q("What keeps water inside the blood vessels?", "Plasma protein's osmotic pressure", ["Plasma sodium", "Hydrostatic pressure", "The cell membrane"], "Proteins can't leave, so they hold water in."),
+              Q("A patient loses albumin. What happens to vascular water?", "It leaks into the interstitium", ["It moves into cells", "It stays put", "It is excreted at once"], "Less oncotic pull lets water escape the vessels.")
+            ]
+          }),
+          S(13, "Intracellular vs extracellular", {
+            why: "<p>The cell membrane is freely permeable to water, so ICF and ECF are in <b>osmotic equilibrium</b>: same solute concentration on both sides. Water gathers where solute is higher.</p>",
+            q: [
+              Q("Why do ICF and ECF have the same solute concentration?", "Water crosses the cell membrane freely", ["Sodium crosses freely", "Proteins cross freely", "The kidney equalizes them"], "Water shifts until both sides match.")
+            ]
+          }),
+          S(14, "Fluid balance rules", {
+            why: "<p>Three rules to carry through the lecture: <b>sodium stays extracellular</b>; <b>osmotic pressure trumps hydrostatic</b>; <b>the kidney sees any hypoperfusion as volume depletion</b> and retains sodium and water.</p>",
+            q: [
+              Q("Where is sodium confined?", "The extracellular space", ["The intracellular space", "The vessels only", "The interstitium only"], "Pumps keep sodium out of cells."),
+              Q("How does the kidney interpret low renal blood flow?", "As volume depletion, so it retains sodium and water", ["As overload, so it dumps salt", "It ignores it", "As high osmolality"], "That reflex is why heart failure patients keep retaining fluid.")
+            ]
+          }),
+          S(15, "Response to low volume: aldosterone", {
+            why: "<p><b>Aldosterone</b> (end of RAAS, adrenal) acts at the <b>distal tubule</b>: reabsorbs <b>sodium</b>, water follows, <b>K⁺ and H⁺ are lost</b>. RAAS and neural paths also stimulate <b>thirst</b>.</p>",
+            q: [
+              Q("What is lost when aldosterone reabsorbs sodium?", "Potassium and hydrogen", ["Calcium and magnesium", "Glucose", "Free water"], "Aldosterone trades K⁺ and H⁺ for Na⁺."),
+              Q("Where is aldosterone produced?", "The adrenal gland", ["The posterior pituitary", "The kidney", "The liver"], "It is the adrenal end product of RAAS.")
+            ]
+          }),
+          S(16, "Response to low volume: ADH", {
+            pic: "<ul><li>Loop diagram: ↓ blood volume or ↑ plasma osmolality → osmoreceptors in the hypothalamus → ADH from the posterior pituitary and thirst → kidneys and drinking → ↑ water intake and retention (negative feedback).</li></ul>",
+            why: "<p><b>ADH</b> (posterior pituitary) acts at the <b>collecting duct</b> and retains <b>free water only</b>: urine more concentrated, plasma more dilute. It also stimulates thirst.</p>",
+            q: [
+              Q("What does ADH retain?", "Free water only", ["Sodium and water", "Potassium", "Sodium only"], "ADH opens water channels without moving salt."),
+              Q("What does ADH do to urine and plasma?", "Urine more concentrated, plasma more dilute", ["Urine more dilute, plasma more concentrated", "Both more dilute", "Both more concentrated"], "Water moves from urine back into blood.")
+            ]
+          })
+        ],
+        review: [
+          Q("A patient gets 1 L of D5W. Roughly how much stays in the vessels?", "About 8%", ["About 25%", "About 100%", "About 50%"], "D5W acts as free water and spreads mostly into cells."),
+          Q("Which hormone acts at the collecting duct and which at the distal tubule?", "ADH at the collecting duct, aldosterone at the distal tubule", ["Aldosterone at the collecting duct, ADH at the proximal tubule", "Both at the loop", "ADH at the glomerulus, aldosterone at the loop"], "Each hormone has its own segment and its own cargo."),
+          Q("A patient's plasma protein falls sharply. Which rule explains his edema?", "Oncotic pressure holds water in vessels, and it is lost", ["Sodium enters cells", "Hydrostatic pressure rises in cells", "ADH stops"], "Without protein's pull, fluid leaks into tissues.")
+        ]
+      },
+      /* ============================================================ 17-25 */
+      {
+        id: "lo2-ecv", label: "LO 1-2", title: "ECV, third spacing, cardiorenal and hepatorenal",
+        objective: "LO 1: volume homeostasis and effective circulating volume. LO 2: Describe those situations in which hypovolemia and hypervolemia are likely to occur.",
+        slides: [
+          S(17, "Volume homeostasis: ECV", {
+            why: "<p>Volume control needs <b>working kidneys</b> and <b>afferent sensors</b> (atria, pulmonary vessels, carotid sinus, aortic arch, JGA). They sense fullness and tension in the arteries: the <b>effective circulating volume (ECV)</b>. Usually ECF ≈ ECV.</p>",
+            q: [
+              Q("What is the effective circulating volume?", "The arterial fullness sensed by the baroreceptors", ["Total body water", "Intracellular volume", "Urine volume per day"], "ECV is what the sensors feel, not what the body holds."),
+              Q("Normally, how do ECF and ECV relate?", "They correlate closely", ["ECV is always higher", "They are unrelated", "ECF is always zero"], "Only diseases that third-space fluid split them apart.")
+            ]
+          }),
+          S(18, "Volume homeostasis: when ECV falls below ECF", {
+            why: "<p>In <b>low cardiac output</b> or <b>low oncotic pressure</b>, ECV is much lower than ECF because fluid is hidden in the <b>third space</b>: pleural space (<b>effusions</b>), peritoneum (<b>ascites</b>), tissues (<b>edema, anasarca</b>).</p>",
+            q: [
+              Q("Which two problems make ECV much lower than ECF?", "Low cardiac output and low oncotic pressure", ["High cardiac output and high albumin", "Dehydration and diarrhea", "SIADH and polydipsia"], "Both push fluid out of the arteries into the third space."),
+              Q("Fluid hidden in the peritoneal space is called what?", "Ascites", ["Pleural effusion", "Anasarca", "Edema"], "The peritoneal third space fills with ascites.")
+            ]
+          }),
+          S(19, "Third spacing: cirrhosis", {
+            why: "<p>Cirrhosis/ESLD: the liver makes too little <b>plasma protein</b> → <b>low oncotic pressure</b>; fibrosis congests the <b>portal vein</b> → <b>high hydrostatic pressure</b>. Both push fluid out.</p>",
+            q: [
+              Q("Which two forces third-space fluid in cirrhosis?", "Low oncotic pressure and high portal hydrostatic pressure", ["High oncotic and low hydrostatic pressure", "High sodium and low potassium", "Low ADH and low renin"], "Low albumin and portal congestion both push fluid out.")
+            ]
+          }),
+          S(20, "Third spacing: HFrEF and nephrotic syndrome", {
+            why: "<p><b>HFrEF</b>: weak muscle → congestion → <b>high hydrostatic pressure</b>; fluid is offloaded into the third space. <b>Nephrotic syndrome</b>: proteins lost in urine faster than made → <b>low oncotic pressure</b>.</p>",
+            q: [
+              Q("How does HFrEF third-space fluid?", "Congestion raises hydrostatic pressure", ["Albumin is lost in the urine", "The liver stops making protein", "Capillaries become leaky from sepsis"], "A weak pump backs up blood and pushes fluid out."),
+              Q("How does nephrotic syndrome third-space fluid?", "Protein lost in urine lowers oncotic pressure", ["Congestion raises hydrostatic pressure", "Too much sodium intake", "ADH excess"], "Without albumin, water leaves the vessels.")
+            ]
+          }),
+          S(21, "The kidney makes it worse", {
+            why: "<p>In these diseases the kidney's response to a <b>low ECV</b> (retain sodium and water) <b>worsens the primary disease</b>: <b>cardiorenal</b> or <b>hepatorenal syndrome</b>.</p>",
+            q: [
+              Q("Why does the kidney worsen heart failure and cirrhosis?", "It retains sodium and water in response to the low ECV", ["It wastes sodium", "It stops making renin", "It makes too much urine"], "Retained fluid ends up in the third space again.")
+            ]
+          }),
+          S(22, "Cardiorenal syndrome: the story", {
+            why: "<p>HFrEF can't squeeze → blood pools → high vascular hydrostatic pressure → the body hides fluid in the third space.</p>",
+            q: [
+              Q("In HFrEF, why does fluid move into the third space?", "Pooled blood raises vascular hydrostatic pressure", ["Albumin falls", "Sodium enters cells", "The kidney loses water"], "The weak pump leaves blood backed up under pressure.")
+            ]
+          }),
+          S(23, "Cardiorenal syndrome: what do the kidneys see?", {
+            why: "<p><b>Answer</b>: the kidneys see <b>low perfusion</b> (low cardiac output, low ECV) and read it as <b>volume depletion</b> → RAAS and ADH → retain more salt and water → more congestion. A vicious cycle (slide 24).</p>",
+            q: [
+              Q("In heart failure, what do the kidneys 'see'?", "Low perfusion, read as volume depletion", ["Volume overload", "High osmolality", "Normal perfusion"], "Low output starves the kidney even when the body is overloaded.")
+            ]
+          }),
+          S(24, "The cardiorenal syndrome of heart failure", {
+            pic: "<ul><li>Cycle: decreased cardiac performance → decreased cardiac output → neurohormonal activation → diminished blood flow → decreased renal perfusion → impaired renal function → increased water and Na⁺ retention → back to decreased cardiac performance.</li></ul>",
+            why: "<p>Every step feeds the next: low output → neurohormones (RAAS, ADH, sympathetic) → low renal flow → retention → a more congested, weaker heart.</p>",
+            q: [
+              Q("In the cardiorenal cycle, what follows impaired renal function?", "Increased water and sodium retention", ["Increased cardiac output", "Decreased neurohormones", "Polyuria"], "The kidney retains, which loads the failing heart again.")
+            ]
+          }),
+          S(25, "Hepatorenal syndrome", {
+            why: "<p>Failing liver → too little albumin → low oncotic pressure → fluid into the third space. <b>Answer</b>: the kidneys see a <b>low ECV</b> → retain sodium and water → more ascites and edema (and eventually renal failure).</p>",
+            q: [
+              Q("In hepatorenal syndrome, what starts the cycle?", "Low albumin lowering vascular oncotic pressure", ["High cardiac output", "Excess urine", "Hypernatremia"], "Low oncotic pressure moves fluid out of the vessels."),
+              Q("What do the kidneys see in cirrhosis with ascites?", "Low effective circulating volume", ["High effective circulating volume", "Normal volume", "High osmolality"], "Fluid in the belly doesn't fill the arteries.")
+            ]
+          })
+        ],
+        review: [
+          Q("A patient has anasarca and pleural effusions yet his kidneys retain salt avidly. Which statement explains it?", "His ECV is low even though his ECF is high", ["His ECF is low", "His aldosterone is suppressed", "His kidneys sense overload"], "Third-spaced fluid leaves the arteries feeling empty."),
+          Q("Which pairing of disease and main third-spacing force is correct?", "Nephrotic syndrome: low oncotic pressure", ["HFrEF: low oncotic pressure", "Cirrhosis: high oncotic pressure", "Nephrotic syndrome: high hydrostatic pressure"], "Albumin lost in urine drops oncotic pressure."),
+          Q("What is the end result of the cardiorenal cycle?", "More congestion and a weaker heart", ["A stronger heart", "Polyuria and hypovolemia", "Normal renal function"], "Retained fluid keeps loading the failing heart.")
+        ]
+      },
+      /* ============================================================ 26-29 */
+      {
+        id: "lo1-osm", label: "LO 1", title: "How osmolality is regulated",
+        objective: "LO 1: Describe the mechanisms by which the body maintains normal fluid, osmolality and volume homeostasis.",
+        slides: [
+          S(26, "Plasma osmolality homeostasis", {
+            why: "<p>Osmolality stays in a <b>narrow range</b>. Because water crosses cell membranes freely, ECF osmolality changes <b>change cell volume</b>. Sodium is the main ECF cation, so osmolality disorders show up as <b>abnormal sodium</b>.</p>",
+            q: [
+              Q("Why do disorders of osmolality show up as abnormal sodium?", "Sodium is the main extracellular cation", ["Sodium is inside cells", "Sodium is a protein", "Sodium sets ADH directly"], "Sodium makes up most of the ECF's osmoles."),
+              Q("What does a change in ECF osmolality do to cells?", "Changes their volume", ["Nothing", "Changes their DNA", "Changes only their sodium"], "Water moves in or out until osmolality matches.")
+            ]
+          }),
+          S(27, "Calculated osmolality and the osmolar gap", {
+            why: "<p>The calculated osmolality is accurate <b>unless an extra osmotically active substance</b> is present (glucose, <b>methanol, ethylene glycol</b>). The <b>osmolar gap</b> (measured − calculated) approximates the toxin's concentration.</p>",
+            q: [
+              Q("What does an osmolar gap estimate?", "The concentration of an unmeasured osmotically active toxin", ["Sodium deficit", "Free water deficit", "Kidney function"], "The gap is osmoles the formula didn't count."),
+              Q("Which toxin raises the osmolar gap?", "Ethylene glycol", ["Acetaminophen", "Aspirin in small doses", "Digoxin"], "Toxic alcohols are unmeasured osmoles.")
+            ]
+          }),
+          S(28, "Osmolality regulation 1: osmoreceptors", {
+            pic: "<ul><li>Graph: plasma ADH stays near zero until osmolality reaches about 280-285, then rises steeply; the thirst threshold is a few mOsm/kg higher than the ADH threshold.</li></ul>",
+            why: "<p><b>Osmoreceptors in the third ventricle</b> sense rising osmolality → <b>thirst</b> + <b>ADH</b> from the posterior pituitary. ADH switches on at a lower osmolality than thirst.</p>",
+            q: [
+              Q("What two things do osmoreceptors trigger when osmolality rises?", "Thirst and ADH release", ["Renin and aldosterone", "ANP and BNP", "Cortisol and insulin"], "Both bring in or keep water to dilute the blood."),
+              Q("Which turns on first as osmolality rises, ADH or thirst?", "ADH", ["Thirst", "Both at exactly the same point", "Neither"], "The thirst threshold is a few mOsm higher than ADH's.")
+            ]
+          }),
+          S(29, "Osmolality regulation 2: baroreceptors", {
+            why: "<p><b>Baroreceptors</b> sense low ECF volume. A <b>10% drop</b> releases ADH <b>regardless of osmolality</b>. Once volume or osmolality is restored, ADH and thirst are suppressed.</p>",
+            q: [
+              Q("What happens to ADH when ECF volume drops 10%?", "It is released regardless of osmolality", ["It is suppressed", "It depends only on sodium", "Nothing"], "Big volume losses override the osmostat."),
+              Q("What turns ADH and thirst off?", "Restoring volume or osmolality", ["Hyponatremia only", "Sleep", "Aldosterone"], "Once the stimulus is gone, both are suppressed.")
+            ]
+          })
+        ],
+        review: [
+          Q("A dehydrated patient's osmolality is 300. Which sensor drives his ADH?", "Osmoreceptors in the third ventricle", ["The juxtaglomerular apparatus", "The adrenal cortex", "The liver"], "High osmolality is the osmoreceptors' signal."),
+          Q("A patient bleeds 15% of his volume with osmolality 280. Will ADH rise?", "Yes, volume loss over 10% overrides osmolality", ["No, osmolality is low", "Only if sodium rises", "Only after 1 week"], "Baroreceptors release ADH in big volume losses."),
+          Q("Measured osm 330, calculated 290, normal glucose. What next?", "Suspect a toxic alcohol", ["Diagnose SIADH", "Give 3% saline", "Ignore it"], "A 40-point gap means unmeasured osmoles.")
+        ]
+      },
+      /* ============================================================ 30-39 */
+      {
+        id: "lo3-4-hypovolemia", label: "LO 3-4", title: "Hypovolemia: who, why and how it looks",
+        objective: "LO 3: List the populations most vulnerable to hypovolemia and the signs and symptoms of hypovolemia on exam. LO 4: Recall the etiologies of hypovolemia and classify them by pathophysiologic mechanism.",
+        slides: [
+          S(30, "Hypovolemia: definition and who", {
+            why: "<p>Negative fluid balance → cardiopulmonary and electrolyte changes and <b>altered mental status</b>. Most vulnerable: <b>infants</b>, the <b>very elderly</b>, and people with conditions that predispose to volume loss.</p>",
+            q: [
+              Q("Which groups are most vulnerable to hypovolemia?", "Infants, the very elderly and people prone to volume loss", ["Teenagers", "Pregnant women only", "Endurance athletes only"], "They can't easily drink, sense thirst or keep up with losses."),
+              Q("Which change is part of the definition of hypovolemia?", "Altered mental status", ["Edema", "Hypertension", "Polyuria always"], "The deck includes cardiopulmonary, electrolyte and mental status changes.")
+            ]
+          }),
+          S(31, "Hypovolemia etiologies: renal loss", {
+            why: "<p><b>Renal water loss</b>: osmotic diuresis (<b>uncontrolled DM</b>, nephrotic syndrome), <b>aggressive diuretics</b>, tubulointerstitial disease (<b>ATN, VUR, obstructive uropathy, analgesic</b>), <b>adrenal insufficiency</b>, <b>nephrogenic DI</b>.</p>",
+            q: [
+              Q("Which is a renal cause of hypovolemia?", "Nephrogenic diabetes insipidus", ["Vomiting", "Burns", "Odynophagia"], "The kidney ignores ADH and loses water."),
+              Q("How does uncontrolled diabetes cause renal water loss?", "Osmotic diuresis", ["Too much ADH", "Capillary leak", "Low thirst"], "Glucose in the tubule pulls water out.")
+            ]
+          }),
+          S(32, "Hypovolemia etiologies: extra-renal loss and low intake", {
+            why: "<p><b>Extra-renal</b>: <b>insensible</b> (fast breathing, sweating, fever, heat) and <b>GI</b> (vomiting, diarrhea, ileostomy). <b>Low intake</b>: nausea, stomatitis/esophagitis/odynophagia, can't sense thirst, can't access fluids.</p>",
+            q: [
+              Q("Which is an insensible loss?", "Sweating during exertion", ["Vomiting", "Diarrhea", "Polyuria"], "Insensible losses evaporate from skin and lungs."),
+              Q("Which is a decreased-intake cause of hypovolemia?", "Inability to access fluids", ["Ileostomy output", "Fever", "Diuretics"], "The patient simply can't get to water.")
+            ]
+          }),
+          S(33, "Hypovolemia etiologies: fluid shift", {
+            why: "<p><b>Fluid shift</b>: fluid leaves the vessels for a third space or is lost through leaky capillaries: <b>ascites</b>, <b>pleural/pericardial effusions</b>, <b>capillary leak</b> (burns, sepsis, tissue ischemia, acute pancreatitis), <b>GI obstruction</b> (small/large bowel, pyloric).</p>",
+            q: [
+              Q("Which group are all capillary-leak causes of fluid shift?", "Burns, sepsis, tissue ischemia, acute pancreatitis", ["Vomiting, diarrhea, fever", "Diuretics, DM, DI", "Nausea, odynophagia, dementia"], "Each injures capillaries so plasma escapes."),
+              Q("Why does a bowel obstruction cause hypovolemia?", "Fluid pools in the obstructed gut", ["The kidney wastes salt", "ADH falls", "Insensible losses rise"], "That fluid is in the body but out of the circulation.")
+            ]
+          }),
+          S(34, "Hypovolemia history 1", {
+            why: "<p>Ask about <b>intake</b>, <b>urine output</b> (last wet diaper, dark vs dilute, blood), <b>stools</b> (frequency, blood, mucus), <b>emesis</b> (volume, bilious, blood), <b>sick contacts/daycare</b>, and comorbidities (<b>CF, DM, hyperthyroid, CKD</b>).</p>",
+            q: [
+              Q("What urine output question fits an infant?", "When was the last wet diaper?", ["How many times did he void at night?", "Is there foam in the urine?", "What color is the stool?"], "Diapers are the infant's urine output record."),
+              Q("Which comorbidity does the deck flag in a hypovolemia history?", "Cystic fibrosis", ["Asthma", "Migraine", "Osteoarthritis"], "CF patients lose salt and fluid easily.")
+            ]
+          }),
+          S(35, "Hypovolemia history 2", {
+            why: "<p>Also: <b>how infant formula is mixed</b>, fever, appetite, <b>weight now vs before</b>, <b>travel</b> (traveler's diarrhea), <b>recent antibiotics</b> (Clostridioides difficile colitis).</p>",
+            q: [
+              Q("Why ask how infant formula is mixed?", "Wrong water-to-powder ratios cause fluid and sodium problems", ["To check for allergies", "To estimate calories only", "To choose a brand"], "Over- or under-diluted formula changes water and salt intake."),
+              Q("Why ask about recent antibiotics in a dehydrated patient?", "To look for C. difficile colitis", ["To check for allergy", "To choose IV fluids", "To check kidney function"], "Antibiotics set up diarrhea from Clostridioides difficile.")
+            ]
+          }),
+          S(36, "Clinical picture of hypovolemia", {
+            why: "<p>Mild → moderate → severe: LOC <b>alert → lethargic → obtunded</b>; cap refill <b>&lt; 2 → 2-4 → &gt; 4 s + cool skin</b>; MM tacky → dry → parched; BP <b>normal → orthostatic → low</b>; pulse normal → thready → barely palpable; turgor normal → slow → <b>tenting</b>; urine decreased → <b>oliguria → anuria</b>.</p>",
+            q: [
+              Q("What is the blood pressure in mild hypovolemia?", "Normal", ["Orthostatic", "Low", "High"], "Compensation keeps BP normal early on."),
+              Q("What is the pulse like in moderate hypovolemia?", "Thready", ["Normal", "Bounding", "Barely palpable"], "Pulse weakens as volume drops."),
+              Q("What level of consciousness fits severe hypovolemia?", "Obtunded", ["Alert", "Lethargic", "Hyperalert"], "The brain is underperfused.")
+            ]
+          }),
+          S(37, "Hypovolemia in children", {
+            why: "<p>Young children, especially <b>infants</b>, are particularly vulnerable: dehydration from GI illness is a leading cause of pediatric admissions and, worldwide, of child deaths. (The numbers aren't in the LOs.)</p>",
+            q: [
+              Q("What is the main cause of dehydration in children on this slide?", "Diarrheal (GI) illness", ["Burns", "Diabetes insipidus", "Heat stroke"], "GI illness drives pediatric dehydration worldwide.")
+            ]
+          }),
+          S(38, "Hypovolemia in infants", {
+            why: "<p>Infant extras: <b>tears</b> normal → decreased → absent; <b>eyes</b> normal → sunken → very sunken; <b>fontanel</b> normal → depressed → sunken.</p>",
+            q: [
+              Q("What are an infant's tears in severe dehydration?", "Absent", ["Normal", "Decreased", "Increased"], "Tears disappear when the deficit is severe."),
+              Q("What does the fontanel look like in moderate dehydration?", "Depressed", ["Normal", "Bulging", "Very sunken only in mild"], "The fontanel sinks as volume falls.")
+            ]
+          }),
+          S(39, "Hypovolemia diagnosis", {
+            why: "<p>Mostly <b>history and exam</b>. Labs: <b>hemoconcentration (↑ H&amp;H, ↑ BUN)</b>, possible <b>AKI (↑ Cr)</b>, possible <b>lactic acidosis</b>. Sodium may change depending on whether salty fluid was lost or water intake fell.</p>",
+            q: [
+              Q("How is hypovolemia usually diagnosed?", "History and physical exam", ["CT scan", "Serum osmolality alone", "Urine culture"], "The story and exam make the diagnosis; labs support it."),
+              Q("Which lab pattern fits hypovolemia?", "High H&H and BUN, possibly high creatinine", ["Low H&H and low BUN", "Low creatinine", "High albumin only"], "Water loss concentrates blood; low perfusion raises creatinine.")
+            ]
+          })
+        ],
+        review: [
+          Q("A 2-year-old with diarrhea is alert, slightly tachycardic, with tacky membranes and cap refill under 2 seconds. How dehydrated?", "Mild", ["Moderate", "Severe", "Not at all"], "Alert with normal BP and quick refill is the mild column."),
+          Q("A patient with sepsis is edematous but hypotensive. Which hypovolemia mechanism?", "Fluid shift from capillary leak", ["Renal loss", "Decreased intake", "Insensible loss"], "Sepsis leaks plasma out of vessels."),
+          Q("A man with Addison's disease is orthostatic and making normal amounts of urine. Which mechanism?", "Renal loss", ["GI loss", "Fluid shift", "Insensible loss"], "Without aldosterone his kidney keeps losing salt and water.")
+        ]
+      },
+      /* ============================================================ 40-42 */
+      {
+        id: "lo5-treat-hypo", label: "LO 5", title: "Treating hypovolemia: oral and IV fluids",
+        objective: "LO 5: Describe the treatment of hypovolemia.",
+        slides: [
+          S(40, "Hypovolemia treatment", {
+            why: "<p><b>Fluid replacement</b> is the mainstay. <b>Oral rehydration solutions</b> (Pedialyte, Infalyte, Rehydralyte) are best. Ginger ale, apple juice, chicken broth: <b>too much carbohydrate, too little sodium</b>. Hospitalized: <b>isotonic IV fluid</b>.</p>",
+            q: [
+              Q("Which fluid is best for oral rehydration?", "An oral rehydration solution like Pedialyte", ["Ginger ale", "Apple juice", "Plain water only"], "ORS has the right sodium and glucose."),
+              Q("Why is chicken broth a poor rehydration fluid on this slide?", "Most clear liquids have too much carbohydrate and too little sodium for rehydration", ["It has no water", "It contains potassium", "It is hypotonic in protein"], "The deck lists broth among clear liquids that aren't right for rehydration.")
+            ]
+          }),
+          S(41, "IV solutions", {
+            why: "<p><b>NS</b>: Na 154, Cl 154, osm 310, 25% stays intravascular. <b>LR</b>: Na 130, Cl 109, K 4, osm 275, 25%. <b>D5W</b>: dextrose metabolized at once = free water, <b>8.3%</b> stays. Also D5 ½NS and D5 NS.</p>",
+            q: [
+              Q("Which fluid has sodium 130, chloride 109 and potassium 4?", "Lactated Ringer's", ["0.9% NS", "D5W", "3% saline"], "LR is closer to plasma and contains potassium."),
+              Q("Why does D5W behave like free water?", "Its dextrose is metabolized right away", ["It has 154 of sodium", "It is a colloid", "It stays in the vessels"], "Once the sugar is gone, only water is left."),
+              Q("What share of a D5W bolus stays in the vessels?", "About 8%", ["About 25%", "100%", "About 50%"], "Free water spreads into all three boxes.")
+            ]
+          }),
+          S(42, "IV fluid choice in hypovolemia", {
+            why: "<p><b>Hypotensive</b> → <b>0.9% NS or LR</b>; they stay 100% extracellular. (The slide calls LR a colloid; it is a crystalloid, standard teaching.) <b>Normal sodium and normo- or hypertensive</b> → the kidney is perfused; don't add extracellular load → give a <b>hypotonic</b> fluid.</p>",
+            q: [
+              Q("Which fluid fits a hypotensive hypovolemic patient?", "0.9% NS or LR", ["D5W", "Half NS", "Free water by tube"], "Isotonic fluid stays extracellular and restores pressure."),
+              Q("Which fluid fits a dehydrated patient with normal sodium and normal BP?", "A hypotonic fluid", ["NS bolus", "3% saline", "Albumin"], "He perfuses his kidneys, so rehydrate without more salt load.")
+            ]
+          })
+        ],
+        review: [
+          Q("A 30-year-old with gastroenteritis can keep fluids down and has normal vitals. What do you recommend?", "An oral rehydration solution", ["IV NS", "Apple juice", "Fluid restriction"], "Mild hypovolemia is treated by mouth with ORS."),
+          Q("A trauma patient is hypotensive. Which IV fluid stays in the extracellular space?", "Lactated Ringer's", ["D5W", "Half normal saline", "D5 ½NS"], "Isotonic fluid doesn't enter cells."),
+          Q("Which IV fluid would worsen a low serum sodium if given in large amounts?", "D5W", ["0.9% NS", "Lactated Ringer's", "3% saline"], "D5W is free water once the sugar is used.")
+        ]
+      },
+      /* ============================================================ 43-48 */
+      {
+        id: "lo2-hyper", label: "LO 2", title: "Hypervolemia",
+        objective: "LO 2: Describe those situations in which hypovolemia and hypervolemia are likely to occur.",
+        slides: [
+          S(43, "Hypervolemia in a healthy person", {
+            why: "<p>Intake &gt; excretion → net gain of sodium and/or water. Healthy people handle it: <b>widespread vasodilation</b> and <b>more urine</b>.</p>",
+            q: [
+              Q("How does a healthy person respond to hypervolemia?", "Vasodilation and increased urine output", ["Third-spacing", "RAAS activation", "Oliguria"], "Healthy heart and kidneys clear the extra.")
+            ]
+          }),
+          S(44, "Hypervolemia in vulnerable patients", {
+            why: "<p>First BP and ECV rise; with a big load or disease, fluid third-spaces. Vulnerable: <b>HFrEF, nephrotic syndrome, cirrhosis</b>, <b>oliguric AKI or glomerulonephritis</b>, <b>later-stage CKD</b>, <b>primary hyperaldosteronism or Cushing's</b>.</p>",
+            q: [
+              Q("Which patients are vulnerable to hypervolemia?", "HFrEF, cirrhosis, nephrotic syndrome, late CKD, oliguric AKI", ["Healthy marathoners", "Infants with diarrhea", "Patients with DI"], "Each can't excrete or hold a volume load."),
+              Q("Which adrenal disorder causes hypervolemia?", "Primary hyperaldosteronism", ["Addison's disease", "Pheochromocytoma", "Adrenal insufficiency"], "Too much aldosterone retains salt and water.")
+            ]
+          }),
+          S(45, "When third spacing happens", {
+            why: "<p>Fluid shifts out from <b>high capillary hydrostatic pressure</b> or <b>low oncotic pressure</b>. The threshold is <b>lowest when ECV is already low</b>: HFrEF, nephrotic syndrome, cirrhosis.</p>",
+            q: [
+              Q("Who third-spaces at the lowest threshold?", "Patients with a low ECV: HFrEF, nephrotic syndrome, cirrhosis", ["Patients with high ECV", "Healthy adults", "Patients with hypernatremia"], "Their vessels already can't hold fluid well.")
+            ]
+          }),
+          S(46, "Hypervolemic but intravascularly dry", {
+            why: "<p>The patient is <b>hypervolemic but intravascularly dry</b>. The kidney sees hypovolemia → <b>RAAS</b> → more sodium and water retained → more third-spacing → the cycle repeats.</p>",
+            q: [
+              Q("How can a patient be hypervolemic yet intravascularly dry?", "Excess fluid is in the third space while the arteries are underfilled", ["Total body water is low", "The kidney wastes salt", "The heart is too strong"], "Edema fluid doesn't fill the circulation.")
+            ]
+          }),
+          S(47, "Hypervolemia treatment", {
+            why: "<p>Mainstays: <b>sodium restriction 2 g/day</b>, <b>diuretics</b>, <b>volume restriction 1200-1800 mL/day</b> from all sources. All diuretics block tubular sodium reabsorption → natriuresis → water follows.</p>",
+            q: [
+              Q("What daily sodium limit does the deck use for hypervolemia?", "2 grams", ["10 grams", "500 mg", "No limit"], "A 2 g sodium diet is the standard restriction."),
+              Q("How do all diuretics work?", "They block tubular sodium reabsorption so water follows", ["They block ADH only", "They add sodium", "They pull water into cells"], "Natriuresis drives the diuresis.")
+            ]
+          }),
+          S(48, "Diuretic sites of action", {
+            pic: "<ul><li>Nephron diagram. 1 proximal tubule: acetazolamide (carbonic anhydrase inhibitor, blocks HCO₃⁻ reabsorption, weak). 3 thick ascending limb: bumetanide, furosemide, torsemide, ethacrynic acid (block Na⁺/K⁺/2Cl⁻; the most effective). 4 distal tubule: thiazides (block Na⁺ and Cl⁻; most commonly used). 5 collecting duct: spironolactone (aldosterone antagonist), amiloride and triamterene (block Na⁺ channels); spare K⁺.</li></ul>",
+            why: "<p>Loops are the most potent (thick ascending limb). Thiazides are the most used, and they <b>cause hyponatremia</b> (they impair diluting the urine; standard teaching), which is why stopping thiazides is a treatment step later.</p>",
+            q: [
+              Q("Where do loop diuretics act?", "The thick ascending limb of the loop of Henle", ["The proximal tubule", "The collecting duct", "The glomerulus"], "They block Na-K-2Cl there."),
+              Q("Which diuretics spare potassium?", "Spironolactone, amiloride and triamterene", ["Furosemide and bumetanide", "Thiazides", "Acetazolamide"], "They act at the collecting duct and block potassium loss.")
+            ]
+          })
+        ],
+        review: [
+          Q("A woman with nephrotic syndrome has anasarca. Which plan fits her volume?", "2 g sodium diet, diuretic and fluid restriction", ["IV NS", "Salt tablets", "D5W"], "Hypervolemia needs salt and water removed."),
+          Q("A healthy man drinks 3 extra liters at a party. What happens?", "He vasodilates and makes more urine", ["He develops ascites", "His RAAS turns on", "He becomes hypervolemic with edema"], "Healthy systems excrete the load."),
+          Q("Why does a cirrhotic keep reaccumulating ascites even on a salt limit?", "His low ECV keeps RAAS on", ["His aldosterone is low", "He has too much albumin", "His ADH is suppressed"], "The kidney keeps reading low ECV as volume loss.")
+        ]
+      },
+      /* ============================================================ 49-55 */
+      {
+        id: "lo6-symptoms", label: "LO 6", title: "Hyponatremia: symptoms and why",
+        objective: "LO 6: Detail the general signs and symptoms of hyponatremia and discuss the pathophysiology by which they occur.",
+        slides: [
+          S(49, "Hyponatremia: definition", {
+            why: "<p>Hyponatremia = serum Na <b>&lt; 135</b> (the slide's \"per dL\" means per liter). It is <b>only a concentration</b>: total body sodium can be low, normal or high; osmolality low, normal or high; volume hypo, eu or hyper.</p>",
+            q: [
+              Q("What does a low serum sodium tell you about total body sodium?", "Nothing on its own: it can be low, normal or high", ["It is always low", "It is always high", "It is always normal"], "Sodium concentration depends on water as much as salt."),
+              Q("What volume states can a hyponatremic patient have?", "Hypovolemic, euvolemic or hypervolemic", ["Only hypovolemic", "Only hypervolemic", "Only euvolemic"], "Every volume state can come with low sodium.")
+            ]
+          }),
+          S(50, "Pathophysiology: neurons swell", {
+            why: "<p>Whatever the cause, symptoms are <b>neurologic</b>: neurons are the most sensitive cells to volume and osmolarity change. Falling sodium → water moves <b>into cells</b> → swelling.</p>",
+            q: [
+              Q("Which cells are most sensitive to changes in osmolarity?", "Neurons", ["Hepatocytes", "Red cells", "Muscle cells"], "Brain cells swell inside a rigid skull.")
+            ]
+          }),
+          S(51, "Acute hyponatremia symptoms", {
+            why: "<p>125-130: nausea, malaise. 115-125: headache, lethargy → confusion. &lt; 115: obtundation, <b>seizures</b>, <b>respiratory arrest</b>. <b>Answer to the slide's question</b>: the other factor is <b>how fast</b> the sodium fell.</p>",
+            q: [
+              Q("What acute symptoms fit a sodium of 115-125?", "Headache and lethargy worsening to confusion", ["Nausea only", "Seizures and respiratory arrest", "No symptoms"], "The middle band brings headache and confusion."),
+              Q("Besides the sodium level, what shapes the symptoms?", "The speed of the drop", ["The patient's sex only", "The potassium level", "The time of day"], "Fast drops give the brain no time to adapt.")
+            ]
+          }),
+          S(52, "Pathophysiology: neurons adapt", {
+            why: "<p>Edematous neurons work poorly (symptoms), so they <b>adapt</b> to shed the extra volume (next slides). The personal photo on this slide is blanked.</p>",
+            q: [
+              Q("Why do swollen neurons cause symptoms?", "Edematous neurons don't work well", ["They release sodium", "They die instantly", "They stop making ADH"], "Swelling disrupts neuron function.")
+            ]
+          }),
+          S(53, "Cerebral edema and herniation", {
+            why: "<p><b>Fatal herniation</b> is the most dreaded complication of acute hyponatremia, almost only in: <b>women and children with acute post-op hyponatremia</b>; <b>hyperacute</b> water intake (<b>psychosis, marathon running, ecstasy</b>); <b>intracranial pathology</b> (brain tumor).</p>",
+            q: [
+              Q("Which setting carries the herniation risk?", "Acute post-op hyponatremia in women and children", ["Chronic beer potomania", "Hypertonic hyponatremia from glucose", "Mild chronic SIADH in an elder"], "Fast drops in these groups swell the brain."),
+              Q("Which drug is linked to hyperacute hyponatremia and herniation?", "Ecstasy (MDMA)", ["Furosemide", "Lisinopril", "Metformin"], "MDMA drives huge water intake plus ADH.")
+            ]
+          }),
+          S(54, "CNS adaptation to chronic hyponatremia", {
+            why: "<p>1) Swelling pushes <b>extracellular fluid out of the brain into the CSF</b>. 2) Neurons <b>extrude osmolytes</b> (amino acids, carbohydrates). 3) If corrected, <b>reuptake takes time</b>, the root of ODS.</p>",
+            q: [
+              Q("What do neurons extrude to adapt to hyponatremia?", "Osmolytes such as amino acids and carbohydrates", ["Sodium", "Potassium only", "DNA"], "Losing nonessential osmolytes lets water leave the cell."),
+              Q("What is the first brain adaptation to hyponatremia?", "Extracellular fluid is pushed into the CSF", ["Neurons take up sodium", "The skull expands", "ADH is suppressed"], "Cell swelling squeezes ECF out into the CSF.")
+            ]
+          }),
+          S(55, "Chronic hyponatremia symptoms", {
+            why: "<p>Gradual hyponatremia is often \"<b>asymptomatic</b>\", even at <b>115-120</b>. Symptoms, if any: <b>gait disturbance, forgetfulness, dizziness, weakness, malaise, cramps</b>. Correcting it still improves mental function.</p>",
+            q: [
+              Q("Which symptoms fit chronic hyponatremia?", "Gait disturbance, forgetfulness, cramps", ["Seizures and coma", "Fever and rash", "Polyuria"], "Chronic hyponatremia gives subtle, vague symptoms."),
+              Q("Is correcting 'asymptomatic' chronic hyponatremia worthwhile?", "Yes, mental function improves", ["No, it never matters", "Only if Na is below 100", "Only in children"], "Even mild chronic hyponatremia dulls thinking.")
+            ]
+          })
+        ],
+        review: [
+          Q("An elderly woman with Na 118 for months is mildly forgetful and unsteady. Why so few symptoms?", "Her brain has adapted by losing osmolytes", ["Her sodium is falsely low", "Elders don't get cerebral edema", "Her potassium protects her"], "Slow drops let neurons shrink back."),
+          Q("A teen at a rave drinks water for hours and seizes; Na 120. Why is this dangerous?", "Hyperacute hyponatremia risks herniation", ["It is chronic", "It is hypertonic", "Her ADH is suppressed"], "The brain hasn't adapted to the rapid drop."),
+          Q("What are the main symptoms of hyponatremia from any cause?", "Neurologic", ["Cardiac", "Renal", "Dermatologic"], "Water moving into brain cells drives the symptoms.")
+        ]
+      },
+      /* ============================================================ 56-67 */
+      {
+        id: "lo7-9-workup", label: "LO 7, 9", title: "Work-up; hypertonic and isotonic hyponatremia",
+        objective: "LO 7: Review the diagnostic work-up of hyponatremia and describe the sodium level, total body sodium, and effective circulating volume of isotonic, hypotonic, and hypertonic hyponatremia. LO 9: Discuss the pathophysiology of the etiologies causing hypertonic and isotonic hyponatremia.",
+        slides: [
+          S(56, "Diagnostic approach: history and labs", {
+            why: "<p><b>Most hyponatremia is a water imbalance, not a sodium imbalance.</b> History: weight now vs baseline, fluid intake, urine output, thirst. Labs: serum electrolytes and osmolality, <b>urine sodium and osmolality</b>.</p>",
+            q: [
+              Q("Most hyponatremia results from an imbalance of what?", "Water", ["Sodium", "Potassium", "Glucose"], "Retained or excess water dilutes the sodium."),
+              Q("Which history items matter in hyponatremia?", "Weight now vs baseline, fluid intake, urine output, thirst", ["Family history of cancer", "Immunizations", "Allergies only"], "They show whether water is going in or staying in.")
+            ]
+          }),
+          S(57, "The four labs and their normals", {
+            why: "<p>Serum Na <b>135-145</b> · serum osm <b>280-295</b> · urine Na <b>about 20</b> · urine osm <b>50-1200</b>.</p>",
+            q: [
+              Q("What is a normal urine sodium on this slide?", "About 20 mEq/L", ["135-145 mEq/L", "Zero", "About 100 mEq/L"], "Normal urine sodium is about 20."),
+              Q("What is the normal range of urine osmolality?", "50-1200 mOsm/kg", ["280-295", "135-145", "300-310"], "The kidney can dilute to 50 or concentrate to 1200.")
+            ]
+          }),
+          S(58, "What each lab tells you", {
+            why: "<p>Serum Na diagnoses; serum osm <b>narrows the differential</b>; urine Na and osm show the urine's chemistry (dilute or concentrated? sodium there?). <b>Answer</b>: in hyponatremia the body should make <b>maximally dilute urine with little sodium</b> to shed free water.</p>",
+            q: [
+              Q("What should a healthy kidney do when the sodium is low?", "Make maximally dilute urine", ["Make concentrated urine", "Retain all water", "Stop making urine"], "Excreting free water raises the sodium."),
+              Q("Which lab narrows the hyponatremia differential first?", "Serum osmolality", ["Serum potassium", "Urine culture", "Hemoglobin"], "Tonicity splits the causes into three groups.")
+            ]
+          }),
+          S(59, "Two steps, then a third", {
+            why: "<p>Step 2: is serum osm <b>hypertonic, isotonic or hypotonic</b>? Step 3, for <b>hypotonic only</b>: assess <b>volume status</b>.</p>",
+            q: [
+              Q("In which hyponatremia must you assess volume status?", "Hypotonic", ["Hypertonic", "Isotonic", "All three equally"], "Volume status sorts only the hypotonic causes.")
+            ]
+          }),
+          S(60, "The hyponatremia algorithm", {
+            pic: "<ul><li>Hyponatremia → serum osmolality. Normal (280-295): isotonic (hyperproteinemia; hyperlipidemia: chylomicrons, triglycerides). High (&gt; 295): hypertonic (hyperglycemia; mannitol, sorbitol, glycerol, maltose; radiocontrast). Low (&lt; 280): hypotonic → volume status.</li><li>Hypovolemic: UNa &lt; 10 = extrarenal salt loss (dehydration, diarrhea, vomiting); UNa &gt; 20 = renal salt loss (diuretics, ACE inhibitors, nephropathies, mineralocorticoid deficiency, cerebral salt wasting).</li><li>Euvolemic: SIADH, postoperative, hypothyroidism, psychogenic polydipsia, beer potomania, idiosyncratic drug reaction (thiazides, ACE inhibitors), endurance exercise, adrenocorticotropin deficiency.</li><li>Hypervolemic (edematous states): heart failure, liver disease, nephrotic syndrome (rare), advanced kidney disease.</li></ul>",
+            why: "<p>Memorize this tree: <b>osm first</b>, then <b>volume</b>, then <b>urine Na</b> for the hypovolemic branch (&lt; 10 gut, &gt; 20 kidney).</p>",
+            q: [
+              Q("In hypovolemic hyponatremia, what does a urine Na under 10 mean?", "Extrarenal salt loss", ["Renal salt loss", "SIADH", "Hypervolemia"], "The kidney is holding salt because the loss is elsewhere."),
+              Q("In hypovolemic hyponatremia, what does a urine Na over 20 mean?", "Renal salt loss", ["Extrarenal salt loss", "Psychogenic polydipsia", "Pseudohyponatremia"], "The kidney itself is losing salt.")
+            ]
+          }),
+          S(61, "Hypertonic hyponatremia", {
+            why: "<p>Serum osm <b>&gt; 295</b>, Na &lt; 135. A <b>dilutional</b> hyponatremia: an osmotically active solute (<b>glucose, mannitol</b>) in the vessels pulls <b>free water out of cells</b>.</p>",
+            q: [
+              Q("How does hyperglycemia lower the sodium?", "Glucose pulls water out of cells and dilutes the sodium", ["Glucose causes renal salt loss", "Glucose raises ADH", "Glucose binds sodium"], "The extra osmole draws water into the blood.")
+            ]
+          }),
+          S(62, "Hypertonic hyponatremia: correction", {
+            why: "<p>The water shift dilutes a constant amount of sodium. <b>Corrected Na = Na + 2 × (glucose − 100)/100</b>. Treat the cause (lower the glucose).</p>",
+            q: [
+              Q("By how much does each 100 mg/dL of glucose above 100 lower the sodium?", "About 2 mEq/L", ["About 10 mEq/L", "About 0.5 mEq/L", "About 5 mEq/L"], "The deck's correction adds 2 per 100 of glucose.")
+            ]
+          }),
+          S(63, "Hypertonic hyponatremia case: Hugh", {
+            why: "<p><b>Hugh</b>: type 2 DM, glucose 400, β-hydroxybutyrate negative (not DKA), bicarb 20, Na 130. Corrected Na = 130 + 2 × (400 − 100)/100 = <b>136</b>: normal. <b>Treat the hyperglycemia</b>; the sodium will follow.</p>",
+            q: [
+              Q("Hugh has glucose 400 and Na 130. What is his corrected sodium?", "136", ["130", "122", "142"], "130 + 2 × 3 = 136."),
+              Q("What does Hugh's sodium need?", "Nothing beyond treating his glucose", ["3% saline", "Fluid restriction", "Salt tablets"], "His corrected sodium is normal.")
+            ]
+          }),
+          S(64, "Isotonic hyponatremia", {
+            why: "<p>Serum osm <b>280-295</b>, Na &lt; 135. Most commonly: absorbing large amounts of <b>iso-osmolar, sodium-free irrigating fluid</b> in the OR: <b>TURP</b>/bladder surgery, <b>hysteroscopy</b>, <b>laparoscopy</b>.</p>",
+            q: [
+              Q("Which procedure is a classic cause of isotonic hyponatremia?", "TURP", ["Appendectomy", "Tonsillectomy", "Cataract surgery"], "TURP uses large volumes of sodium-free irrigation.")
+            ]
+          }),
+          S(65, "Isotonic hyponatremia: irrigation fluids", {
+            why: "<p>The fluids contain <b>glycine or sorbitol</b> and are <b>non-conducting</b> (safe with electrocautery) but have almost <b>no sodium</b>. Uncommon because surgeons know the risk. Treatment: <b>0.9% NS</b> to flush out the excess water.</p>",
+            q: [
+              Q("What is in surgical irrigating solutions that causes isotonic hyponatremia?", "Glycine or sorbitol with almost no sodium", ["Normal saline", "Dextrose 50%", "Potassium chloride"], "Non-conducting solutes keep it iso-osmolar but sodium-free."),
+              Q("What treats isotonic hyponatremia from irrigation fluid?", "0.9% normal saline", ["Fluid restriction", "Tolvaptan", "Urea"], "NS restores sodium and flushes the water.")
+            ]
+          }),
+          S(66, "Isotonic hyponatremia case: Ivan", {
+            why: "<p><b>Ivan</b>, 70, BPH on Flomax (tamsulosin) and Avodart (dutasteride), has a <b>TURP prolonged</b> by a urethral laceration repair → Na <b>123</b> on POD 1. Long resection = more irrigation absorbed → <b>isotonic hyponatremia</b>; treat with <b>0.9% NS</b>.</p>",
+            q: [
+              Q("Why did Ivan's sodium fall after his TURP?", "The prolonged surgery absorbed more sodium-free irrigation fluid", ["Tamsulosin caused SIADH", "He drank too much beer", "His kidneys wasted sodium"], "The longer the resection, the more irrigation fluid enters the blood.")
+            ]
+          }),
+          S(67, "The algorithm again", {
+            pic: "<ul><li>The same hyponatremia flowchart as slide 60 (serum osmolality → isotonic / hypertonic / hypotonic → volume status → urine sodium).</li></ul>",
+            why: "<p>Isotonic and hypertonic are done; now the <b>hypotonic</b> branch and <b>volume status</b>.</p>",
+            q: [
+              Q("Which hyponatremia does the flowchart send on to a volume assessment?", "Hypotonic (serum osm < 280)", ["Hypertonic (> 295)", "Isotonic (280-295)", "All three"], "Only the hypotonic branch splits by volume.")
+            ]
+          })
+        ],
+        review: [
+          Q("A patient has Na 127, serum osm 302 and glucose 650. Which type and what treatment?", "Hypertonic; treat the hyperglycemia", ["Hypotonic; fluid restrict", "Isotonic; give NS", "Hypotonic; give 3% saline"], "High osmolality with high glucose is dilutional."),
+          Q("A woman's sodium is 124 after a long hysteroscopy, serum osm 288. Which type?", "Isotonic", ["Hypertonic", "Hypotonic euvolemic", "Hypotonic hypervolemic"], "Sodium-free iso-osmolar irrigation keeps osmolality normal."),
+          Q("A hypotonic, hypovolemic patient has urine Na 6. Where is the salt being lost?", "Outside the kidney, such as the gut", ["The kidney", "Into cells", "Nowhere"], "A low urine sodium means the kidney is holding salt.")
+        ]
+      },
+      /* ============================================================ 68-77 */
+      {
+        id: "lo10-hypo-hyper", label: "LO 10", title: "Hypotonic hyponatremia: hypovolemic and hypervolemic",
+        objective: "LO 10: Discuss the pathophysiology of the etiologies causing hypovolemic, hypervolemic and euvolemic hypotonic hyponatremia. Describe the patient population that develops these etiologies.",
+        slides: [
+          S(68, "Assessing volume status", {
+            why: "<p>Third step for hypotonic hyponatremia: hypo-, eu- or hypervolemic. <b>How</b>: the exam (orthostatic vitals, mucous membranes, skin turgor, JVD, edema, lung crackles, ascites) plus weight trend and labs such as BUN (standard teaching).</p>",
+            q: [
+              Q("Which findings suggest hypervolemia?", "JVD, crackles and edema", ["Orthostatic hypotension and dry membranes", "Tenting skin", "Sunken eyes"], "Signs of fluid overload mark the hypervolemic branch.")
+            ]
+          }),
+          S(69, "Hypotonic hyponatremia in general", {
+            why: "<p>Serum osm <b>&lt; 280</b>. Possible by drinking more water than the kidney can excrete (up to <b>30 L/day</b>), but <b>much more often</b> the kidney <b>improperly retains free water</b>.</p>",
+            q: [
+              Q("How much free water can healthy kidneys excrete per day?", "Up to about 30 L", ["About 2 L", "About 5 L", "About 100 L"], "Overwhelming that takes enormous intake."),
+              Q("What usually causes hypotonic hyponatremia?", "The kidney improperly retaining free water", ["Drinking over 30 L/day", "Hyperglycemia", "Irrigation fluid"], "ADH-driven retention is far more common.")
+            ]
+          }),
+          S(70, "Hypovolemic hypotonic hyponatremia", {
+            why: "<p>Na &lt; 135, <b>low total body sodium</b>, low ECF and ECV → baroreceptors drive <b>ADH and thirst</b> → more water in and kept despite low osmolality → worse hyponatremia.</p>",
+            q: [
+              Q("What is total body sodium in hypovolemic hyponatremia?", "Reduced", ["Increased", "Normal", "Unmeasurable"], "Salt and water were both lost."),
+              Q("Why does a volume-depleted patient keep diluting his sodium?", "Low volume drives ADH and thirst despite low osmolality", ["ADH is suppressed", "Aldosterone is low", "He stops drinking"], "Volume defense overrides osmolality.")
+            ]
+          }),
+          S(71, "Hypovolemic hyponatremia: causes and treatment", {
+            why: "<p><b>GI salt loss</b> (emesis, diarrhea): urine Na <b>low</b>. <b>Meds</b> (diuretics, ACEI): urine Na <b>inappropriately high</b>. <b>Disease</b> (mineralocorticoid insufficiency, cerebral salt wasting): urine Na <b>inappropriately high</b>. Treatment: <b>0.9% NS</b>.</p>",
+            q: [
+              Q("Which medications cause hypovolemic hyponatremia with high urine sodium?", "Diuretics and ACE inhibitors", ["SSRIs and carbamazepine", "Vaptans", "Steroids"], "They make the kidney lose salt."),
+              Q("What treats hypovolemic hypotonic hyponatremia?", "0.9% NS", ["Fluid restriction", "Tolvaptan", "Furosemide"], "Replacing volume turns off ADH.")
+            ]
+          }),
+          S(72, "Hypovolemic case: Cleo, part 1", {
+            why: "<p><b>Cleo</b>, 46, brain lesion resected; normal pre-op labs. Post-op <b>ileus, nausea</b>, only ice chips, intake never improves. Volume loss (vomiting/ileus) plus <b>no intake</b> sets up hypovolemia.</p>",
+            q: [
+              Q("What sets Cleo up for hypovolemia after surgery?", "Ileus, nausea and almost no oral intake", ["Too much IV saline", "Heart failure", "SIADH from a lung tumor"], "She can't drink and is losing GI fluid.")
+            ]
+          }),
+          S(73, "Hypovolemic case: Cleo, part 2", {
+            why: "<p>Lethargic, uncoordinated, <b>dry mucous membranes</b>, rapid breathing, nonfocal exam, CT only post-op changes. Na <b>127</b>, BUN <b>58</b>, Cr <b>2.3</b> (prerenal). <b>Answer</b>: <b>hypovolemic hypotonic hyponatremia</b> → <b>0.9% NS</b>, recheck sodium often. (Cerebral salt wasting is also on the list after brain surgery; it is treated with saline too.)</p>",
+            q: [
+              Q("What does Cleo's BUN of 58 with dry membranes suggest?", "Volume depletion with prerenal AKI", ["SIADH", "Hypervolemia", "Isotonic hyponatremia"], "A high BUN and dry exam point to low volume."),
+              Q("What fluid does Cleo need?", "0.9% NS", ["D5W", "Fluid restriction", "Half NS"], "Hypovolemic hyponatremia needs isotonic volume.")
+            ]
+          }),
+          S(74, "Hypervolemic hypotonic hyponatremia", {
+            why: "<p>Na &lt; 135, <b>increased total body Na</b>, osm &lt; 280, <b>high ECF, low ECV</b>. Population: <b>HFrEF, advanced liver or kidney disease, cirrhosis, nephrotic syndrome</b>. Third spacing → low ECV → <b>ADH and aldosterone</b> → water and sodium retention.</p>",
+            q: [
+              Q("Which hormones drive retention in hypervolemic hyponatremia?", "ADH and aldosterone", ["ANP and BNP", "Insulin and glucagon", "Cortisol and thyroxine"], "Low ECV triggers both."),
+              Q("Which population develops hypervolemic hyponatremia?", "Patients with HFrEF, cirrhosis or nephrotic syndrome", ["Psychiatric patients", "Runners", "Patients after TURP"], "Edematous states retain more water than salt.")
+            ]
+          }),
+          S(75, "Hypervolemic treatment 1", {
+            why: "<p>1) <b>Improve the underlying condition</b> (hard). 2) <b>Fluid restriction to ≤ 1200 mL/day</b>. 3) <b>Loop diuretics</b> to increase diuresis; theoretically may worsen hyponatremia, so the patient <b>cannot increase free water</b>.</p>",
+            q: [
+              Q("What fluid limit does the deck use in hypervolemic hyponatremia?", "1200 mL/day or less", ["3 L/day", "500 mL/day", "No limit"], "Limiting water lets the sodium rise."),
+              Q("What is the catch with loop diuretics in hyponatremia?", "They could worsen it if free water intake rises", ["They cause hypernatremia", "They block ADH", "They raise potassium"], "Loops lose sodium too, so water intake must stay low.")
+            ]
+          }),
+          S(76, "Hypervolemic treatment 2", {
+            why: "<p>4) <b>Vaptans</b>, sparingly, to force a free-water diuresis. 5) <b>Hypertonic saline</b> worsens overload but can be used in severe cases; <b>consider dialysis</b>.</p>",
+            q: [
+              Q("What is the downside of hypertonic saline in hypervolemic hyponatremia?", "It worsens volume overload", ["It causes hypokalemia", "It has no effect", "It causes diabetes insipidus"], "Adding salt to an overloaded patient adds volume.")
+            ]
+          }),
+          S(77, "Hypervolemic case: Connie", {
+            why: "<p><b>Connie</b>, 56, HFrEF with EF 10%, on a 1 L/day fluid restriction. A new drug dries her mouth, she drinks more → decompensated HF, Na <b>125</b>. <b>Answer</b>: <b>hypervolemic hypotonic</b> → fluid restriction, 2 g Na, loop diuretic; a vaptan (conivaptan is mainly used in HF) if refractory.</p>",
+            q: [
+              Q("What type of hyponatremia does Connie have?", "Hypervolemic hypotonic", ["Hypovolemic hypotonic", "Euvolemic SIADH", "Isotonic"], "Decompensated HFrEF with low sodium is the classic hypervolemic case."),
+              Q("What broke Connie's sodium control?", "Drinking past her fluid restriction", ["Too little salt", "A TURP", "Hyperglycemia"], "A dry mouth made her drink more water than she could excrete.")
+            ]
+          })
+        ],
+        review: [
+          Q("A man on HCTZ is orthostatic with Na 127 and urine Na 40. Which branch and cause?", "Hypovolemic, renal salt loss from the diuretic", ["Hypovolemic, GI loss", "Euvolemic, SIADH", "Hypervolemic, heart failure"], "High urine sodium in a dry patient points to the kidney."),
+          Q("A cirrhotic with ascites has Na 126 and serum osm 262. What are her total body sodium and ECV?", "High total body sodium, low ECV", ["Low total body sodium, low ECV", "Normal, normal", "High, high"], "Edematous states hold salt but underfill the arteries."),
+          Q("Which treatment is wrong for hypervolemic hyponatremia?", "Salt tablets", ["Fluid restriction", "Loop diuretic", "Treating the underlying disease"], "Extra salt worsens the overload.")
+        ]
+      },
+      /* ============================================================ 78-90 */
+      {
+        id: "lo8-10-euvolemic", label: "LO 8, 10", title: "Euvolemic hyponatremia: causes and urine clues",
+        objective: "LO 8: Discuss the work-up and lab findings in euvolemic hypotonic hyponatremia. LO 10: euvolemic etiologies and the populations that develop them.",
+        slides: [
+          S(78, "Euvolemic hypotonic hyponatremia", {
+            why: "<p>Na <b>&lt; 135</b>, osm <b>&lt; 280</b>, <b>normal ECF</b>: full but not overloaded (no wet lungs, no JVD). Several causes, and one patient may have more than one.</p>",
+            q: [
+              Q("What does a euvolemic hyponatremic patient look like?", "Volume full without JVD or crackles", ["Dry with orthostasis", "Edematous with JVD", "Hypotensive"], "Euvolemic means neither dry nor overloaded."),
+              Q("Can one patient have several causes of euvolemic hyponatremia?", "Yes", ["No, only one at a time", "Only in children", "Only with hyperglycemia"], "Post-op patients often have pain, nausea and hypotonic fluids together.")
+            ]
+          }),
+          S(79, "Euvolemic cause 1: hypotonic IV fluids", {
+            why: "<p>Hospitalized patients given <b>hypotonic IV fluids</b>, made worse by <b>inappropriate ADH from pain</b> (a hypertonic urine). Treatment: <b>stop the hypotonic fluids</b> and <b>treat the pain</b>.</p>",
+            q: [
+              Q("What makes post-op patients on hypotonic fluids hyponatremic?", "Pain-driven ADH retaining the free water", ["Too much sodium", "Hyperglycemia", "Diuretics"], "Pain releases ADH so the free water stays."),
+              Q("How is hyponatremia from hypotonic IV fluids treated?", "Stop the hypotonic fluids and treat the pain", ["Start tolvaptan", "Give furosemide", "Add more D5W"], "Remove the water source and the ADH stimulus.")
+            ]
+          }),
+          S(80, "Euvolemic cause 2: SIADH", {
+            why: "<p>ADH secreted <b>without the normal stimulus</b> (normally: high tonicity or low BP). Water retained, urine <b>inappropriately hypertonic</b>, blood diluted.</p>",
+            q: [
+              Q("What are the two normal stimuli for ADH?", "High blood tonicity or low blood pressure", ["Low tonicity and high BP", "High potassium and low glucose", "Pain and fever only"], "SIADH is ADH without either."),
+              Q("What urine does SIADH produce?", "Inappropriately hypertonic urine", ["Maximally dilute urine", "No urine", "Urine with no sodium"], "ADH concentrates urine when it should be dilute.")
+            ]
+          }),
+          S(81, "SIADH: most common causes", {
+            why: "<p><b>Pain</b> (unpredictable), <b>malignancy</b> (paraneoplastic), <b>reset osmostat</b>, <b>meds</b> (AEDs, antidepressants, antipsychotics, chemo), <b>neurologic and pulmonary disease</b>. Treatment: <b>restrict free water</b>.</p>",
+            q: [
+              Q("What is a reset osmostat?", "Osmotic sensors reset to a lower normal osmolality", ["Osmoreceptors that stop working entirely", "The kidney ignoring ADH", "An ADH-secreting tumor"], "ADH flows at an osmolality that used to be low."),
+              Q("What is the basic treatment of SIADH?", "Free water restriction", ["IV normal saline", "Loop diuretic alone", "D5W"], "Less water in lets the sodium recover.")
+            ]
+          }),
+          S(82, "Euvolemic cause 3: severe hypothyroidism", {
+            why: "<p>Uncommon as the sole cause but can <b>contribute</b>; very low thyroid hormone impairs sodium regulation. Treatment: <b>replace thyroid hormone</b> and normalize TSH.</p>",
+            q: [
+              Q("How is hyponatremia from severe hypothyroidism treated?", "Replace thyroid hormone", ["Fluid restriction only", "NS", "Tolvaptan"], "Fixing the hormone restores sodium regulation.")
+            ]
+          }),
+          S(83, "Euvolemic cause 4: psychogenic polydipsia", {
+            why: "<p>Huge free water intake <b>overwhelms the kidney's ability to excrete it</b>. Often <b>psychiatric patients</b>: <b>anticholinergic dry mouth</b> from meds, or intentional as part of the illness. Treatment: <b>restrict free water</b>.</p>",
+            q: [
+              Q("Why do psychiatric patients develop polydipsia?", "Anticholinergic dry mouth or as part of their illness", ["Too much salt", "SIADH from lithium", "Diabetes insipidus always"], "Dry mouth or compulsive drinking drives huge intake."),
+              Q("What treats psychogenic polydipsia?", "Free water restriction", ["NS", "Tolvaptan", "Desmopressin"], "Less intake lets the normal kidney catch up.")
+            ]
+          }),
+          S(84, "Euvolemic cause 5: beer potomania", {
+            why: "<p>Heavy beer drinkers: beer has little <b>sodium, potassium and protein</b> but just enough <b>carbohydrate to suppress protein breakdown</b> (so little urea is made).</p>",
+            q: [
+              Q("Why does beer lack the solute needed to excrete water?", "Little sodium, potassium or protein, and carbs suppress protein breakdown", ["Beer is high in sodium", "Alcohol raises ADH", "Beer contains urea"], "Less protein breakdown means less urea to carry water out.")
+            ]
+          }),
+          S(85, "Beer potomania: tea and toast", {
+            why: "<p>Same problem in people who eat <b>very little and drink lots of water</b>: the \"<b>tea and toast</b>\" diet (frail elders). Both groups take in lots of free water and very little solute.</p>",
+            q: [
+              Q("Who develops 'tea and toast' hyponatremia?", "Frail, poorly nourished people drinking lots of water", ["Marathon runners", "Patients with SIADH from cancer", "Infants"], "Low food intake means low solute.")
+            ]
+          }),
+          S(86, "Beer potomania: why and what to do", {
+            why: "<p>They <b>don't have enough solute to excrete all their free water</b>, even with maximally dilute urine. Fix: <b>more solute in the diet</b>, <b>limit free water</b>; often <b>salt tablets and/or urea</b>.</p>",
+            q: [
+              Q("Why can't a beer potomania patient excrete his water?", "Too little solute, even with maximally dilute urine", ["Too much ADH", "Kidney failure", "Aldosterone excess"], "Each liter of urine needs some solute."),
+              Q("Which add-ons improve free water excretion in a low-solute diet?", "Salt tablets and/or urea", ["Vaptans", "Desmopressin", "Thiazides"], "Both add solute to carry the water out.")
+            ]
+          }),
+          S(87, "Euvolemic cause 6: exercise-associated", {
+            why: "<p>Endurance events: lots of <b>low-solute fluid</b> plus <b>inappropriately high ADH</b> (exertion, N/V, pain, <b>NSAIDs</b>). <b>Hypernatremia is more common</b> in these settings, so <b>confirm the low sodium</b> before treating.</p>",
+            q: [
+              Q("What raises ADH during an endurance race?", "Intense exercise, nausea, pain and NSAIDs", ["Hypernatremia", "Low glucose only", "Cold weather"], "Each of these stimulates ADH release."),
+              Q("Why confirm the sodium in a collapsed marathoner?", "Hypernatremia is more common in that setting", ["The test is unreliable outdoors", "Sodium is always normal", "Treatment is the same"], "Giving water to a hypernatremic runner would be harmful.")
+            ]
+          }),
+          S(88, "Euvolemic causes 7-9 and others", {
+            why: "<p><b>Adrenal insufficiency</b>: low cortisol → low BP → ↑ ADH; replace cortisol. <b>HIV</b>: many causes, often SIADH from pneumonia or CNS disease. <b>Ecstasy</b>: thirst + ADH. Others: idiosyncratic <b>ACEI or diuretic</b> reactions.</p>",
+            q: [
+              Q("How does low cortisol cause hyponatremia?", "Low BP increases ADH", ["High BP suppresses ADH", "Cortisol blocks water channels", "It causes glucose excess"], "The deck links cortisol deficiency to low BP and ADH."),
+              Q("What is the usual mechanism of HIV-associated hyponatremia?", "SIADH from pneumonia or CNS disease", ["Hyperglycemia", "Irrigation fluid", "Diuretic overuse"], "Opportunistic lung and brain disease drive ADH.")
+            ]
+          }),
+          S(89, "Making the diagnosis: urine sodium and osmolality", {
+            html: "<ul><li>Evaluation of urine sodium levels and urine osmolality will differentiate between SIADH and psychogenic polydipsia/ beer potomania in euvolemic, hypotonic hyponatremia.</li><li>SIADH: urine sodium and osmolality are <b>HIGH</b> (inappropriately concentrated, with sodium in it).</li><li>Psychogenic polydipsia/ beer potomania: urine sodium and osmolality are <b>LOW</b> (maximally dilute).</li></ul>" + NOTE,
+            why: "<p>SIADH = the kidney is wrong (ADH on, concentrated salty urine). Polydipsia/potomania = the kidney is right (dilute urine), there is just too much water or too little solute.</p>",
+            q: [
+              Q("A euvolemic hyponatremic patient has high urine osm and high urine Na. Which diagnosis?", "SIADH", ["Psychogenic polydipsia", "Beer potomania", "Tea and toast diet"], "Concentrated, salty urine is inappropriate when sodium is low."),
+              Q("A euvolemic hyponatremic patient has low urine osm and low urine Na. Which diagnoses fit?", "Psychogenic polydipsia or beer potomania", ["SIADH", "Cerebral salt wasting", "Diuretic use"], "Maximally dilute urine means ADH is off.")
+            ]
+          }),
+          S(90, "SIADH vs reduced ECV", {
+            why: "<p>The hardest call. Both have <b>concentrated urine</b>. <b>Reduced ECV</b>: urine Na <b>low</b>, BUN and uric acid <b>high</b>. <b>SIADH</b>: urine Na <b>normal to high</b>, BUN and uric acid <b>low</b>.</p>",
+            q: [
+              Q("Which labs best separate SIADH from reduced ECV?", "Urine sodium, BUN and uric acid", ["Urine osmolality alone", "Serum potassium", "Hemoglobin"], "Both concentrate urine, but only the dry kidney holds salt and urea."),
+              Q("A patient with concentrated urine has a low uric acid and urine Na 60. Which is more likely?", "SIADH", ["Reduced ECV", "Beer potomania", "Hypertonic hyponatremia"], "Low uric acid and salty urine fit SIADH.")
+            ]
+          })
+        ],
+        review: [
+          Q("A 30-year-old with schizophrenia on anticholinergic meds has Na 122 and urine osm 70. What is the treatment?", "Free water restriction", ["NS bolus", "Tolvaptan", "Desmopressin"], "Polydipsia with dilute urine needs less water."),
+          Q("A post-op patient on D5 ½NS with uncontrolled pain becomes hyponatremic and euvolemic. What is the mechanism?", "Hypotonic fluid plus pain-driven ADH", ["Renal salt wasting", "Hyperglycemia", "Third-spacing"], "Free water kept by ADH dilutes the sodium."),
+          Q("Which finding points to reduced ECV rather than SIADH?", "Urine sodium under 10 with a high BUN", ["Urine sodium of 60", "Low uric acid", "Low BUN"], "A dry kidney avidly holds sodium and urea.")
+        ]
+      },
+      /* ============================================================ 91-98 */
+      {
+        id: "lo11-urgent", label: "LO 11, 13", title: "Risk stratify and urgent treatment",
+        objective: "LO 11: Detail the treatment of both symptomatic and asymptomatic hyponatremia with regards to the etiology. LO 13: Recall the rate of correction within the first 24 and 48 hours and goal serum sodium level.",
+        slides: [
+          S(91, "Treating hyponatremia: find the cause first", {
+            why: "<p>All hyponatremic patients have the <b>same symptoms</b>, but treatments differ markedly by cause. So determine the etiology first with history plus <b>serum osm, urine Na and urine osm</b>.</p>",
+            q: [
+              Q("Why must you find the cause before treating hyponatremia?", "Treatments differ markedly by cause", ["All causes are treated the same", "Symptoms tell you the cause", "Labs don't matter"], "Saline helps one type and harms another.")
+            ]
+          }),
+          S(92, "Risk stratify: severity", {
+            why: "<p><b>Mild 130-134</b> · <b>moderate 121-129</b> · <b>severe ≤ 120</b>. Treatment depends on severity, duration and symptoms.</p>",
+            q: [
+              Q("What sodium defines severe hyponatremia?", "120 or less", ["Below 135", "121-129", "Below 110 only"], "The deck's severe band is 120 or below."),
+              Q("A sodium of 132 is which severity?", "Mild", ["Moderate", "Severe", "Normal"], "130-134 is mild.")
+            ]
+          }),
+          S(93, "Risk stratify: duration", {
+            why: "<p><b>Hyperacute</b>: a few hours, always water intoxication (polydipsia). <b>Acute</b>: &lt; 24 h. <b>Subacute</b>: 24-48 h. <b>Chronic</b>: &gt; 48 h <b>or unknown</b>. A guess from the history.</p>",
+            q: [
+              Q("What causes hyperacute hyponatremia?", "Water intoxication", ["SIADH from cancer", "Heart failure", "Diuretics"], "Only massive drinking drops sodium within hours."),
+              Q("How long does subacute hyponatremia take to develop?", "24-48 hours", ["A few hours", "Less than 24 hours", "More than 1 week"], "Subacute sits between acute and chronic.")
+            ]
+          }),
+          S(94, "Risk stratify: symptoms", {
+            why: "<p>Absent · mild-moderate (headache, N/V, gait change, fatigue, confusion) · <b>severe (seizures, obtundation, coma, respiratory arrest)</b>. Notes: in <b>chronic</b> cases mild symptoms don't mean impending herniation, but in <b>acute</b> cases they are <b>ominous</b> and can jump to seizures and herniation without warning.</p>",
+            q: [
+              Q("Which symptoms are 'severe' in hyponatremia?", "Seizures, obtundation, coma, respiratory arrest", ["Headache and nausea", "Fatigue and gait change", "Cramps"], "These mean the brain is in danger."),
+              Q("Headache and vomiting with acute hyponatremia are how worrying?", "Ominous, they can progress to seizures without warning", ["Harmless", "Only worrying in chronic cases", "Not related to sodium"], "In acute cases mild symptoms can precede herniation.")
+            ]
+          }),
+          S(95, "Management: outpatient or admit?", {
+            why: "<p><b>Outpatient follow-up</b>: chronic, mild (130-134) <b>and</b> asymptomatic. <b>Hospitalize</b>: acute or subacute onset, <b>Na &lt; 130</b>, or <b>any symptoms</b>.</p>",
+            q: [
+              Q("Which hyponatremic patient needs admission?", "Any symptomatic patient", ["Chronic, asymptomatic Na 133", "Chronic, asymptomatic Na 131", "Chronic, asymptomatic Na 134"], "Symptoms mean inpatient management."),
+              Q("Below which sodium should a patient be hospitalized?", "Below 130", ["Below 135", "Below 120 only", "Below 110 only"], "Moderate or severe hyponatremia needs admission.")
+            ]
+          }),
+          S(96, "Urgent management", {
+            why: "<p>Immediate <b>partial</b> correction with <b>hypertonic saline</b> if <b>severe symptoms</b> (seizures, obtundation, respiratory arrest) or <b>rapidly falling sodium</b>. Goal: raise Na <b>no more than 4-6 mEq/L over several hours</b> with <b>3% saline</b>.</p>",
+            q: [
+              Q("Which two situations call for immediate 3% saline?", "Severe symptoms or a rapidly falling sodium", ["Any Na below 130", "Chronic asymptomatic hyponatremia", "Hypertonic hyponatremia"], "Only danger justifies rapid partial correction.")
+            ]
+          }),
+          S(97, "Hypertonic saline: what it is", {
+            why: "<p><b>3% saline</b> is a medication that rapidly lifts sodium out of the danger range. <b>513 mmol/L Na, osm 1,025</b>, so a little \"squirt\" raises the sodium a lot.</p>",
+            q: [
+              Q("How much sodium is in 3% saline?", "513 mmol/L", ["154 mmol/L", "77 mmol/L", "1,025 mmol/L"], "It is more than three times normal saline."),
+              Q("What is the role of 3% saline in hyponatremia?", "A quick boost out of the danger range", ["Full correction to 140", "Maintenance fluid", "Treating hypernatremia"], "The rest of the correction is slow.")
+            ]
+          }),
+          S(98, "Hypertonic saline: how it's given", {
+            why: "<p><b>100 mL bolus over 10 minutes</b>, recheck Na in <b>1-2 hours</b>. Boost by <b>4-6 mEq/L max</b> to get out of danger, then finish slowly with non-emergent treatment.</p>",
+            q: [
+              Q("How is 3% saline typically given?", "100 mL bolus over 10 minutes", ["1 L over 1 hour", "10 mL per hour for 2 days", "500 mL push"], "A small bolus gives a quick, controlled rise."),
+              Q("When do you recheck the sodium after a 3% bolus?", "In 1-2 hours", ["In 24 hours", "In 1 week", "No recheck needed"], "Frequent checks prevent overshooting.")
+            ]
+          })
+        ],
+        review: [
+          Q("A woman with Na 133 for months has no symptoms. What do you do?", "Outpatient follow-up", ["Admit for 3% saline", "Admit for NS", "Start tolvaptan"], "Chronic, mild and asymptomatic hyponatremia is safe to follow outpatient."),
+          Q("A patient's sodium fell from 132 to 124 overnight and she has a headache. What do you do?", "Hospitalize; acute and symptomatic", ["Outpatient fluid restriction", "Reassure", "Recheck in a month"], "Acute drops with symptoms can progress fast."),
+          Q("A seizing patient has Na 114. What dose of 3% saline do you give?", "100 mL over 10 minutes", ["1 L over 10 minutes", "50 mL per hour", "Nothing until the cause is known"], "The bolus lifts sodium out of the danger range.")
+        ]
+      },
+      /* ============================================================ 99-106 */
+      {
+        id: "lo11-12-options", label: "LO 11-12", title: "Non-emergent treatment options and the vaptans",
+        objective: "LO 11: which etiologies are best treated by fluid restriction, IV hydration, salt tablets, the vaptans, loop diuretics and urea. LO 12: Recall the mechanism of action for each of these treatments.",
+        slides: [
+          S(99, "Non-emergent treatment: fix the cause", {
+            why: "<p>Not in immediate danger? <b>Treat the underlying disease</b>: stop <b>thiazides, SSRIs or hypotonic IV fluids</b>; replace <b>thyroid</b> or <b>glucocorticoid/mineralocorticoid</b> in deficiency.</p>",
+            q: [
+              Q("Which drugs should be stopped in non-emergent hyponatremia?", "Thiazides and SSRIs", ["Statins", "Beta-blockers", "Metformin"], "Both commonly cause hyponatremia."),
+              Q("Which hormone replacement can fix hyponatremia?", "Thyroid or glucocorticoid/mineralocorticoid", ["Estrogen", "Insulin", "Growth hormone"], "Hypothyroidism and adrenal insufficiency both cause hyponatremia.")
+            ]
+          }),
+          S(100, "Options: fluid restriction and NS", {
+            why: "<p><b>Fluid restriction</b>: all liquids to <b>1200 mL/day</b>; most patients won't adhere. <b>0.9% NS</b>: only really helpful in <b>hypovolemic</b> hyponatremia (GI or renal salt loss).</p>",
+            q: [
+              Q("When does 0.9% NS really help in hyponatremia?", "When it is due to hypovolemia", ["In SIADH", "In heart failure", "In psychogenic polydipsia"], "Only volume-depleted patients need salt and water."),
+              Q("What is the main problem with fluid restriction?", "Patients are reluctant to adhere", ["It is dangerous", "It raises sodium too fast", "It is expensive"], "Limiting all fluids to 1200 mL is hard to live with.")
+            ]
+          }),
+          S(101, "Options: oral salt tablets", {
+            why: "<p><b>1 g NaCl tablets</b>, typically 1-2 g with 2-3 meals. For <b>SIADH, psychogenic polydipsia, low-solute diet</b> when restriction isn't enough. <b>Contraindicated in hypervolemic hyponatremia</b> (HF, cirrhosis). Gentler and slower than 3% saline: 9 g ≈ the sodium in 1 L NS without the water; 1 g ≈ 35 mL of 3% saline.</p>",
+            q: [
+              Q("In which hyponatremia are salt tablets contraindicated?", "Hypervolemic (HF, cirrhosis)", ["SIADH", "Psychogenic polydipsia", "Low-solute diet"], "They add to the salt overload."),
+              Q("How do salt tablets compare with NS?", "They give sodium without the water", ["They give water without sodium", "They are identical", "They contain urea"], "That's why they raise sodium in SIADH while NS may not.")
+            ]
+          }),
+          S(102, "Options: urea", {
+            why: "<p><b>Urea</b>, a dietary supplement with meals: an osmolyte <b>freely filtered</b> into urine that pulls free water with it = <b>osmotic diuresis</b>. Mainly for <b>low-solute diet</b>; may pair with fluid restriction at first. <b>Cheap and safe</b>.</p>",
+            q: [
+              Q("How does urea raise the sodium?", "It is filtered into urine and pulls free water out", ["It blocks ADH receptors", "It adds sodium", "It suppresses thirst"], "Its osmotic weight carries water into the urine."),
+              Q("Which cause of hyponatremia is urea primarily used for?", "Low-solute diet", ["Hypovolemia", "Heart failure", "Hypertonic hyponatremia"], "It supplies the missing solute.")
+            ]
+          }),
+          S(103, "Options: vaptans, and the correction rate", {
+            why: "<p><b>Conivaptan, tolvaptan</b>: force a <b>selective free-water diuresis</b>. They cause <b>thirst</b>, and the patient may <b>NOT</b> drink more. Very expensive. Any method: correct at <b>0.5 mEq/L/h</b>, <b>max 8 mEq/L in the first 24 h</b>.</p>",
+            q: [
+              Q("What kind of diuresis do vaptans cause?", "A selective free-water diuresis", ["A sodium diuresis", "An osmotic diuresis", "A potassium diuresis"], "Blocking ADH dumps water but not salt."),
+              Q("At what rate should hyponatremia be corrected by any method?", "0.5 mEq/L/h, max 8 in 24 hours", ["2 mEq/L/h, max 24 in 24 hours", "5 mEq/L/h", "As fast as possible"], "Slow correction protects the adapted brain.")
+            ]
+          }),
+          S(104, "Vaptans: indications and conivaptan", {
+            why: "<p>Tolvaptan (<b>Samsca</b>), conivaptan (<b>Vaprisol</b>): for <b>hospitalized</b> patients with <b>symptomatic Na &lt; 125</b> resistant to other methods. <b>Conivaptan</b>: <b>V1A and V2</b> antagonist (V1A can vasoconstrict), limited to <b>4 days</b>, mainly <b>HF with hyponatremia</b>, many DDIs, not recommended in liver/renal disease.</p>",
+            q: [
+              Q("Who qualifies for a vaptan?", "Hospitalized, symptomatic, Na < 125 resistant to other methods", ["Outpatients with Na 133", "Anyone with SIADH at diagnosis", "Hypovolemic patients"], "Vaptans are a last line for refractory inpatients."),
+              Q("What is conivaptan's time limit and main use?", "4 days; HF with hyponatremia", ["30 days; cirrhosis", "Lifelong; SIADH", "1 dose; hypovolemia"], "Conivaptan is a short IV course, mostly in HF.")
+            ]
+          }),
+          S(105, "Tolvaptan", {
+            why: "<p><b>Tolvaptan (Samsca)</b>: selective <b>V2</b> antagonist; <b>oral</b>; euvolemic and hypervolemic; no HF contraindication. Many DDIs; <b>start in hospital</b>; max <b>30 days</b>; <b>contraindicated in liver disease</b>; very expensive. (The price isn't tested.)</p>",
+            q: [
+              Q("What receptor does tolvaptan block and how is it given?", "V2; orally", ["V1A and V2; IV", "Aldosterone receptor; orally", "V2; IV only"], "Tolvaptan is the oral selective V2 blocker."),
+              Q("Where must tolvaptan be started?", "In the hospital", ["At home", "In the pharmacy", "In clinic with no monitoring"], "Sodium can rise fast, so it needs close checks.")
+            ]
+          }),
+          S(106, "Vaptans: cautions and side effects", {
+            why: "<p>Hepatic metabolism, many DDIs, <b>grapefruit</b>. May cause <b>liver injury</b>: monitor <b>AST/ALT and sodium</b>. Avoid if <b>CrCl &lt; 10</b> (no effect) or significant liver disease (GI bleed risk). Side effects: <b>nausea, thirst, increased voiding, dry mouth</b>.</p>",
+            q: [
+              Q("What labs do you monitor on tolvaptan?", "AST/ALT and sodium", ["Hemoglobin and platelets", "TSH and cortisol", "Lipids"], "It can injure the liver and overcorrect sodium."),
+              Q("Why avoid vaptans when CrCl is under 10?", "They have no effect", ["They cause hyperkalemia", "They are nephrotoxic", "They cause DI"], "A failing kidney can't make the water diuresis.")
+            ]
+          })
+        ],
+        review: [
+          Q("A patient with SIADH fails fluid restriction. Which oral option comes next in the deck?", "Salt tablets with meals", ["Furosemide alone", "D5W", "Desmopressin"], "Salt tablets add solute without water."),
+          Q("A malnourished patient on a tea-and-toast diet needs help excreting water. Which cheap, safe supplement fits?", "Urea", ["Tolvaptan", "Conivaptan", "3% saline"], "Urea is the low-solute diet's solute supplement."),
+          Q("Which vaptan fact is correct?", "Tolvaptan is oral, V2-selective and contraindicated in liver disease", ["Conivaptan is oral and V2-selective", "Tolvaptan can be used for a year", "Conivaptan is first-line in cirrhosis"], "Tolvaptan's liver toxicity limits it.")
+        ]
+      },
+      /* ============================================================ 107-122 */
+      {
+        id: "lo11-13-cases", label: "LO 11, 13", title: "Apply it: Jerry, Anne, Joe, Tina and the limits",
+        objective: "LO 11: treatment by etiology. LO 13: Recall the rate of correction within the first 24 and 48 hours and goal serum sodium level.",
+        slides: [
+          S(107, "Case: Jerry, part 1", {
+            why: "<p><b>Jerry</b>, 18, fraternity retreat, unconscious. His friend says he was \"on something\" that kept him <b>awake and hyper</b>, <b>drinking water all the time</b>, a bit paranoid: classic <b>ecstasy</b> (MDMA): thirst plus ADH.</p>",
+            q: [
+              Q("What does Jerry's history of being hyper and drinking water nonstop suggest?", "Ecstasy-associated hyponatremia", ["Alcohol withdrawal", "Diabetes insipidus", "Hyperglycemia"], "MDMA stimulates thirst and ADH.")
+            ]
+          }),
+          S(108, "Case: Jerry, part 2", {
+            why: "<p>Lethargic, barely withdrawing to pain, dilated pupils. CT non-acute; tox screen cannabinoids and low EtOH (ecstasy isn't on many screens). <b>Na 118</b>. <b>Answer</b>: severe symptoms → <b>100 mL 3% saline over 10 minutes now</b>, recheck in 1-2 h, repeat up to twice; goal +4-6.</p>",
+            q: [
+              Q("What should the PA do immediately for Jerry (Na 118, barely responsive)?", "Give a 100 mL 3% saline bolus", ["Fluid restrict and observe", "Give 2 L NS", "Start oral salt tablets"], "Severe symptoms need urgent partial correction."),
+              Q("How far should Jerry's sodium be raised urgently?", "4-6 mEq/L", ["To 135", "12 mEq/L", "1 mEq/L"], "Just enough to get out of danger.")
+            ]
+          }),
+          S(109, "Urgent hyponatremia management", {
+            why: "<p>100 mL 3% over 10 min. Goal: <b>1-2 mEq/L/h</b> for a few hours to <b>4-6 total</b>, <b>no more than 8 in 24 h</b>. <b>Two more boluses</b> if needed; check sodium <b>hourly</b>.</p>",
+            q: [
+              Q("How many additional 3% saline boluses may be given?", "Two", ["None", "Ten", "Unlimited"], "Up to three total, with hourly sodium checks."),
+              Q("How often is sodium checked during urgent correction?", "Hourly", ["Daily", "Every 12 hours", "Every 4 days"], "Rapid therapy needs rapid monitoring.")
+            ]
+          }),
+          S(110, "Case: Anne, part 1", {
+            why: "<p><b>Anne</b>, 58, drinks a <b>24-pack of beer daily</b>, BMI 16, frail and chronically ill, asking for help to quit. A setup for <b>beer potomania</b> (and high ODS risk: alcoholic, malnourished).</p>",
+            q: [
+              Q("Which hyponatremia cause does Anne's history set up?", "Beer potomania", ["SIADH from cancer", "Heart failure", "Irrigation fluid"], "Lots of beer and little food means low solute.")
+            ]
+          }),
+          S(111, "Case: Anne, part 2", {
+            why: "<p>Na <b>125</b> (baseline 132-134), serum osm 285, <b>urine Na and osm very low</b>. CIWA 4. Acute on chronic, <b>euvolemic</b>, minimally symptomatic. (The serum osm of 285 is the deck's number; the low urine values make the diagnosis.)</p>",
+            q: [
+              Q("What do Anne's very low urine sodium and osmolality tell you?", "Her kidney is diluting maximally; the problem is intake", ["She has SIADH", "She is losing salt in urine", "She has heart failure"], "Dilute urine rules out inappropriate ADH.")
+            ]
+          }),
+          S(112, "Anne: management", {
+            why: "<p>Euvolemic hypotonic, relatively asymptomatic. Differential: beer potomania, tea and toast, SIADH, polydipsia: <b>check a urine Na</b>. Start with <b>free water restriction (&lt; 1200 mL/day)</b>; she may need <b>salt tabs or urea</b> given her malnutrition. Many patients won't adhere long-term.</p>",
+            q: [
+              Q("What is the first treatment for Anne?", "Free water restriction under 1200 mL/day", ["3% saline bolus", "NS 2 L", "Tolvaptan"], "Minimally symptomatic euvolemic hyponatremia starts with restriction."),
+              Q("Why might Anne need salt tablets or urea?", "Her malnutrition means too little solute", ["She is hypervolemic", "She has SIADH", "She is hypotensive"], "Solute lets her kidney excrete water.")
+            ]
+          }),
+          S(113, "Case: Joe", {
+            why: "<p><b>Joe</b>, 62, severe HFrEF and chronic liver disease; <b>16-lb gain</b> after Thanksgiving salt, orthopnea, dyspnea, SpO₂ 86% → BiPAP; pulmonary edema; Na <b>123</b> (baseline 132-134). Hypervolemic.</p>",
+            q: [
+              Q("What triggered Joe's decompensation?", "A high sodium intake at Thanksgiving", ["Too much water restriction", "A new SSRI", "Vomiting"], "Dietary salt loaded his failing heart.")
+            ]
+          }),
+          S(114, "Joe: management", {
+            why: "<p><b>Hypervolemic hypotonic hyponatremia</b>: <b>loop diuretic</b> (IV furosemide, may cause Na loss), <b>2 g sodium diet</b>, <b>fluid restriction 1200-1500 mL/day</b>, optimize the chronic diseases; if not effective, consider a <b>vaptan</b>.</p>",
+            q: [
+              Q("Which treatments fit Joe?", "IV loop diuretic, 2 g sodium diet, 1200-1500 mL fluid limit", ["NS and salt tablets", "3% saline and free water", "Urea and D5W"], "Hypervolemic hyponatremia needs salt and water removed."),
+              Q("What is the next step if Joe's measures fail?", "Consider a vaptan", ["Give NS", "Start salt tablets", "Stop all diuretics"], "Vaptans force a free-water diuresis when other steps fail.")
+            ]
+          }),
+          S(115, "Case: Tina, part 1", {
+            why: "<p><b>Tina</b>, 22, food poisoning on her honeymoon: <b>24 h of bilious vomiting and diarrhea</b>, BP <b>85/66</b>, HR 120, dry membranes.</p>",
+            q: [
+              Q("What is Tina's volume status?", "Hypovolemic", ["Euvolemic", "Hypervolemic", "Normal"], "Hypotension, tachycardia and dry membranes after GI losses.")
+            ]
+          }),
+          S(116, "Case: Tina, part 2", {
+            why: "<p>Na 128, K 2.4, BUN 50, Cr 2.1. Serum osm <b>271</b> (hypotonic), urine Na <b>low</b>, urine osm <b>high</b>: a dry kidney holding salt and water = <b>extrarenal salt loss</b>.</p>",
+            q: [
+              Q("What do Tina's low urine Na and high urine osm mean?", "Her kidneys are holding salt and water because of GI losses", ["She has SIADH", "She has renal salt wasting", "She has diabetes insipidus"], "A dry kidney concentrates urine and keeps sodium.")
+            ]
+          }),
+          S(117, "Tina: management", {
+            why: "<p><b>Hypovolemic hypotonic</b> → <b>0.9% NS</b>. Restoring volume <b>turns off ADH</b> → big water diuresis → <b>too-fast correction</b>. <b>Answer</b>: if it happens, slow it down by giving free water (D5W) to re-lower the sodium, as on slide 126 (desmopressin is also used, standard teaching). Check Na <b>q4h</b>; replace <b>K⁺</b>.</p>",
+            q: [
+              Q("Why can Tina's sodium overcorrect on NS?", "Restoring volume turns off ADH and she dumps free water", ["NS has too much sodium", "She has SIADH", "Her potassium is low"], "Once ADH stops, a water diuresis follows."),
+              Q("What extra electrolyte does Tina need?", "Potassium", ["Calcium", "Magnesium only", "Bicarbonate"], "Vomiting and diarrhea drained her potassium to 2.4.")
+            ]
+          }),
+          S(118, "Maximum correction rates", {
+            why: "<p>Any treatment: <b>&lt; 8-10 mEq/L in 24 h</b> and <b>&lt; 18 mEq/L in 48 h</b>. Patients correct faster than expected: <b>low-ball</b> your numbers and check sodium <b>every 4 hours</b> (warn the patient about the lab draws).</p>",
+            q: [
+              Q("What is the 48-hour maximum sodium rise?", "Less than 18 mEq/L", ["Less than 8 mEq/L", "Less than 30 mEq/L", "Less than 4 mEq/L"], "Two-day correction must stay under 18."),
+              Q("Why 'low-ball' the correction target?", "Patients correct faster than expected with any treatment", ["Sodium never rises", "Labs are slow", "It saves money"], "Overcorrection is common and dangerous.")
+            ]
+          }),
+          S(119, "Why not give everyone NS? (1)", {
+            why: "<p>Many clinicians give NS to every hyponatremic patient. <b>Not so</b>: in <b>euvolemic SIADH</b> the response to isotonic saline is different.</p>",
+            q: [
+              Q("Which patients respond badly to NS for hyponatremia?", "Euvolemic patients with SIADH", ["Hypovolemic patients", "Patients with diarrhea", "Patients after TURP"], "Their ADH keeps the water while the salt leaves.")
+            ]
+          }),
+          S(120, "Why not give everyone NS? (2)", {
+            why: "<p>In SIADH, aldosterone works normally, so the <b>sodium is excreted</b> in the urine, but <b>ADH retains some of the water</b>: 1 L of NS <b>lowers</b> the serum sodium.</p>",
+            q: [
+              Q("What happens to serum sodium when NS is given in SIADH?", "It falls further", ["It normalizes", "It rises too fast", "It doesn't change"], "Salt is excreted and some water is kept.")
+            ]
+          }),
+          S(121, "Sodium deficit", {
+            why: "<p><b>Na deficit = TBW × desired change in Na.</b> TBW = lean weight (kg) × <b>0.5 women</b> (0.45 elderly), <b>0.6 men</b> (0.5 elderly). 3% saline ≈ <b>1 mEq Na per 2 mL</b>.</p>",
+            q: [
+              Q("What fraction of lean body weight is TBW in a young man?", "60%", ["50%", "45%", "75%"], "Men 60%, women 50%; less in the elderly."),
+              Q("About how much sodium is in each 2 mL of 3% saline?", "1 mEq", ["10 mEq", "0.1 mEq", "5 mEq"], "3% saline is about 500 mEq per liter.")
+            ]
+          }),
+          S(122, "Treatment with hypertonic saline in practice", {
+            why: "<p>In practice: the <b>100 mL bolus over 10 min</b>, repeated if symptoms or sodium don't improve, with <b>frequent sodium levels</b> so you don't overshoot.</p>",
+            q: [
+              Q("When is the 3% saline bolus repeated?", "If symptoms don't improve or sodium doesn't rise", ["Every hour regardless", "Never", "Only after 24 hours"], "Repeat boluses are guided by response.")
+            ]
+          })
+        ],
+        review: [
+          Q("A seizing patient's sodium rises from 116 to 121 after two 3% boluses and the seizures stop. What next?", "Stop boluses and correct slowly, max 8 in 24 hours", ["Keep bolusing to 135", "Give 1 L NS", "Give D5W at once"], "The 4-6 goal is met, so the rest is slow."),
+          Q("A patient's sodium was 120 on Monday 8 AM. What is the most it should be on Wednesday 8 AM?", "Below 138", ["145", "128", "140"], "The 48-hour cap is less than 18 mEq/L."),
+          Q("Which patient should NOT get NS for hyponatremia?", "A euvolemic woman with SIADH from an SSRI", ["A man with vomiting and orthostasis", "A woman after a long TURP", "A man with diuretic-induced volume loss"], "NS can lower sodium further in SIADH.")
+        ]
+      },
+      /* ============================================================ 123-126 */
+      {
+        id: "lo14-ods", label: "LO 14", title: "Osmotic demyelination syndrome",
+        objective: "LO 14: Describe the pathophysiology, symptoms, signs, treatment and population most at risk of developing osmotic demyelination syndrome.",
+        slides: [
+          S(123, "What happens with too-rapid correction", {
+            why: "<p>As hyponatremia develops, brain cells <b>extrude osmolytes</b> (from day 1). If that adapted brain is corrected rapidly → <b>osmotic demyelination syndrome / central pontine myelinolysis</b> (mechanism poorly understood).</p>",
+            q: [
+              Q("When does the brain start extruding osmolytes in hyponatremia?", "On the first day", ["After 1 week", "After 1 month", "Only after correction"], "That is why anything over 48 hours counts as chronic."),
+              Q("What is another name for osmotic demyelination syndrome?", "Central pontine myelinolysis", ["Wernicke encephalopathy", "Posterior reversible encephalopathy", "Guillain-Barré"], "The pons is the classic site.")
+            ]
+          }),
+          S(124, "ODS: signs and who's at risk", {
+            why: "<p>Onset <b>2-6 days</b> after correction; often <b>irreversible</b>. <b>Dysarthria, dysphagia</b>, seizures, <b>paralysis</b>, behavior changes, coma. Highest risk: <b>pre-menopausal women</b>, <b>liver disease</b>, <b>malnourished</b>, <b>alcoholic</b>, and <b>Na &lt; 105</b>.</p>",
+            q: [
+              Q("How long after correction do ODS symptoms appear?", "2-6 days", ["Within minutes", "After 4 weeks", "After 6 months"], "The delay makes ODS easy to miss."),
+              Q("Which patient is at greatest ODS risk?", "A malnourished alcoholic woman with Na 104", ["A healthy man with Na 132", "A diabetic with hypertonic hyponatremia", "A child with mild dehydration"], "Alcoholism, malnutrition and very low sodium add up.")
+            ]
+          }),
+          S(125, "Course of osmotic demyelination", {
+            pic: "<ul><li>Graph: plasma sodium falls from about 140 to about 105 over 50 hours (pre-surgery → seizures), then is rapidly corrected to about 132 by 100 hours (awake), then the patient deteriorates into coma or a vegetative state. Caption: seven previously healthy women with post-op hyponatremia and seizures; rapid correction was followed by late coma or permanent vegetative state, possibly from osmotic demyelination (Arieff, NEJM 1986).</li></ul>",
+            why: "<p>The trap: the patient <b>wakes up</b> after rapid correction, then <b>deteriorates days later</b>.</p>",
+            q: [
+              Q("What happened to the women in the graph after rapid correction?", "They woke up, then later fell into coma or a vegetative state", ["They recovered fully", "They seized again immediately", "They became hypernatremic"], "ODS appears after an apparent recovery.")
+            ]
+          }),
+          S(126, "ODS: prevention and treatment", {
+            why: "<p><b>Prevention</b>: monitor sodium <b>q2-4 h</b> (more often the more severe). MRI may not show it for <b>up to 4 weeks</b>. Treatment: <b>re-lower the sodium with D5W</b>, partly effective at best.</p>",
+            q: [
+              Q("How is ODS treated?", "Re-lower the plasma sodium with D5W", ["Give more hypertonic saline", "Plasma exchange", "High-dose steroids"], "Reversing the overcorrection may limit the damage."),
+              Q("Why can't MRI rule out early ODS?", "Demyelination may not show for up to 4 weeks", ["MRI can't see the pons", "MRI is contraindicated", "ODS is a lab diagnosis"], "Imaging lags behind symptoms.")
+            ]
+          })
+        ],
+        review: [
+          Q("A cirrhotic woman's Na goes from 106 to 124 in 24 hours. Three days later she can't speak or swallow clearly. What is it?", "Osmotic demyelination syndrome", ["Stroke", "Hepatic encephalopathy only", "Hypernatremia"], "Overcorrection in a high-risk patient, then delayed bulbar signs."),
+          Q("What is the best strategy against ODS?", "Prevent it by correcting slowly with frequent sodium checks", ["Early MRI", "Treat with D5W after symptoms", "Avoid treating hyponatremia"], "Treatment works poorly, so prevention is everything."),
+          Q("Why does rapid correction injure an adapted brain?", "Cells low on osmolytes shrink when sodium rises fast", ["Cells swell further", "Sodium enters neurons", "ADH rises"], "Osmolyte reuptake lags behind.")
+        ]
+      },
+      /* ============================================================ 127-132 */
+      {
+        id: "lo15-hypernatremia", label: "LO 15", title: "Hypernatremia",
+        objective: "LO 15: Discuss the situations predisposing to the development of hypernatremia, symptoms, signs, and treatment of hypernatremia including the rate of correction of the water deficit and consequences of a correction that is too rapid.",
+        slides: [
+          S(127, "Hypernatremia causes 1: osmotic diuresis", {
+            why: "<p>Usually <b>excess water loss</b>, not sodium gain. Cause 1: <b>osmotic diuresis</b>: losing lots of free water to excrete a solute; <b>hyperglycemic hyperosmolar state</b> is frequent.</p>",
+            q: [
+              Q("What usually causes hypernatremia, water loss or sodium gain?", "Water loss", ["Sodium gain", "Both equally", "Potassium gain"], "Most hypernatremia is a free water deficit."),
+              Q("Which diabetic emergency commonly causes hypernatremia?", "Hyperglycemic hyperosmolar state", ["Hypoglycemia", "DKA with vomiting only", "Insulinoma"], "Glucose-driven osmotic diuresis loses free water.")
+            ]
+          }),
+          S(128, "Hypernatremia causes 2-3: insensible losses and DI", {
+            why: "<p>Cause 2: <b>high insensible losses</b> (fever, tachypnea, sweating). Cause 3: <b>diabetes insipidus</b>: can't reabsorb water in the collecting tubule; <b>central</b> or <b>nephrogenic</b>.</p>",
+            q: [
+              Q("What is the defect in diabetes insipidus?", "Inability to reabsorb water in the collecting tubule", ["Too much ADH", "Glucose in urine", "Salt wasting"], "No ADH or no response to it means dilute urine."),
+              Q("Which of these causes hypernatremia through insensible losses?", "Fever and tachypnea", ["Vomiting", "Diuretics", "Hyperglycemia"], "Water evaporates from skin and lungs.")
+            ]
+          }),
+          S(129, "Hypernatremia: signs and symptoms", {
+            why: "<p><b>Hypovolemia</b>: tachycardia, low-ish BP, dizziness. <b>Severe</b>: <b>delirium, hyperthermia → coma</b>. Elderly may be atypical; <b>any mental status change is ominous</b>.</p>",
+            q: [
+              Q("Which findings mark severe hypernatremia?", "Delirium, hyperthermia and coma", ["Edema and JVD", "Bradycardia", "Polyphagia"], "Shrinking brain cells cause altered mental status."),
+              Q("How should you read mild confusion in a hypernatremic elder?", "As ominous", ["As normal aging", "As unrelated", "As a sign of improvement"], "Elders present atypically, so any change matters.")
+            ]
+          }),
+          S(130, "Treatment of hypernatremia: rate", {
+            why: "<p>Correct <b>gradually over 48 h</b>: <b>≤ 0.5 mEq/L/h</b> and <b>≤ 10-12 mEq/L/day</b>. Too fast → <b>seizures and cerebral edema</b> (neurons swell). Check sodium <b>every 2-3 h</b> at first, then every 4 h.</p>",
+            q: [
+              Q("What is the daily limit for lowering sodium in hypernatremia?", "10-12 mEq/L", ["8 mEq/L", "20 mEq/L", "No limit"], "Slow correction protects the brain."),
+              Q("What does too-rapid correction of hypernatremia cause?", "Seizures and cerebral edema", ["Osmotic demyelination", "Hypokalemia", "Heart block"], "Water rushes into adapted neurons.")
+            ]
+          }),
+          S(131, "Treatment of hypernatremia: which fluid", {
+            html: "<ul><li>Hypotensive patients will need 0.9% NS to expand intravascular volume first, even though this will not treat the elevated serum sodium.</li><li>It is more important to raise the blood pressure than correct the sodium in a hypotensive patient.</li><li>Non-hypotensive patients are best treated with <b>free water replacement: a hypotonic fluid such as D5W (or free water by mouth or feeding tube)</b>.</li></ul>" + NOTE,
+            why: "<p><b>BP before sodium.</b> Once the pressure is safe, replace the <b>free water deficit</b> slowly.</p>",
+            q: [
+              Q("A hypernatremic patient is hypotensive. What comes first?", "0.9% NS to raise the BP", ["D5W to lower the sodium", "Free water by mouth", "3% saline"], "Perfusion matters more than the sodium."),
+              Q("What fluid treats a normotensive hypernatremic patient?", "A hypotonic fluid such as D5W", ["0.9% NS", "3% saline", "Albumin"], "They need free water, not salt.")
+            ]
+          }),
+          S(132, "Hypernatremia case: Yousef", {
+            why: "<p><b>Yousef</b>, 92, lives alone, unreachable 3 days. T 99.7, RR 24, HR 112, <b>BP 88/40</b>, dry cracked lips, thick oral secretions, a little confused; <b>Na 153</b>, <b>pyuria</b>. <b>Answer</b>: no access to water plus probable UTI → hypernatremia. <b>NS first</b> for the hypotension, then slow free water replacement (≤ 10-12/day), and treat the UTI.</p>",
+            q: [
+              Q("Why did Yousef become hypernatremic?", "He couldn't get to water while sick, with fever and fast breathing", ["SIADH", "Beer potomania", "Too much salt in his diet"], "No intake plus insensible losses means a water deficit."),
+              Q("What does Yousef need first?", "0.9% NS for his BP of 88/40", ["D5W wide open", "Fluid restriction", "Tolvaptan"], "Hypotension comes before the sodium.")
+            ]
+          })
+        ],
+        review: [
+          Q("A post-op pituitary patient makes 6 L of dilute urine and his sodium rises to 150. What is the cause?", "Central diabetes insipidus", ["SIADH", "Osmotic diuresis", "Hypervolemia"], "Without ADH, the collecting duct can't hold water."),
+          Q("A hypernatremic woman's sodium falls from 158 to 144 overnight and she seizes. Why?", "Correction was too fast and caused cerebral edema", ["Undercorrection", "Osmotic demyelination", "Hypoglycemia"], "A 14-point drop beats the 10-12 daily limit."),
+          Q("A normotensive tube-fed man has Na 156. How do you fix it?", "Slowly replace free water over about 48 hours", ["NS bolus", "3% saline", "Fluid restriction"], "He needs free water at a safe rate.")
+        ]
+      },
+      /* ============================================================ 133-140 */
+      {
+        id: "lo16-siadh-csw", label: "LO 16", title: "SIADH vs cerebral salt wasting",
+        objective: "LO 16: Review the pathophysiology of and etiologies of SIADH and contrast SIADH to cerebral salt wasting.",
+        slides: [
+          S(133, "SIADH: pathophysiology", {
+            why: "<p>ADH secreted <b>without the normal stimulus</b>. Once ECF expands, the body <b>stops reabsorbing sodium</b> to stay euvolemic, so the urine is <b>inappropriately hypertonic</b> and contains sodium.</p>",
+            q: [
+              Q("Why are SIADH patients euvolemic despite retaining water?", "Once ECF expands, the kidney stops reabsorbing sodium", ["They lose water through the skin", "They never retain water", "ADH also causes diuresis"], "Shedding sodium keeps volume near normal.")
+            ]
+          }),
+          S(134, "SIADH etiologies 1-3", {
+            why: "<p><b>Paraneoplastic</b>: carcinomas of <b>lung, pancreas, prostate, kidney</b>. <b>Reset osmostat</b>: ADH released at normal osmolality (<b>elderly, TB, malnutrition</b>). <b>Major surgery / cardiac cath</b> (especially abdominal viscera; likely pain).</p>",
+            q: [
+              Q("Which carcinomas cause paraneoplastic SIADH on this slide?", "Lung, pancreas, prostate and renal", ["Skin, thyroid, breast", "Colon and rectum", "Brain and bone"], "These tumors can secrete ADH."),
+              Q("Which populations get a reset osmostat?", "The elderly and patients with TB or malnutrition", ["Young athletes", "Pregnant teens", "Children with asthma"], "Their osmotic threshold for ADH settles lower.")
+            ]
+          }),
+          S(135, "SIADH etiology 4: medications", {
+            why: "<p><b>Increase ADH production</b>: <b>SSRIs, tricyclics</b>, chemotherapy, <b>carbamazepine (Tegretol)</b>, <b>ecstasy</b>, neuroleptics. <b>Potentiate ADH action</b>: <b>carbamazepine</b>, <b>cyclophosphamide</b>, <b>NSAIDs</b>, <b>amiodarone</b>.</p>",
+            q: [
+              Q("Which drug both increases ADH production and potentiates its action?", "Carbamazepine (Tegretol)", ["Sertraline", "Amiodarone", "Ibuprofen"], "It appears in both columns."),
+              Q("Which drug potentiates ADH action rather than increasing its release?", "Amiodarone", ["Fluoxetine", "Haloperidol", "Ecstasy"], "Amiodarone, NSAIDs and cyclophosphamide boost the kidney's ADH response.")
+            ]
+          }),
+          S(136, "SIADH etiologies 5-7", {
+            why: "<p><b>Transsphenoidal pituitary surgery</b>: late complication, ADH leaks from the injured posterior pituitary, worst <b>POD 6-7</b>. <b>Pulmonary disease</b>: pneumonia (rare in asthma). <b>Others</b>: hypothyroidism, adrenal insufficiency, HIV, exogenous <b>DDAVP</b>, genetic.</p>",
+            q: [
+              Q("When is SIADH worst after transsphenoidal pituitary surgery?", "Post-op day 6-7", ["Post-op day 1", "During surgery", "After 1 year"], "ADH leaks late from the injured gland."),
+              Q("Which exogenous hormone can cause SIADH?", "DDAVP (desmopressin)", ["Insulin", "Levothyroxine", "Prednisone"], "Desmopressin is a synthetic ADH.")
+            ]
+          }),
+          S(137, "SIADH lab picture", {
+            why: "<p><b>Euvolemic hypotonic</b>: Na &lt; 135, osm &lt; 280, normal volume. Urine <b>inappropriately hypertonic</b>, <b>not maximally dilute</b>, and <b>contains sodium</b>, even though the body should be dumping free water.</p>",
+            q: [
+              Q("Which lab picture fits SIADH?", "Na < 135, serum osm < 280, euvolemic, concentrated urine with sodium", ["Na < 135, serum osm > 295, glucose 600", "Na > 145, dilute urine", "Na < 135, orthostatic, urine Na < 10"], "SIADH is euvolemic hypotonic with inappropriate urine.")
+            ]
+          }),
+          S(138, "SIADH treatment", {
+            why: "<p><b>Step 1</b>: fix reversible causes (stop a drug; treat pain, cancer or infection). <b>Step 2</b>: fluid restrict (often fails long-term). <b>Step 3</b>: <b>salt tablets 1 g three times daily with meals</b>.</p>",
+            q: [
+              Q("What is step 3 of SIADH treatment?", "Salt tablets with meals", ["NS infusion", "Loop diuretic alone", "Desmopressin"], "Salt tablets follow cause-fixing and restriction."),
+              Q("What is step 1 of SIADH treatment?", "Fix reversible causes", ["Salt tablets", "Tolvaptan", "Fluid restriction"], "Removing the stimulus can cure it.")
+            ]
+          }),
+          S(139, "Cerebral salt wasting: what it is", {
+            why: "<p>Hyponatremia <b>and ECF volume depletion</b> from <b>urinary sodium loss</b> after a CNS event, especially <b>SAH</b>. Better called <b>renal salt wasting</b> (can occur without CNS injury). Poor <b>proximal tubule</b> sodium reabsorption; mechanism unclear.</p>",
+            q: [
+              Q("Which CNS event is most linked to cerebral salt wasting?", "Subarachnoid hemorrhage", ["Migraine", "Concussion without bleeding", "Bell's palsy"], "SAH is the classic trigger."),
+              Q("Where in the nephron is sodium poorly reabsorbed in CSW?", "The proximal tubule", ["The collecting duct", "The loop of Henle", "The glomerulus"], "The deck places the defect in the proximal tubule.")
+            ]
+          }),
+          S(140, "Cerebral salt wasting: findings and treatment", {
+            why: "<p><b>Volume depleted</b>: hypotension, poor turgor → ADH → water retained, but the kidney keeps wasting sodium → worse dehydration. Treatment: <b>isotonic saline</b> (not water restriction); 3% occasionally; <b>salt tablets</b> chronically. <b>Contrast</b>: SIADH is euvolemic and fluid-restricted.</p>",
+            q: [
+              Q("What is the treatment of choice for cerebral salt wasting?", "Isotonic saline", ["Water restriction", "Tolvaptan", "Furosemide"], "They are salt and volume depleted."),
+              Q("What single finding best separates CSW from SIADH?", "Volume status: CSW is hypovolemic, SIADH euvolemic", ["Urine sodium: high in both", "Serum sodium: low in both", "Serum osmolality: low in both"], "Both have high urine sodium, so volume decides.")
+            ]
+          })
+        ],
+        review: [
+          Q("Ten days after a subarachnoid hemorrhage, a man is hypotensive with Na 127 and urine Na 90. What is it, and the fix?", "Cerebral salt wasting; isotonic saline", ["SIADH; fluid restriction", "DI; desmopressin", "Beer potomania; urea"], "Volume depletion with salt wasting after SAH."),
+          Q("A woman on carbamazepine has euvolemic hyponatremia with concentrated urine. What is step 1?", "Stop or change the carbamazepine", ["Start salt tablets", "Give NS", "Start tolvaptan"], "Fixing the cause comes first."),
+          Q("Which pair has opposite treatments despite both having high urine sodium?", "SIADH and cerebral salt wasting", ["SIADH and psychogenic polydipsia", "Heart failure and cirrhosis", "Hypovolemia and diuretic use"], "One needs restriction, the other saline.")
+        ]
+      },
+      /* ============================================================ 141-145 */
+      {
+        id: "cases", label: "LO 11, 15, 16", title: "Put it together: Sally, Cherry, Jane",
+        objective: "Cases from the end of the deck applying LO 11 (hyponatremia treatment), LO 15 (hypernatremia) and LO 16 (SIADH).",
+        slides: [
+          S(141, "Case: Sally, part 1", {
+            why: "<p><b>Sally</b>, 67, metastatic endometrial cancer, big pelvic resection, DVTs, HIT, aspiration pneumonia. <b>NG tube feeds at 90 mL/h</b>; she <b>responds only to pain</b>. A patient who <b>can't ask for water</b> and depends on what we give her.</p>",
+            q: [
+              Q("Why is Sally at risk of hypernatremia?", "She can't sense or ask for water and depends on tube feeds", ["She drinks too much water", "She has SIADH", "She is on a fluid restriction"], "Patients who can't drink rely on us for free water.")
+            ]
+          }),
+          S(142, "Case: Sally, part 2", {
+            why: "<p>IV out Sunday, not replaced until late Monday; labs first redrawn Tuesday: <b>Na 162</b>. <b>Our answer</b>: a free water deficit (tube feeds without free water flushes, no IV, no thirst response). Check BP: if hypotensive, NS first. Then replace <b>free water</b> (flushes via the NG tube or D5W) slowly: <b>≤ 0.5 mEq/L/h, ≤ 10-12/day</b>, over about 48 h, sodium every 2-3 h at first.</p>" + OURS,
+            q: [
+              Q("Sally's sodium is 162 and her BP is stable. What do you give?", "Free water via the NG tube or D5W, slowly", ["0.9% NS bolus", "3% saline", "A fluid restriction"], "She has a water deficit and needs free water at a safe rate."),
+              Q("How far may Sally's sodium fall in the first day?", "About 10-12 mEq/L", ["To 140", "About 20 mEq/L", "About 2 mEq/L only"], "Faster correction risks cerebral edema.")
+            ]
+          }),
+          S(143, "Case: Cherry, part 1", {
+            why: "<p><b>Cherry</b>, 44, type 2 DM, cervical fusion 2 days ago; <b>dexamethasone</b> for cord edema; morphine PCA with <b>D5 ½NS at 75 mL/h</b>; <b>nausea and vomiting</b> with oral Vicodin, no oral intake. Every arrow points one way: <b>hypotonic fluid + ADH from pain, nausea and opioids</b> (post-op hyponatremia). Steroids can also raise her <b>glucose</b>.</p>",
+            q: [
+              Q("Which three ADH triggers does Cherry have?", "Pain, nausea and opioids after surgery", ["Thirst, fever and hypertension", "Heart failure, cirrhosis and nephrosis", "Lithium, DI and diuretics"], "Each releases ADH, and she is getting hypotonic fluid.")
+            ]
+          }),
+          S(144, "Case: Cherry, part 2", {
+            why: "<p>POD 3: <b>lethargic and inappropriate</b>, oriented, nonfocal. <b>Our answer</b>: check sodium, <b>glucose</b> (steroids + DM: correct the sodium if high), serum osm, urine Na and osm. Likely <b>euvolemic post-op hyponatremia</b> from D5 ½NS plus pain/nausea/opioid ADH: <b>stop the hypotonic fluid</b>, treat pain and nausea, restrict free water; if she seizes or worsens, <b>3% saline 100 mL</b>. Because she is symptomatic and acute, she is high risk.</p>" + OURS,
+            q: [
+              Q("Cherry is lethargic on POD 3. Which lab besides sodium must you check, given her steroids and diabetes?", "Glucose", ["Lipase", "Troponin", "Ammonia"], "Steroid hyperglycemia can lower the measured sodium."),
+              Q("If Cherry has euvolemic post-op hyponatremia, what is the first fix?", "Stop the D5 ½NS and treat pain and nausea", ["Increase the D5 ½NS", "Give NS 2 L", "Start tolvaptan"], "Remove the free water and the ADH triggers.")
+            ]
+          }),
+          S(145, "Case: Jane Doe", {
+            why: "<p><b>Jane Doe</b>, young woman found unresponsive, <b>Na 110</b>. <b>Our answer</b>: severe symptoms → <b>100 mL 3% saline over 10 min now</b> (repeat up to twice), goal +4-6, then ≤ 8 in 24 h. Work-up: serum osm, glucose, urine Na and osm, volume exam, tox (ecstasy, psychosis/polydipsia). She is a <b>young woman with a very low sodium</b>: high risk for both herniation and ODS, so check sodium hourly.</p>" + OURS,
+            q: [
+              Q("Jane Doe is unresponsive with Na 110. What do you do first?", "Give 100 mL of 3% saline over 10 minutes", ["Restrict fluids", "Wait for urine studies", "Give D5W"], "Severe symptoms need immediate partial correction."),
+              Q("Why is Jane Doe at special risk during correction?", "Young women with very low sodium are at highest ODS risk", ["Men are at higher risk", "Her sodium is too high", "She can't develop ODS"], "Pre-menopausal women and very low sodium both raise ODS risk.")
+            ]
+          })
+        ],
+        review: [
+          Q("An obtunded nursing-home resident on tube feeds has Na 160 and BP 84/50. What is the order of treatment?", "NS for BP first, then slow free water", ["Free water first, then NS", "3% saline", "Fluid restriction"], "Perfusion comes before fixing the sodium."),
+          Q("A post-op patient on hypotonic fluids with pain and nausea becomes confused; Na 122. What is the first fix if she isn't seizing?", "Stop the hypotonic fluid and treat the pain and nausea", ["Add D5W", "NS 2 L wide open", "Discharge home"], "Remove the water and the ADH triggers."),
+          Q("A young woman with Na 110 seizes. What is the goal of the first hours of treatment?", "Raise the sodium 4-6 mEq/L with 3% saline", ["Raise it to 135", "Lower it further", "Raise it 15 mEq/L"], "Get her out of danger, then go slow.")
+        ]
+      }
+    ]
+  });
+})();
