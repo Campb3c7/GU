@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* Validates the Slide-by-slide study data: every slide of each deck appears exactly once, in slide order, with a picture
-   and text; questions have 3 unique wrong answers, a one-sentence why, and unique prompts per lecture. Final tests (data/final-<lecture>.js) and Apply finals (data/apply-<lecture>.js) are checked the same way and must touch every LO. */
+   and text; questions have 3 unique wrong answers, a real why (Anna, 2026-12-11: explain WHY the answer is right, a few sentences, never just the slide), and unique prompts per lecture. Final tests (data/final-<lecture>.js) and Apply finals (data/apply-<lecture>.js) are checked the same way and must touch every LO. */
 const fs = require("fs"), path = require("path"), vm = require("vm");
 const root = path.join(__dirname, "..");
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
@@ -36,7 +36,7 @@ data.lectures.forEach((lec) => {
       if (!Array.isArray(q.wrong) || q.wrong.length !== 3) err(at + ": needs 3 wrong answers");
       if (new Set([q.answer, ...q.wrong]).size !== 4) err(at + ": duplicate choices");
       if (!q.why || q.why === q.answer + "." || /^slide \d+\.?$/i.test(q.why)) err(at + ": needs a real why");
-      if ((q.why.match(/[.!?](\s|$)/g) || []).length > 1 && !/\(standard teaching\)/.test(q.why)) err(at + ": why must be one sentence");
+      if ((q.why.match(/[.!?](\s|$)/g) || []).length > 6) err(at + ": why is too long (max 6 sentences)");
       if (prompts.has(q.prompt)) err(at + ": duplicate prompt"); prompts.add(q.prompt);
     });
   });
@@ -53,7 +53,7 @@ data.lectures.forEach((lec) => {
       if (!Array.isArray(q.wrong) || q.wrong.length !== 3) err(at + ": needs 3 wrong answers");
       if (new Set([q.answer, ...q.wrong]).size !== 4) err(at + ": duplicate choices");
       if (!q.why || q.why === q.answer + ".") err(at + ": needs a real why");
-      if ((q.why.match(/[.!?](\s|$)/g) || []).length > 1 && !/\(standard teaching\)/.test(q.why)) err(at + ": why must be one sentence");
+      if ((q.why.match(/[.!?](\s|$)/g) || []).length > 6) err(at + ": why is too long (max 6 sentences)");
       if (prompts.has(q.prompt)) err(at + ": duplicate prompt"); prompts.add(q.prompt);
     });
     if (fin.length) lec.los.forEach((lo) => { if (!finLOs.has(lo.id)) err(lec.id + " " + kind + ": no question on " + lo.id); });
