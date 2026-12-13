@@ -5,204 +5,204 @@
 
   Review.lo(I, 1, [
     Q("Female risk factors for incontinence?", "Vaginal delivery, obesity, age, family history", ["Cesarean birth, low BMI, young age", "Regular exercise and high-fiber diet", "Nulliparity and normal weight"], "Vaginal birth stretches the pelvic floor and obesity raises abdominal pressure on the bladder. Family history matters most for urgency incontinence."),
-    Q("Male risk factors for incontinence?", "Prostatectomy, pelvic radiation, BPH, sleep apnea, age", ["Vasectomy and circumcision", "Young age and normal prostate", "Testicular cancer only"], "Prostatectomy and radiation damage the sphincter, BPH causes overflow and urgency, and sleep apnea increases nighttime urine. Vasectomy doesn't affect continence."),
+    Q("Male risk factors for incontinence?", "Prostatectomy, pelvic radiation, BPH, sleep apnea, age", ["Vasectomy, circumcision, varicocele, young age", "Normal prostate, low BMI, regular exercise", "Testicular cancer and a prior hernia repair"], "Prostatectomy and radiation damage the sphincter, BPH causes overflow and urgency, and sleep apnea increases nighttime urine. Vasectomy doesn't affect continence."),
     Q("Two things needed for continence?", "Bladder storage and urethral closure", ["High fluid intake and diuretics", "Strong detrusor contraction at all times", "An open bladder neck"], "The bladder must hold urine at low pressure and the urethra must stay closed. Failure of either causes leakage."),
-    Q("Four types of incontinence?", "Stress, urgency, overflow, mixed", ["Acute, chronic, functional, total", "Nocturnal, diurnal, overflow, reflex", "Stress, reflex, total, transient"], "These four are the lecture's framework, and each has a different mechanism and treatment."),
+    Q("Four types of incontinence?", "Stress, urgency, overflow, mixed", ["Acute, chronic, functional, total", "Nocturnal, diurnal, overflow, reflex", "Stress, reflex, total, transient"], "Stress, urgency, overflow and mixed are the lecture's framework because each has a different mechanism: a weak outlet, an overactive detrusor, a bladder that can't empty, or stress plus urgency. The type decides the treatment."),
     Q("Stress incontinence is?", "Leakage with abdominal pressure (cough, sneeze, lift)", ["A sudden urge followed by leakage", "Constant dribbling from a full bladder", "Leakage only during sleep"], "Pressure on the bladder overcomes a weak outlet. Urgency is a sudden need to void, and dribbling suggests overflow."),
-    Q("Two causes of stress incontinence in women?", "Urethral hypermobility and intrinsic sphincter deficiency", ["Detrusor overactivity and UTI", "BPH and urethral stricture", "Diabetic neuropathy and opioids"], "Weak support lets the urethra drop with strain, or the sphincter itself is weak. Detrusor overactivity causes urgency instead."),
+    Q("Two causes of stress incontinence in women?", "Urethral hypermobility and intrinsic sphincter deficiency", ["Detrusor overactivity and a urinary tract infection", "BPH and a urethral stricture from instrumentation", "Diabetic neuropathy and long-term opioid use"], "Weak support lets the urethra drop with strain, or the sphincter itself is weak. Detrusor overactivity causes urgency instead."),
     Q("Most common cause of stress incontinence in men?", "Radical prostatectomy", ["BPH alone", "Vasectomy", "Testicular torsion"], "Surgery can injure the external sphincter. BPH more often causes overflow or urgency."),
     Q("Urgency incontinence is caused by?", "Detrusor overactivity", ["Weak urethral sphincter", "Bladder outlet obstruction", "Detrusor underactivity"], "The bladder contracts involuntarily, causing a sudden urge and leak. It becomes more common with age."),
-    Q("Before diagnosing urgency incontinence, rule out?", "UTI", ["Testicular cancer", "Kidney stones", "Hypothyroidism"], "Infection irritates the bladder and causes urgency that resolves with treatment."),
-    Q("Overactive bladder is?", "Urgency, with or without incontinence", ["Leakage with coughing only", "Constant dribbling from retention", "Leakage only at night"], "OAB is defined by urgency; leaking isn't required (\"OAB dry\" vs \"OAB wet\").")
+    Q("Before diagnosing urgency incontinence, rule out?", "UTI", ["Testicular cancer", "Kidney stones", "Hypothyroidism"], "A UTI irritates the bladder lining and causes urgency and leaks that go away once it is treated. Checking a UA first avoids labeling an infection as overactive bladder."),
+    Q("Overactive bladder is?", "Urgency, with or without incontinence", ["Leakage only with coughing or sneezing", "Constant dribbling from a full bladder", "Leakage only at night during sleep"], "OAB is defined by urgency; leaking isn't required (\"OAB dry\" vs \"OAB wet\").")
   ]);
 
   Review.lo(I, 2, [
     Q("Woman with typical stress symptoms. Pelvic exam required before treating?", "No; typical symptoms can be treated first", ["Yes, always before any treatment", "Yes, with urodynamics too", "Only if she is under 30"], "Classic symptoms can be managed with first-line therapy. Pelvic exam is saved for atypical or failed cases."),
-    Q("When is a pelvic exam indicated in incontinence?", "Atypical symptoms, uncertain diagnosis, or failed treatment", ["Every visit for every patient", "Only for men", "Never in incontinence"], "The exam looks for prolapse and other causes when the picture doesn't fit or treatment hasn't worked."),
-    Q("What is the pelvic exam looking for?", "Prolapse", ["Testicular masses", "Kidney stones", "Inguinal hernia"], "Pelvic organ prolapse can cause stress leaks or obstruction."),
-    Q("Sudden-onset incontinence with leg weakness. Exam?", "Detailed neurologic exam", ["Pelvic exam only", "No exam needed", "Skin exam only"], "Sudden onset or neuro symptoms suggest spinal cord or brain disease.")
+    Q("When is a pelvic exam indicated in incontinence?", "Atypical symptoms, uncertain diagnosis, or failed treatment", ["At every visit, for every patient with leaks", "Only for men, to check the prostate", "Never, history alone is always enough"], "The pelvic exam looks for prolapse and other structural causes when the symptoms are atypical, the diagnosis is unclear or treatment has failed. A typical, clear-cut history can be treated without one, and it is a women's exam, so 'only for men' is wrong."),
+    Q("What is the pelvic exam looking for?", "Prolapse", ["Testicular masses", "Kidney stones", "Inguinal hernia"], "The pelvic exam looks for prolapse, which can cause stress leaks or kink the urethra and cause obstruction. Testicular masses and hernias are male or groin exams."),
+    Q("Sudden-onset incontinence with leg weakness. Exam?", "Detailed neurologic exam", ["Pelvic exam only", "No exam needed", "Skin exam only"], "Sudden incontinence with leg weakness suggests spinal cord compression or another neurologic problem, so a detailed neuro exam is needed. A pelvic exam alone would miss it.")
   ]);
 
   Review.lo(I, 3, [
     Q("How does pseudoephedrine cause retention?", "Alpha agonism tightens the bladder outlet", ["It relaxes the outlet", "It raises urine volume", "It strengthens detrusor contraction"], "Alpha receptors at the bladder neck and prostate contract the outlet. Men with BPH are at highest risk."),
-    Q("Anticholinergic drugs that cause retention?", "Antihistamines, TCAs, antipsychotics", ["Diuretics and caffeine", "Alpha-blockers and PDE-5s", "Statins and ACE inhibitors"], "Blocking muscarinic receptors weakens the detrusor, so the bladder can't empty."),
-    Q("Other drug classes that cause retention?", "Opioids and benzodiazepines", ["Loop diuretics", "Thiazides", "Caffeine"], "They blunt bladder sensation and detrusor contraction."),
-    Q("Why do diuretics and caffeine worsen incontinence?", "They increase volume and urgency", ["They cause retention", "They tighten the sphincter", "They block M3 receptors"], "More urine faster plus bladder irritation overwhelm storage."),
-    Q("Which drug can cause stress leaks in women?", "Alpha-blockers", ["Alpha agonists", "Anticholinergics", "Opioids"], "Relaxing the bladder neck weakens the outlet."),
-    Q("First step in managing drug-related incontinence?", "Review and adjust offending drugs", ["Add oxybutynin immediately", "Refer for surgery", "Place a Foley"], "Removing the cause often fixes the problem without adding drugs.")
+    Q("Anticholinergic drugs that cause retention?", "Antihistamines, TCAs, antipsychotics", ["Diuretics and caffeine", "Alpha-blockers and PDE-5s", "Statins and ACE inhibitors"], "Antihistamines, tricyclics and antipsychotics block muscarinic receptors, which weakens the detrusor so the bladder can't empty. Diuretics and caffeine cause frequency and urgency instead."),
+    Q("Other drug classes that cause retention?", "Opioids and benzodiazepines", ["Loop diuretics such as furosemide", "Thiazide diuretics such as HCTZ", "Caffeine and other mild diuretics"], "Opioids and benzodiazepines blunt bladder sensation and detrusor contraction, so the bladder overfills and retains. Diuretics and caffeine do the opposite: they increase urine volume and urgency."),
+    Q("Why do diuretics and caffeine worsen incontinence?", "They increase volume and urgency", ["They cause retention", "They tighten the sphincter", "They block M3 receptors"], "Diuretics and caffeine make more urine faster, and caffeine also irritates the bladder. The extra volume and urgency overwhelm storage and cause leaks. They don't cause retention."),
+    Q("Which drug can cause stress leaks in women?", "Alpha-blockers", ["Alpha agonists", "Anticholinergics", "Opioids"], "Alpha-blockers relax the bladder neck, which weakens the outlet in women and can cause stress leaks. Alpha agonists, anticholinergics and opioids cause retention instead."),
+    Q("First step in managing drug-related incontinence?", "Review and adjust offending drugs", ["Add oxybutynin immediately", "Refer for surgery", "Place a Foley"], "If a drug is causing the leaks, changing or stopping it often fixes the problem without adding another drug. Adding oxybutynin on top could cause retention.")
   ]);
 
   Review.lo(I, 4, [
-    Q("Male incontinence referral reasons?", "Abnormal PSA or DRE, pelvic pain, hematuria", ["Mild urgency only", "Nocturia once", "Caffeine-related frequency"], "These raise concern for cancer or other urologic disease."),
-    Q("Female incontinence referral reasons?", "Recurrent UTIs, prolapse past hymen, prior pelvic surgery/radiation", ["Mild stress leaks", "Leakage with coughing once", "Urgency improved with Kegels"], "These complicate diagnosis and treatment."),
-    Q("Elevated PVR with suspected overflow. Plan?", "Refer (especially with neuro disease or DM)", ["Start oxybutynin", "Reassure", "Increase fluids"], "Overflow needs specialist evaluation; anticholinergics could worsen it.")
+    Q("Male incontinence referral reasons?", "Abnormal PSA or DRE, pelvic pain, hematuria", ["Mild urgency that improves with caffeine cuts", "Nocturia once a night with no other symptoms", "Frequency that only follows coffee"], "An abnormal PSA or DRE, pelvic pain or hematuria raise concern for prostate or bladder cancer or other urologic disease, so the man needs urology. Mild urgency or caffeine-related frequency can be managed in primary care."),
+    Q("Female incontinence referral reasons?", "Recurrent UTIs, prolapse past hymen, prior pelvic surgery/radiation", ["Mild stress leaks with a hard cough or sneeze", "A single episode of leakage during a bad cold", "Urgency that has improved with Kegel exercises"], "Recurrent UTIs, prolapse past the hymen and prior pelvic surgery or radiation make the diagnosis and treatment more complex, so she should see a specialist. Mild stress leaks or symptoms that improve with Kegels are handled in primary care."),
+    Q("Elevated PVR with suspected overflow. Plan?", "Refer (especially with neuro disease or DM)", ["Start oxybutynin for the leaking", "Reassure and recheck in a year", "Increase fluids to flush the bladder"], "A high PVR suggests overflow from retention, which needs specialist evaluation, especially with neurologic disease or diabetes. An anticholinergic like oxybutynin would weaken the detrusor further and worsen the retention.")
   ]);
 
   Review.lo(I, 5, [
-    Q("Tool that sorts stress from urgency?", "Screening questions and a bladder diary", ["Urine cytology", "CT abdomen", "Serum PSA"], "Timing and triggers of leaks show the type."),
-    Q("Exam focus in incontinence?", "Abdomen, neuro, GU; DRE in men", ["Fundoscopic exam only", "Joint exam only", "Skin exam only"], "Looks for distension, neuro deficits, prolapse and prostate size."),
-    Q("Lab for every incontinent patient?", "Urinalysis", ["PSA", "Cystoscopy", "Urodynamics"], "UA screens for infection, blood and glucose."),
-    Q("Test that confirms stress leaks?", "Bladder stress test", ["PVR", "Urine cytology", "Renal ultrasound"], "Leakage with a cough on exam confirms stress incontinence."),
-    Q("When is PVR checked?", "When retention is possible", ["Never", "Only in children", "Only after surgery"], "High PVR suggests overflow."),
-    Q("Are urodynamics routine?", "No", ["Yes, for everyone", "Yes, before any drug", "Only for stress"], "Reserved for complex cases."),
-    Q("Q-tip test >30 degrees means?", "Urethral hypermobility", ["Detrusor overactivity", "Overflow", "Normal"], "The urethra moves with strain."),
-    Q("Nonpharmacologic incontinence care?", "Weight loss, bladder training, treat constipation, vaginal estrogen, Kegels", ["More fluids at bedtime", "Caffeine to improve tone", "Complete bed rest"], "First-line for most."),
-    Q("Device for stress leaks and prolapse?", "Pessary", ["Foley catheter", "Condom catheter", "Penile clamp only"], "Supports the urethra and pelvic organs."),
-    Q("FDA-approved drug for stress incontinence?", "None", ["Oxybutynin", "Mirabegron", "Tamsulosin"], "Duloxetine is off label."),
-    Q("Duloxetine for stress incontinence?", "Off label, useful with coexisting depression", ["FDA-approved first line", "Contraindicated", "Only in men"], "SNRI strengthens sphincter tone."),
-    Q("Mild male stress incontinence surgery?", "Bulking agents", ["Artificial urinary sphincter", "Mid-urethral sling", "TURP"], "Least invasive."),
-    Q("Moderate male stress incontinence or poor dexterity?", "Perineal sling", ["Artificial sphincter", "Bulking", "Pessary"], "No device to operate."),
-    Q("Severe male stress incontinence or after radiation?", "Artificial urinary sphincter", ["Bulking", "Perineal sling", "Kegels only"], "Most effective for severe."),
-    Q("Female stress surgery of choice?", "Mid-urethral sling (after childbearing)", ["TURP", "Artificial sphincter", "Bladder augmentation"], "Bladder neck sling is backup.")
+    Q("Tool that sorts stress from urgency?", "Screening questions and a bladder diary", ["Urine cytology and a culture", "CT of the abdomen and pelvis", "Serum PSA and creatinine"], "Simple screening questions and a bladder diary show when and why leaks happen: with coughing and lifting (stress) or after a sudden urge (urgency). Cytology, CT and PSA don't tell the types apart."),
+    Q("Exam focus in incontinence?", "Abdomen, neuro, GU; DRE in men", ["Fundoscopic exam only", "Joint exam only", "Skin exam only"], "Exam the abdomen for a distended bladder, the neuro system for deficits, the GU system for prolapse or atrophy, and in men a DRE for prostate size. These find the cause and type."),
+    Q("Lab for every incontinent patient?", "Urinalysis", ["PSA", "Cystoscopy", "Urodynamics"], "A urinalysis screens every patient for infection, blood and glucose, each of which changes the work-up. PSA, cystoscopy and urodynamics are only for selected patients."),
+    Q("Test that confirms stress leaks?", "Bladder stress test", ["PVR", "Urine cytology", "Renal ultrasound"], "With a full bladder, the patient coughs; leakage at the moment of the cough confirms stress incontinence. A PVR looks for retention instead."),
+    Q("When is PVR checked?", "When retention is possible", ["Never", "Only in children", "Only after surgery"], "A PVR is checked when retention is possible, such as neurologic disease, diabetes or anticholinergic drugs. A high residual points to overflow."),
+    Q("Are urodynamics routine?", "No", ["Yes, for everyone", "Yes, before any drug", "Only for stress"], "Urodynamics aren't routine; most patients are diagnosed with history, exam, UA and PVR. They are reserved for complex cases or before surgery."),
+    Q("Q-tip test >30 degrees means?", "Urethral hypermobility", ["Detrusor overactivity", "Overflow", "Normal"], "In the Q-tip test, a swing of more than 30 degrees with straining shows the urethra is moving too much, which is urethral hypermobility, a cause of stress incontinence."),
+    Q("Nonpharmacologic incontinence care?", "Weight loss, bladder training, treat constipation, vaginal estrogen, Kegels", ["More fluids at bedtime and less daytime voiding", "Caffeine to tone the bladder and pelvic floor", "Bed rest and a pad, with no other changes"], "Weight loss lowers abdominal pressure, bladder training and Kegels rebuild control, treating constipation removes pressure on the bladder, and vaginal estrogen helps atrophic tissue. These are first line for most patients before drugs or surgery. Bedtime fluids and caffeine make leaks worse."),
+    Q("Device for stress leaks and prolapse?", "Pessary", ["Indwelling Foley catheter", "Condom catheter", "Penile clamp"], "A pessary supports the urethra and pelvic organs, so it can reduce stress leaks and treat prolapse without surgery."),
+    Q("FDA-approved drug for stress incontinence?", "None", ["Oxybutynin", "Mirabegron", "Tamsulosin"], "No drug is FDA approved for stress incontinence; duloxetine is used off label. Oxybutynin and mirabegron treat urgency, and tamsulosin can worsen stress leaks in women."),
+    Q("Duloxetine for stress incontinence?", "Off label, useful with coexisting depression", ["FDA-approved first line for stress leaks", "Contraindicated in all women", "Used only in men after prostatectomy"], "Duloxetine, an SNRI, raises urethral sphincter tone through serotonin and norepinephrine effects on the sacral cord, but it is off label for stress incontinence. It makes most sense when the patient also has depression. No drug is FDA approved for stress incontinence."),
+    Q("Mild male stress incontinence surgery?", "Bulking agents", ["Artificial urinary sphincter", "Mid-urethral sling", "TURP"], "Bulking agents injected around the urethra are the least invasive surgical option, so they suit mild male stress incontinence. The artificial sphincter is for severe leaks."),
+    Q("Moderate male stress incontinence or poor dexterity?", "Perineal sling", ["Artificial urinary sphincter", "Urethral bulking injections", "Vaginal pessary"], "A perineal sling suits moderate stress incontinence or a man with poor hand dexterity, since there is no pump to work, unlike an artificial sphincter."),
+    Q("Severe male stress incontinence or after radiation?", "Artificial urinary sphincter", ["Urethral bulking injections", "A perineal (male) sling", "Kegel exercises alone"], "An artificial urinary sphincter is the most effective option for severe male stress incontinence or after radiation, which makes tissue poor for slings. Bulking is for mild leaks, and a perineal sling for moderate leaks or poor dexterity."),
+    Q("Female stress surgery of choice?", "Mid-urethral sling (after childbearing)", ["Transurethral resection (TURP)", "Artificial urinary sphincter", "Bladder augmentation"], "A mid-urethral sling supports the urethra so it closes under pressure, and it is the surgery of choice once a woman is done having children. A bladder neck sling is the backup. TURP is a prostate operation.")
   ]);
 
   Review.lo(I, 6, [
-    Q("Urgency incontinence treatment ladder?", "Behavior → antimuscarinic or mirabegron → Botox/PTNS/sacral → catheter", ["Surgery → drugs → behavior", "Catheter first", "Botox first"], "Least invasive first."),
-    Q("Oxybutynin brands?", "Ditropan, Oxytrol", ["Detrol, Toviaz", "Vesicare, Enablex", "Myrbetriq, Sanctura"], "Oxytrol is the patch."),
-    Q("Tolterodine brand?", "Detrol", ["Ditropan", "Vesicare", "Toviaz"], "Antimuscarinic."),
-    Q("Solifenacin brand?", "Vesicare", ["Detrol", "Enablex", "Sanctura"], "Antimuscarinic."),
-    Q("Trospium brand?", "Sanctura", ["Toviaz", "Detrol", "Vesicare"], "Antimuscarinic."),
-    Q("Fesoterodine brand?", "Toviaz", ["Detrol", "Enablex", "Ditropan"], "Antimuscarinic."),
-    Q("Darifenacin brand?", "Enablex", ["Vesicare", "Toviaz", "Sanctura"], "Antimuscarinic."),
-    Q("Antimuscarinic mechanism?", "Block M3 receptors to relax the detrusor", ["Stimulate beta-3 receptors", "Block alpha-1 receptors", "Inhibit 5-alpha reductase"], "Reduces involuntary contractions."),
-    Q("Antimuscarinic side effects?", "Dry mouth, constipation, blurred vision, confusion", ["Hypertension only", "Diarrhea and salivation", "Bradycardia and wheezing"], "Anticholinergic effects."),
-    Q("Antimuscarinic contraindications?", "Narrow-angle glaucoma, myasthenia, gastric retention, tachyarrhythmia", ["Hypertension", "Asthma", "Diabetes"], "Plus dementia risk."),
-    Q("Advantage of the oxybutynin patch?", "Less dry mouth; OTC (but itching)", ["No side effects", "Prescription only", "Raises BP"], "Bypasses first-pass metabolism."),
-    Q("Antimuscarinics that prolong QT?", "Solifenacin and tolterodine", ["Trospium and oxybutynin", "Darifenacin only", "None"], "Check ECG risks."),
-    Q("Antimuscarinic needing only renal adjustment?", "Trospium", ["Oxybutynin", "Solifenacin", "Tolterodine"], "Renally cleared."),
-    Q("Mirabegron mechanism?", "Beta-3 agonist relaxes the detrusor", ["M3 blocker", "Alpha-1 blocker", "5-ARI"], "No anticholinergic effects."),
-    Q("Mirabegron side effect to watch?", "Raises blood pressure", ["Dry mouth", "Confusion", "Constipation"], "Check BP."),
-    Q("Mirabegron follow-up timing?", "4-6 weeks; full effect 4-12 weeks", ["1 day", "1 year", "Never"], "Takes time."),
-    Q("Elderly patient with dementia and urgency. Drug choice?", "Mirabegron (avoid antimuscarinic)", ["Oxybutynin", "Tolterodine", "Darifenacin"], "Avoid anticholinergic confusion."),
-    Q("Requirement before bladder Botox?", "Willingness to self-catheterize", ["Prior TURP", "Normal PSA", "No diabetes"], "Botox can cause retention.")
+    Q("Urgency incontinence treatment ladder?", "Behavior → antimuscarinic or mirabegron → Botox/PTNS/sacral → catheter", ["Surgery first → drugs → behavior → catheter", "Catheter first → Botox → drugs → behavior", "Botox first → behavior → drugs → nerve stimulation"], "Treatment goes from least to most invasive: behavioral therapy first, then an antimuscarinic or mirabegron, then Botox, nerve stimulation (PTNS or sacral) and finally a catheter. Starting with surgery or Botox skips safer steps."),
+    Q("Oxybutynin brands?", "Ditropan, Oxytrol", ["Detrol, Toviaz", "Vesicare, Enablex", "Myrbetriq, Sanctura"], "Oxybutynin is sold as Ditropan (pill) and Oxytrol (patch). Detrol is tolterodine and Toviaz is fesoterodine."),
+    Q("Tolterodine brand?", "Detrol", ["Ditropan", "Vesicare", "Toviaz"], "Tolterodine is Detrol, an antimuscarinic for urgency. Ditropan is oxybutynin and Vesicare is solifenacin."),
+    Q("Solifenacin brand?", "Vesicare", ["Detrol", "Enablex", "Sanctura"], "Solifenacin is Vesicare (VESIcare), an antimuscarinic for urgency. Detrol is tolterodine and Enablex is darifenacin."),
+    Q("Trospium brand?", "Sanctura", ["Toviaz", "Detrol", "Vesicare"], "Trospium is Sanctura, an antimuscarinic that only needs a dose change for kidney function. Toviaz is fesoterodine."),
+    Q("Fesoterodine brand?", "Toviaz", ["Detrol", "Enablex", "Ditropan"], "Fesoterodine is Toviaz, an antimuscarinic for urgency. Detrol is tolterodine and Enablex is darifenacin."),
+    Q("Darifenacin brand?", "Enablex", ["Vesicare", "Toviaz", "Sanctura"], "Darifenacin is Enablex, an antimuscarinic for urgency. Vesicare is solifenacin and Sanctura is trospium."),
+    Q("Antimuscarinic mechanism?", "Block M3 receptors to relax the detrusor", ["Stimulate beta-3 receptors", "Block alpha-1 receptors", "Inhibit 5-alpha reductase"], "Antimuscarinics block M3 receptors on the detrusor, which reduces involuntary contractions and urgency. Stimulating beta-3 receptors is how mirabegron works."),
+    Q("Antimuscarinic side effects?", "Dry mouth, constipation, blurred vision, confusion", ["High blood pressure and headache", "Diarrhea, drooling and sweating", "Bradycardia, wheezing and tearing"], "Blocking muscarinic receptors dries the mouth, slows the gut (constipation), blurs vision and can cause confusion, especially in older adults. Diarrhea, drooling and bradycardia are cholinergic effects, the opposite."),
+    Q("Antimuscarinic contraindications?", "Narrow-angle glaucoma, myasthenia, gastric retention, tachyarrhythmia", ["Hypertension, gout, asthma, hypothyroidism", "Diabetes, osteoporosis, migraine, eczema", "Hyperlipidemia, GERD, anemia, insomnia"], "Antimuscarinics can trigger angle closure in narrow-angle glaucoma, worsen myasthenia gravis, slow an already slow stomach and speed the heart. Dementia is another reason to avoid them. Hypertension is a caution for mirabegron, not antimuscarinics."),
+    Q("Advantage of the oxybutynin patch?", "Less dry mouth; OTC (but itching)", ["It has no side effects at all", "It is prescription only", "It raises blood pressure"], "The skin patch bypasses first-pass liver metabolism, so less of the metabolite that causes dry mouth is made. Oxytrol is sold over the counter, but skin itching at the site is common. Raised BP is a mirabegron effect."),
+    Q("Antimuscarinics that prolong QT?", "Solifenacin and tolterodine", ["Trospium and oxybutynin", "Darifenacin and fesoterodine", "None of the antimuscarinics"], "The deck flags solifenacin and tolterodine as able to prolong the QT interval, so be careful with other QT-prolonging drugs or heart disease."),
+    Q("Antimuscarinic needing only renal adjustment?", "Trospium", ["Oxybutynin", "Solifenacin", "Tolterodine"], "Trospium is cleared by the kidneys, so it only needs adjusting for renal function, not liver function. The others are processed by the liver."),
+    Q("Mirabegron mechanism?", "Beta-3 agonist relaxes the detrusor", ["Blocks M3 receptors in the detrusor", "Blocks alpha-1 receptors at the bladder neck", "Inhibits 5-alpha reductase in the prostate"], "Mirabegron (Myrbetriq) stimulates beta-3 receptors, which relax the detrusor during filling. Because it isn't anticholinergic, it avoids dry mouth and confusion, but it can raise blood pressure."),
+    Q("Mirabegron side effect to watch?", "Raises blood pressure", ["Dry mouth and thirst", "Confusion and memory loss", "Constipation and bloating"], "Mirabegron can raise blood pressure, so BP is checked at follow-up and it is avoided when hypertension is uncontrolled. Dry mouth, confusion and constipation are antimuscarinic side effects."),
+    Q("Mirabegron follow-up timing?", "4-6 weeks; full effect 4-12 weeks", ["After 1 day", "After 1 year", "No follow-up is needed"], "Mirabegron takes time to work, with full effect around 4-12 weeks, so the patient is rechecked at about 4-6 weeks for response and blood pressure. One day is too soon to judge it."),
+    Q("Elderly patient with dementia and urgency. Drug choice?", "Mirabegron (avoid antimuscarinic)", ["Oxybutynin (Ditropan)", "Tolterodine (Detrol)", "Darifenacin (Enablex)"], "Antimuscarinics can worsen memory and cause confusion, so in an older patient with dementia a beta-3 agonist such as mirabegron (Myrbetriq) is preferred. The other three are all antimuscarinics."),
+    Q("Requirement before bladder Botox?", "Willingness to self-catheterize", ["A prior TURP", "A normal PSA", "No history of diabetes"], "Botox can weaken the detrusor enough to cause retention, so the patient must be willing and able to self-catheterize if that happens. PSA and diabetes status don't decide it.")
   ]);
 
   Review.lo(I, 7, [
     Q("Overflow incontinence presentation?", "Dribbling, weak stream, incomplete emptying", ["Leak only with coughing", "Sudden urge then large leak", "Leak only at night in children"], "The overfull bladder spills over. It can mimic stress or urgency."),
-    Q("Key test for overflow?", "PVR (and renal function)", ["Q-tip test", "Bladder stress test", "Urine cytology"], "High residual confirms retention.")
+    Q("Key test for overflow?", "PVR (and renal function)", ["Q-tip test", "Bladder stress test", "Urine cytology"], "Overflow means the bladder isn't emptying, so a PVR confirms a high residual, and renal function shows whether back-pressure has hurt the kidneys. The Q-tip and stress tests are for stress incontinence.")
   ]);
 
   Review.lo(I, 8, [
-    Q("Causes of detrusor underactivity?", "Diabetic and other neuropathies, spinal disease, drugs", ["Urethral hypermobility", "Vaginal delivery alone", "Caffeine"], "The bladder can't contract well."),
-    Q("Male outlet obstruction causes?", "BPH and stricture", ["Prolapse", "Fibroids", "Pessary"], "Block outflow."),
-    Q("Female outlet obstruction causes?", "Prolapse and prior incontinence surgery", ["BPH", "Stricture only", "Prostatitis"], "Kinks or compresses the urethra."),
-    Q("Overflow treatment?", "Relieve obstruction or stop drugs and catheterize", ["Oxybutynin", "Mirabegron", "More fluids"], "Anticholinergics would worsen it.")
+    Q("Causes of detrusor underactivity?", "Diabetic and other neuropathies, spinal disease, drugs", ["Urethral hypermobility after childbirth", "Vaginal delivery with a normal pelvic floor", "Caffeine and alcohol intake"], "Diabetic and other neuropathies, spinal disease and anticholinergic or opioid drugs weaken the detrusor, so the bladder can't contract well and overflows. Urethral hypermobility causes stress leaks instead."),
+    Q("Male outlet obstruction causes?", "BPH and stricture", ["Pelvic organ prolapse", "Uterine fibroids", "A pessary"], "In men, BPH and urethral strictures block outflow, so urine backs up and overflows. Prolapse, fibroids and pessaries are female causes."),
+    Q("Female outlet obstruction causes?", "Prolapse and prior incontinence surgery", ["Benign prostatic hyperplasia", "A prostatic urethral stricture", "Chronic prostatitis"], "In women, pelvic organ prolapse kinks the urethra and prior incontinence surgery (such as a tight sling) can compress it. BPH and prostatitis are male causes."),
+    Q("Overflow treatment?", "Relieve obstruction or stop drugs and catheterize", ["Oxybutynin to calm the bladder", "Mirabegron to relax the detrusor", "More fluids to flush the bladder"], "Overflow comes from a bladder that can't empty, so you relieve the obstruction or stop the offending drug and drain the bladder with a catheter. Oxybutynin and mirabegron relax the bladder further and would worsen retention.")
   ]);
 
   Review.lo(I, 9, [
-    Q("Mixed incontinence is?", "Stress plus urgency leaks", ["Overflow plus stress", "Nocturnal plus overflow", "Functional plus overflow"], "Both mechanisms present."),
-    Q("Treating mixed incontinence?", "Treat the most bothersome component first", ["Always do surgery first", "Treat neither", "Use only catheters"], "Target the dominant symptom."),
-    Q("Slings in mixed incontinence?", "Work less well", ["Work better", "Cure urgency", "Are first line"], "The urgency component persists.")
+    Q("Mixed incontinence is?", "Stress plus urgency leaks", ["Overflow plus stress leaks", "Nocturnal plus overflow leaks", "Functional plus overflow leaks"], "Mixed incontinence is stress leaks plus urgency leaks in the same patient, so both mechanisms, a weak outlet and an overactive detrusor, are present."),
+    Q("Treating mixed incontinence?", "Treat the most bothersome component first", ["Always do surgery first", "Treat neither until urodynamics", "Use only catheters"], "In mixed incontinence you start with whichever component bothers the patient most, usually urgency, with behavioral therapy and drugs. Slings fix the stress part but leave the urgency, so surgery first can disappoint."),
+    Q("Slings in mixed incontinence?", "Work less well", ["Work better", "Cure urgency", "Are first line"], "A sling fixes the stress part but does nothing for the urgency, so results are worse in mixed incontinence. That is why the dominant component is treated first.")
   ]);
 
   Review.lo(I, 10, [
-    Q("Antihistamines affect the bladder how?", "Retention (anticholinergic)", ["Urgency", "Stress leaks", "Polyuria"], "Weaken detrusor."),
-    Q("Tamsulosin effect in women?", "Stress leaks (relaxes outlet)", ["Retention", "Urgency", "None"], "Alpha-blocker."),
-    Q("Duloxetine bladder effect?", "Increases outlet tone (can cause retention)", ["Polyuria", "Detrusor overactivity", "Stress leaks"], "SNRI."),
-    Q("Oral estrogen bladder effect?", "Worsens continence", ["Improves continence", "Causes retention", "No effect"], "Unlike vaginal estrogen."),
-    Q("Caffeine bladder effect?", "Increases detrusor activity", ["Causes retention", "Tightens sphincter", "Reduces urine"], "Urgency."),
-    Q("Antiparkinson anticholinergics bladder effect?", "Retention", ["Urgency", "Polyuria", "Stress leaks"], "Anticholinergic.")
+    Q("Antihistamines affect the bladder how?", "Retention (anticholinergic)", ["Urgency from an overactive detrusor", "Stress leaks from a weak sphincter", "Polyuria from a diuretic effect"], "Antihistamines are anticholinergic, so they weaken the detrusor and can cause retention, especially with BPH. Urgency and polyuria come from caffeine and diuretics instead."),
+    Q("Tamsulosin effect in women?", "Stress leaks (relaxes outlet)", ["Urinary retention", "Worse urgency", "No effect on the bladder"], "Tamsulosin is an alpha-1 blocker that relaxes the bladder neck, so in women it can weaken the outlet and cause stress leaks. In men with BPH that same relaxation is the goal. It doesn't cause retention."),
+    Q("Duloxetine bladder effect?", "Increases outlet tone (can cause retention)", ["Polyuria from more filtration", "Detrusor overactivity and urgency", "Stress leaks from a weaker outlet"], "Duloxetine raises urethral sphincter tone, which helps stress incontinence but can tip someone toward retention. It doesn't cause polyuria or weaken the outlet."),
+    Q("Oral estrogen bladder effect?", "Worsens continence", ["Improves continence", "Causes retention", "No effect"], "Oral (systemic) estrogen worsens continence, unlike vaginal estrogen, which helps atrophic tissue. So don't use oral estrogen to treat incontinence."),
+    Q("Caffeine bladder effect?", "Increases detrusor activity", ["Causes retention", "Tightens sphincter", "Reduces urine"], "Caffeine increases detrusor activity and urine output, which causes urgency and frequency. Cutting it is part of behavioral therapy."),
+    Q("Antiparkinson anticholinergics bladder effect?", "Retention", ["Urgency", "Polyuria", "Stress leaks"], "Antiparkinson anticholinergic drugs weaken the detrusor, so they can cause retention, especially in older men with BPH.")
   ]);
 
   Review.add(I, "tx", [
-    Q("Young woman with stress leaks, wants to avoid surgery?", "Kegels, weight loss, pessary", ["Oxybutynin", "Mirabegron", "TURP"], "First-line conservative care.", 5),
-    Q("Stress leaks after childbearing, failed conservative care?", "Mid-urethral sling", ["Artificial sphincter", "Oxybutynin", "Botox"], "Surgery of choice.", 5),
-    Q("Urgency incontinence, failed behavior therapy, glaucoma?", "Mirabegron", ["Oxybutynin", "Tolterodine", "Solifenacin"], "Antimuscarinics contraindicated.", 6),
-    Q("Urgency incontinence, uncontrolled hypertension?", "Antimuscarinic (avoid mirabegron)", ["Mirabegron", "Pseudoephedrine", "Nothing"], "Mirabegron raises BP.", 6),
-    Q("Refractory urgency, willing to self-cath?", "Bladder Botox", ["Sling", "TURP", "Pessary"], "Third-line.", 6),
-    Q("Severe stress after prostatectomy and radiation?", "Artificial urinary sphincter", ["Bulking", "Kegels only", "Oxybutynin"], "Most effective.", 5),
-    Q("Overflow from diabetic neuropathy?", "Catheterization, stop anticholinergics", ["Oxybutynin", "Mirabegron", "Sling"], "Detrusor can't contract.", 8),
-    Q("Mixed, urgency dominant?", "Treat urgency first", ["Sling first", "AUS", "Catheter"], "Most bothersome first.", 9),
-    Q("Postmenopausal with urge symptoms and atrophy?", "Vaginal estrogen", ["Oral estrogen", "Testosterone", "Pseudoephedrine"], "Oral worsens continence.", 5)
+    Q("Young woman with stress leaks, wants to avoid surgery?", "Kegels, weight loss, pessary", ["Oxybutynin (Ditropan)", "Mirabegron (Myrbetriq)", "TURP"], "Pelvic floor exercises, weight loss and a pessary are first-line, nonsurgical care for stress incontinence. Oxybutynin and mirabegron treat urgency, not stress leaks, and TURP is a prostate operation.", 5),
+    Q("Stress leaks after childbearing, failed conservative care?", "Mid-urethral sling", ["Artificial sphincter", "Oxybutynin", "Botox"], "A mid-urethral sling is the surgery of choice for stress incontinence once she is done having children and conservative care has failed. The artificial sphincter is mainly for men.", 5),
+    Q("Urgency incontinence, failed behavior therapy, glaucoma?", "Mirabegron", ["Oxybutynin", "Tolterodine", "Solifenacin"], "Narrow-angle glaucoma is a contraindication to antimuscarinics, so mirabegron (Myrbetriq), a beta-3 agonist without anticholinergic effects, is the drug to use.", 6),
+    Q("Urgency incontinence, uncontrolled hypertension?", "Antimuscarinic (avoid mirabegron)", ["Mirabegron (Myrbetriq), it lowers BP", "Pseudoephedrine to tighten the outlet", "No treatment until BP is normal"], "Mirabegron can raise blood pressure, so with uncontrolled hypertension an antimuscarinic is the safer drug choice, as long as there are no antimuscarinic contraindications.", 6),
+    Q("Refractory urgency, willing to self-cath?", "Bladder Botox", ["Mid-urethral sling", "TURP", "Pessary"], "Bladder Botox is the third-line step for refractory urgency, and her willingness to self-catheterize covers the retention risk. Slings and pessaries treat stress incontinence.", 6),
+    Q("Severe stress after prostatectomy and radiation?", "Artificial urinary sphincter", ["Urethral bulking injections", "Kegel exercises alone", "Oxybutynin (Ditropan)"], "An artificial urinary sphincter is the most effective option for severe stress incontinence, and it is preferred after radiation, which makes tissue poor for a sling. Bulking is for mild leaks.", 5),
+    Q("Overflow from diabetic neuropathy?", "Catheterization, stop anticholinergics", ["Start oxybutynin (Ditropan) for the leaks", "Start mirabegron (Myrbetriq) for the leaks", "Refer for a mid-urethral sling"], "Diabetic neuropathy leaves the detrusor unable to contract, so the bladder must be drained with catheterization and anticholinergic drugs stopped. Oxybutynin, mirabegron and a sling would all make retention worse.", 8),
+    Q("Mixed, urgency dominant?", "Treat urgency first", ["Mid-urethral sling first", "Artificial urinary sphincter", "Indwelling catheter"], "Mixed incontinence is treated by its most bothersome component, and when urgency dominates you start there with behavior and drugs. A sling would leave the urgency untouched.", 9),
+    Q("Postmenopausal with urge symptoms and atrophy?", "Vaginal estrogen", ["Oral estrogen", "Testosterone", "Pseudoephedrine"], "Vaginal estrogen restores atrophic tissue and can ease urgency in postmenopausal women. Oral estrogen worsens continence, so it is the trap.", 5)
   ]);
 
   Review.add(I, "wu", [
-    Q("Every incontinent patient?", "Urinalysis", ["PSA", "Urodynamics", "CT"], "Infection, blood, glucose.", 5),
-    Q("Suspected overflow?", "PVR and renal function", ["Q-tip", "Stress test", "Cytology"], "High residual.", 7),
-    Q("Stress vs urgency?", "Bladder diary", ["CT", "PSA", "MRI"], "Triggers and timing.", 5),
-    Q("Confirm stress incontinence?", "Bladder stress test", ["PVR", "UA", "Cystoscopy"], "Leak with cough.", 5),
-    Q("Man with incontinence and abnormal DRE?", "Refer to urology", ["Oxybutynin", "Kegels", "Reassure"], "Cancer concern.", 4),
-    Q("Woman with prolapse past hymen?", "Refer", ["Oxybutynin", "Reassure", "Kegels only"], "Specialist care.", 4),
-    Q("Urodynamics?", "Not routine; complex cases", ["Everyone", "Before Kegels", "Never"], "Selective.", 5)
+    Q("Every incontinent patient?", "Urinalysis", ["PSA", "Urodynamics", "CT"], "Every incontinent patient gets a urinalysis to screen for infection, blood and glucose. PSA, urodynamics and CT are only for selected patients.", 5),
+    Q("Suspected overflow?", "PVR and renal function", ["Q-tip test", "Bladder stress test", "Urine cytology"], "Overflow means retention, so a PVR confirms a high residual and renal function shows whether back-pressure has harmed the kidneys. The Q-tip and stress tests are for stress incontinence.", 7),
+    Q("Stress vs urgency?", "Bladder diary", ["CT of the pelvis", "Serum PSA", "MRI of the spine"], "A bladder diary records when leaks happen and what triggers them, which separates stress (cough, lift) from urgency (sudden urge). Imaging and PSA don't distinguish the types.", 5),
+    Q("Confirm stress incontinence?", "Bladder stress test", ["Post-void residual", "Urinalysis", "Cystoscopy"], "Watching for leakage when the patient coughs with a full bladder confirms stress incontinence directly. A PVR looks for retention and a UA for infection.", 5),
+    Q("Man with incontinence and abnormal DRE?", "Refer to urology", ["Start oxybutynin", "Teach Kegel exercises", "Reassure and recheck"], "An abnormal DRE raises concern for prostate cancer, so he needs urology before incontinence treatment. Treating the leaks alone could miss the cancer.", 4),
+    Q("Woman with prolapse past hymen?", "Refer", ["Oxybutynin", "Reassure", "Kegels only"], "Prolapse past the hymen is advanced and complicates incontinence, so she should be referred. Kegels alone won't fix it.", 4),
+    Q("Urodynamics?", "Not routine; complex cases", ["Yes, for everyone", "Yes, before Kegels", "Never, not even complex cases"], "Urodynamics are not routine; they are reserved for complex cases, such as failed treatment, mixed or unclear symptoms, or before surgery. Most patients are diagnosed with history, exam, UA and PVR.", 5)
   ]);
 
   Review.add(I, "lhf", [
-    Q("Stress = ?", "Leak with pressure", ["Sudden urge", "Dribbling", "Night only"], "Cough, sneeze.", 1),
-    Q("Urgency = ?", "Detrusor overactivity", ["Weak sphincter", "Obstruction", "Underactivity"], "Sudden urge.", 1),
-    Q("Overflow = ?", "High PVR, dribbling", ["Leak with cough", "Sudden urge", "Normal PVR"], "Retention.", 7),
-    Q("Stress in men = ?", "Post-prostatectomy", ["BPH", "Vasectomy", "Torsion"], "Sphincter injury.", 1),
-    Q("Q-tip >30°?", "Hypermobility", ["Overactivity", "Overflow", "Normal"], "Urethra moves.", 5),
-    Q("FDA stress drug?", "None", ["Oxybutynin", "Mirabegron", "Duloxetine"], "Duloxetine off label.", 5),
-    Q("Ditropan = ?", "Oxybutynin", ["Tolterodine", "Solifenacin", "Mirabegron"], "Patch = Oxytrol.", 6),
-    Q("Detrol = ?", "Tolterodine", ["Oxybutynin", "Trospium", "Darifenacin"], "QT risk.", 6),
-    Q("Vesicare = ?", "Solifenacin", ["Fesoterodine", "Tolterodine", "Trospium"], "QT risk.", 6),
-    Q("Mirabegron class?", "Beta-3 agonist", ["M3 blocker", "Alpha blocker", "5-ARI"], "Raises BP.", 6),
-    Q("Botox requires?", "Self-cath willingness", ["Normal PSA", "Prior sling", "No DM"], "Retention risk.", 6),
-    Q("Pseudoephedrine causes?", "Retention", ["Urgency", "Stress", "Polyuria"], "Alpha agonist.", 3),
-    Q("Male severe stress surgery?", "Artificial sphincter", ["Bulking", "Sling", "TURP"], "Or after radiation.", 5),
-    Q("Female stress surgery?", "Mid-urethral sling", ["AUS", "TURP", "Augmentation"], "After childbearing.", 5)
+    Q("Stress = ?", "Leak with pressure", ["Sudden urge, then leak", "Constant dribbling", "Leaks only at night"], "Stress incontinence is leakage when abdominal pressure rises, as with coughing, sneezing or lifting, overcoming a weak outlet. A sudden urge is urgency and constant dribbling is overflow.", 1),
+    Q("Urgency = ?", "Detrusor overactivity", ["Weak sphincter", "Obstruction", "Underactivity"], "Urgency incontinence comes from detrusor overactivity: the bladder contracts on its own and causes a sudden urge to void.", 1),
+    Q("Overflow = ?", "High PVR, dribbling", ["Leak with cough", "Sudden urge", "Normal PVR"], "Overflow incontinence is constant dribbling from a bladder that doesn't empty, so the PVR is high.", 7),
+    Q("Stress in men = ?", "Post-prostatectomy", ["BPH", "Vasectomy", "Testicular torsion"], "In men, stress incontinence most often follows radical prostatectomy, which can injure the external sphincter. BPH more often causes overflow or urgency.", 1),
+    Q("Q-tip >30°?", "Hypermobility", ["Overactivity", "Overflow", "Normal"], "A Q-tip swing over 30 degrees with straining shows urethral hypermobility, a cause of stress incontinence.", 5),
+    Q("FDA stress drug?", "None", ["Oxybutynin", "Mirabegron", "Duloxetine"], "No drug is FDA approved for stress incontinence. Duloxetine is used off label, especially with depression.", 5),
+    Q("Ditropan = ?", "Oxybutynin", ["Tolterodine", "Solifenacin", "Mirabegron"], "Ditropan is oxybutynin; the patch form is Oxytrol.", 6),
+    Q("Detrol = ?", "Tolterodine", ["Oxybutynin", "Trospium", "Darifenacin"], "Detrol is tolterodine, one of the antimuscarinics that can prolong the QT interval.", 6),
+    Q("Vesicare = ?", "Solifenacin", ["Fesoterodine", "Tolterodine", "Trospium"], "Vesicare is solifenacin, an antimuscarinic that can prolong the QT interval.", 6),
+    Q("Mirabegron class?", "Beta-3 agonist", ["M3 blocker", "Alpha blocker", "5-ARI"], "Mirabegron is a beta-3 agonist that relaxes the detrusor without anticholinergic effects, but it can raise blood pressure.", 6),
+    Q("Botox requires?", "Self-cath willingness", ["A normal PSA", "A prior sling", "No diabetes"], "Botox can cause retention, so the patient must be willing to self-catheterize before it is given.", 6),
+    Q("Pseudoephedrine causes?", "Retention", ["Urgency", "Stress", "Polyuria"], "Pseudoephedrine is an alpha agonist that tightens the bladder neck, so it can cause retention, especially with BPH.", 3),
+    Q("Male severe stress surgery?", "Artificial sphincter", ["Bulking injections", "Male sling", "TURP"], "An artificial sphincter is the most effective surgery for severe male stress incontinence, and it is preferred after radiation.", 5),
+    Q("Female stress surgery?", "Mid-urethral sling", ["AUS", "TURP", "Augmentation"], "A mid-urethral sling is the surgery of choice for female stress incontinence, after she is done having children.", 5)
   ]);
 
   Review.patient(I, P("Leaks when she laughs", "A 48-year-old woman with 3 vaginal deliveries and BMI 33 leaks urine when she coughs, laughs or lifts. No urgency.", [
-    S("Type", "", "Type?", "Stress incontinence", ["Urgency incontinence", "Overflow incontinence", "Mixed incontinence"], "Leaks with abdominal pressure, no urge."),
-    S("Work-up", "", "Lab?", "Urinalysis", ["PSA", "CT", "Urodynamics"], "Screen for infection and blood."),
-    S("Confirm", "UA normal.", "Office test?", "Bladder stress test", ["PVR only", "Cystoscopy", "MRI"], "Leak with cough confirms."),
-    S("Treatment", "", "First-line?", "Kegels, weight loss, ± pessary", ["Oxybutynin", "Mirabegron", "TURP"], "No FDA drug for stress."),
-    S("Failure", "Done having children; failed 6 months of conservative care.", "Next?", "Mid-urethral sling", ["Artificial sphincter", "Botox", "Oxybutynin"], "Surgery of choice.")
+    S("Type", "", "Type?", "Stress incontinence", ["Urgency incontinence", "Overflow incontinence", "Mixed incontinence"], "Leaking when she coughs, laughs or lifts, with no urgency, is stress incontinence. Vaginal deliveries and obesity are classic risk factors."),
+    S("Work-up", "", "Lab?", "Urinalysis", ["PSA", "CT", "Urodynamics"], "A urinalysis screens for infection and blood, which every incontinent patient needs before treatment. PSA is for men and urodynamics aren't routine."),
+    S("Confirm", "UA normal.", "Office test?", "Bladder stress test", ["Post-void residual only", "Cystoscopy", "Pelvic MRI"], "Coughing with a full bladder and watching for a leak confirms stress incontinence in the office. Cystoscopy and MRI aren't needed for a typical case."),
+    S("Treatment", "", "First-line?", "Kegels, weight loss, ± pessary", ["Oxybutynin (Ditropan)", "Mirabegron (Myrbetriq)", "TURP"], "Kegels and weight loss (with a pessary if wanted) are first line, because no drug is FDA approved for stress incontinence. Oxybutynin and mirabegron treat urgency instead."),
+    S("Failure", "Done having children; failed 6 months of conservative care.", "Next?", "Mid-urethral sling", ["Artificial sphincter", "Botox", "Oxybutynin"], "After failed conservative care, a mid-urethral sling is the surgery of choice for a woman done having children. Botox and oxybutynin treat urgency, not stress leaks.")
   ], 5));
 
   Review.patient(I, P("Can't make it to the bathroom", "A 72-year-old woman has sudden urges and leaks before reaching the toilet several times a day. She has glaucoma (narrow-angle) and mild memory problems.", [
-    S("Type", "", "Type?", "Urgency incontinence", ["Stress", "Overflow", "Functional"], "Sudden urge then leak."),
-    S("Rule out", "", "Rule out first?", "UTI", ["Kidney stone", "Cancer", "Hernia"], "Infection causes urgency."),
-    S("First line", "UA normal.", "First treatment?", "Bladder training, limit caffeine", ["Botox", "Sling", "Catheter"], "Behavior first."),
-    S("Drug", "Behavior helps partially.", "Drug?", "Mirabegron", ["Oxybutynin", "Tolterodine", "Solifenacin"], "Glaucoma and memory problems rule out antimuscarinics."),
-    S("Monitor", "", "Monitor?", "Blood pressure; follow up 4-6 weeks", ["Glucose", "Potassium", "PSA"], "Mirabegron raises BP.")
+    S("Type", "", "Type?", "Urgency incontinence", ["Stress incontinence", "Overflow incontinence", "Functional incontinence"], "A sudden, strong urge followed by leakage before she reaches the toilet is urgency incontinence, from detrusor overactivity. Stress leaks happen with coughing, and overflow causes constant dribbling."),
+    S("Rule out", "", "Rule out first?", "UTI", ["Kidney stone", "Cancer", "Hernia"], "A UTI irritates the bladder and can cause the same sudden urges, so rule it out with a UA before calling it overactive bladder."),
+    S("First line", "UA normal.", "First treatment?", "Bladder training, limit caffeine", ["Bladder Botox injections", "A mid-urethral sling", "An indwelling catheter"], "Behavioral therapy, such as bladder training and cutting caffeine, comes first for urgency incontinence. Botox is third line, and a sling treats stress leaks."),
+    S("Drug", "Behavior helps partially.", "Drug?", "Mirabegron", ["Oxybutynin", "Tolterodine", "Solifenacin"], "Narrow-angle glaucoma and memory problems are both reasons to avoid antimuscarinics, so mirabegron is the choice. Its main side effect to watch is raised blood pressure."),
+    S("Monitor", "", "Monitor?", "Blood pressure; follow up 4-6 weeks", ["Blood glucose; follow up in 1 year", "Serum potassium; follow up in 2 days", "PSA; follow up in 6 months"], "Mirabegron can raise blood pressure, so check BP and see her in 4-6 weeks, since full effect takes 4-12 weeks.")
   ], 6));
 
   Review.lo(N, 1, [
-    Q("Two types of neurogenic bladder?", "Flaccid (high volume, low pressure) and spastic (low volume, high pressure)", ["Stress and urgency", "Acute and chronic", "Primary and secondary"], "Lesion location determines the type."),
-    Q("Flaccid neurogenic bladder features?", "High volume, low pressure, retention", ["Low volume, high pressure", "Involuntary contractions", "Frequent small voids"], "Peripheral or sacral lesions."),
-    Q("Spastic neurogenic bladder features?", "Low volume, high pressure, involuntary contractions", ["High volume, low pressure", "No contractions", "Normal capacity"], "Upper motor neuron lesions."),
-    Q("Neurogenic bladder history clues?", "Neuro disorder, recurrent UTIs, leakage, retention, lost fullness sense", ["Painful testicular swelling", "Kidney stones only", "Hematuria only"], "Neurologic cause."),
-    Q("Detrusor sphincter dyssynergia is?", "Bladder contracts against a closed sphincter", ["Sphincter too weak", "Bladder doesn't contract", "Normal coordination"], "Raises bladder pressure."),
-    Q("Danger of detrusor sphincter dyssynergia?", "High pressure damages the upper tracts", ["Stress leaks only", "No danger", "Prostate cancer"], "Hydronephrosis and kidney injury."),
-    Q("Exam in spinal cord injury?", "Rectal sensation, tone, bulbocavernosus reflex", ["Fundoscopy", "Thyroid exam", "Joint exam"], "Sacral reflex arc."),
-    Q("Neurogenic bladder work-up?", "UA, culture, cytology, BUN/Cr, PVR, cystoscopy", ["PSA only", "Chest x-ray", "Echo"], "Plus neurology if new without cause."),
-    Q("New neurogenic bladder with no known cause?", "Refer to neurology", ["Reassure", "Start oxybutynin only", "TURP"], "Find the neurologic cause."),
-    Q("First-line neurogenic bladder care?", "Catheters", ["Surgery", "Botox", "TURP"], "Foley mainstay; intermittent for capable young patients."),
-    Q("Catheter choice for young, capable patient?", "Clean intermittent catheterization", ["Indwelling Foley", "Suprapubic", "Condom catheter"], "Fewer infections."),
-    Q("Catheter choice in spinal cord injury long-term?", "Suprapubic", ["Urethral Foley", "Condom", "None"], "Avoids urethral damage."),
-    Q("Drug for hypotonic (flaccid) bladder?", "Bethanechol", ["Oxybutynin", "Mirabegron", "Tamsulosin"], "Muscarinic agonist."),
-    Q("Drugs for spastic bladder?", "Anticholinergics", ["Bethanechol", "Alpha agonists", "Diuretics"], "Relax detrusor."),
-    Q("Surgery for neurogenic bladder?", "By leak type, including bladder augmentation", ["Always TURP", "Never", "Only nephrectomy"], "Increase capacity, lower pressure.")
+    Q("Two types of neurogenic bladder?", "Flaccid (high volume, low pressure) and spastic (low volume, high pressure)", ["Stress (weak outlet) and urgency (overactive detrusor)", "Acute (sudden onset) and chronic (gradual onset)", "Primary (no cause) and secondary (known cause)"], "Neurogenic bladder is flaccid (high volume, low pressure, from lower motor neuron or sacral lesions) or spastic (low volume, high pressure, from upper motor neuron lesions). Where the lesion sits decides which type develops."),
+    Q("Flaccid neurogenic bladder features?", "High volume, low pressure, retention", ["Low volume, high pressure, leaks", "Involuntary contractions, urgency", "Frequent small voids, urgency"], "A flaccid bladder comes from a lower motor neuron or sacral lesion: it can't contract, so it fills to a high volume at low pressure and retains urine."),
+    Q("Spastic neurogenic bladder features?", "Low volume, high pressure, involuntary contractions", ["High volume, low pressure, no contractions", "Normal volume, normal pressure, no leaks", "High volume, high pressure, constant dribbling"], "An upper motor neuron lesion removes the brain's inhibition, so the bladder contracts involuntarily at small volumes and high pressure. High volume and low pressure is the flaccid type."),
+    Q("Neurogenic bladder history clues?", "Neuro disorder, recurrent UTIs, leakage, retention, lost fullness sense", ["Painful testicular swelling after sports", "Kidney stones with no urinary complaints", "Painless hematuria in a heavy smoker"], "A known neurologic disorder with recurrent UTIs, leakage, retention or a lost sense of bladder fullness points to a neurogenic bladder. Testicular pain and isolated stones or hematuria suggest other problems."),
+    Q("Detrusor sphincter dyssynergia is?", "Bladder contracts against a closed sphincter", ["The sphincter is too weak to hold urine", "The bladder doesn't contract at all", "Normal coordination of bladder and sphincter"], "In detrusor sphincter dyssynergia the bladder contracts while the sphincter stays closed, so pressure spikes. Normally the sphincter relaxes first, then the bladder contracts."),
+    Q("Danger of detrusor sphincter dyssynergia?", "High pressure damages the upper tracts", ["Stress leaks only, with no other harm", "No real danger, it is only a nuisance", "A higher risk of prostate cancer"], "Contracting against a closed sphincter drives bladder pressure up, and that pressure backs up the ureters, causing hydronephrosis and kidney injury. That upper tract damage is why DSD needs treatment."),
+    Q("Exam in spinal cord injury?", "Rectal sensation, tone, bulbocavernosus reflex", ["Fundoscopic eye exam and visual fields", "Thyroid exam and neck palpation", "Joint range of motion in the hips"], "Rectal sensation, anal tone and the bulbocavernosus reflex test the sacral reflex arc that also controls the bladder. Their loss helps locate the lesion."),
+    Q("Neurogenic bladder work-up?", "UA, culture, cytology, BUN/Cr, PVR, cystoscopy", ["PSA, testosterone and a lipid panel", "Chest x-ray and pulmonary function tests", "Echocardiogram and a stress test"], "UA and culture look for infection, cytology screens for cancer in chronically catheterized patients, BUN and creatinine check the kidneys, PVR measures emptying and cystoscopy looks inside. New neurogenic bladder without a cause also needs neurology."),
+    Q("New neurogenic bladder with no known cause?", "Refer to neurology", ["Reassure and recheck in a year", "Start oxybutynin and stop there", "Refer for TURP"], "A neurogenic bladder with no known cause may be the first sign of a neurologic disease such as MS or cord compression, so neurology needs to find it."),
+    Q("First-line neurogenic bladder care?", "Catheters", ["Surgery", "Botox", "TURP"], "Catheters are the mainstay of neurogenic bladder care because they empty the bladder and lower pressure. Intermittent catheterization is preferred in capable young patients."),
+    Q("Catheter choice for young, capable patient?", "Clean intermittent catheterization", ["Long-term indwelling Foley", "Suprapubic catheter", "External condom catheter"], "Clean intermittent catheterization drains the bladder fully on a schedule and causes fewer infections than an indwelling catheter, so it suits a young patient who can do it."),
+    Q("Catheter choice in spinal cord injury long-term?", "Suprapubic", ["Long-term urethral Foley", "External condom catheter", "No catheter at all"], "A suprapubic catheter avoids long-term urethral damage and stricture, so it suits long-term drainage in spinal cord injury."),
+    Q("Drug for hypotonic (flaccid) bladder?", "Bethanechol", ["Oxybutynin", "Mirabegron", "Tamsulosin"], "Bethanechol is a muscarinic agonist that stimulates the detrusor to contract, so it can help a hypotonic (flaccid) bladder. Oxybutynin would do the opposite."),
+    Q("Drugs for spastic bladder?", "Anticholinergics", ["Bethanechol", "Alpha agonists", "Diuretics"], "A spastic bladder contracts too much, so anticholinergics relax the detrusor and lower pressure. Bethanechol would strengthen contractions."),
+    Q("Surgery for neurogenic bladder?", "By leak type, including bladder augmentation", ["TURP for every patient", "Never, it is always managed with drugs", "Nephrectomy to protect the other kidney"], "Surgery is chosen by the type of leak, and bladder augmentation enlarges the bladder to raise capacity and lower pressure, protecting the kidneys. TURP is a prostate operation.")
   ]);
 
   Review.add(N, "tx", [
-    Q("Spinal cord injury with flaccid bladder?", "Catheterization (intermittent or suprapubic)", ["Oxybutynin", "Mirabegron", "Observation"], "Empty the bladder.", 1),
-    Q("MS patient with spastic bladder?", "Anticholinergic ± intermittent cath", ["Bethanechol", "Pseudoephedrine", "Nothing"], "Relax detrusor.", 1),
-    Q("Hypotonic bladder drug?", "Bethanechol", ["Oxybutynin", "Mirabegron", "Duloxetine"], "Stimulate contraction.", 1),
-    Q("DSD with hydronephrosis?", "Lower bladder pressure (catheterization, refer)", ["Ignore", "Diuretics", "More fluids"], "Protect kidneys.", 1)
+    Q("Spinal cord injury with flaccid bladder?", "Catheterization (intermittent or suprapubic)", ["Oxybutynin (Ditropan) to relax the bladder", "Mirabegron (Myrbetriq) to relax the bladder", "Observation with a yearly bladder scan"], "A flaccid bladder can't contract, so it must be emptied by catheter, intermittent or suprapubic. Oxybutynin and mirabegron relax the bladder and would make retention worse.", 1),
+    Q("MS patient with spastic bladder?", "Anticholinergic ± intermittent cath", ["Bethanechol to strengthen contractions", "Pseudoephedrine to tighten the outlet", "No treatment unless he is in retention"], "A spastic bladder contracts too much, so an anticholinergic relaxes the detrusor, with intermittent catheterization if emptying is poor. Bethanechol would make contractions stronger.", 1),
+    Q("Hypotonic bladder drug?", "Bethanechol", ["Oxybutynin", "Mirabegron", "Duloxetine"], "Bethanechol stimulates muscarinic receptors so the weak detrusor contracts better. Oxybutynin and mirabegron relax the bladder and would worsen retention.", 1),
+    Q("DSD with hydronephrosis?", "Lower bladder pressure (catheterization, refer)", ["Ignore it if he feels well", "Start a diuretic to flush the kidneys", "Increase fluids to dilute the urine"], "High bladder pressure is damaging the kidneys, so it must be lowered with catheterization and urology referral. Diuretics and more fluid would only add volume to a high-pressure bladder.", 1)
   ]);
 
   Review.add(N, "wu", [
-    Q("Neurogenic bladder labs?", "UA, culture, BUN/Cr", ["PSA", "TSH", "Lipids"], "Infection and kidney function.", 1),
-    Q("Key bedside test?", "PVR", ["Q-tip", "Stress test", "PSA"], "Retention.", 1),
-    Q("New onset, no cause?", "Neurology referral", ["Reassure", "TURP", "Sling"], "Find lesion.", 1)
+    Q("Neurogenic bladder labs?", "UA, culture, BUN/Cr", ["PSA and testosterone", "TSH and free T4", "Lipid panel and A1c"], "UA and culture look for infection, common with neurogenic bladder, and BUN and creatinine show whether high pressure or retention has harmed the kidneys.", 1),
+    Q("Key bedside test?", "PVR", ["Q-tip", "Stress test", "PSA"], "A PVR shows how much urine is left after voiding, which reveals retention in a flaccid bladder or dyssynergia. The Q-tip and stress tests are for stress incontinence.", 1),
+    Q("New onset, no cause?", "Neurology referral", ["Reassure and recheck in a year", "Refer for TURP", "Refer for a mid-urethral sling"], "A new neurogenic bladder without a known cause means a neurologic lesion may be undiagnosed, such as MS or cord compression, so neurology must look for it.", 1)
   ]);
 
   Review.add(N, "lhf", [
-    Q("Flaccid = ?", "High volume, low pressure", ["Low volume, high pressure", "Normal", "Contracting"], "LMN.", 1),
-    Q("Spastic = ?", "Low volume, high pressure", ["High volume, low pressure", "Normal", "Flaccid"], "UMN.", 1),
-    Q("DSD risk?", "Upper tract damage", ["Stress leaks", "None", "Cancer"], "High pressure.", 1),
-    Q("Bethanechol = ?", "Muscarinic agonist", ["Antimuscarinic", "Beta-3 agonist", "Alpha blocker"], "Hypotonic bladder.", 1),
-    Q("SCI catheter?", "Suprapubic", ["Condom", "None", "Urethral forever"], "Long-term.", 1)
+    Q("Flaccid = ?", "High volume, low pressure", ["Low volume, high pressure", "Normal volume and pressure", "Constant strong contractions"], "A flaccid bladder (lower motor neuron) can't contract, so it holds a high volume at low pressure.", 1),
+    Q("Spastic = ?", "Low volume, high pressure", ["High volume, low pressure", "Normal volume and pressure", "Flaccid, with no contractions"], "A spastic bladder (upper motor neuron) contracts on its own at low volume and high pressure.", 1),
+    Q("DSD risk?", "Upper tract damage", ["Stress leaks", "None", "Cancer"], "Detrusor sphincter dyssynergia raises bladder pressure, which backs up and damages the upper tracts (kidneys).", 1),
+    Q("Bethanechol = ?", "Muscarinic agonist", ["Antimuscarinic", "Beta-3 agonist", "Alpha blocker"], "Bethanechol is a muscarinic agonist that stimulates bladder contraction in a hypotonic bladder.", 1),
+    Q("SCI catheter?", "Suprapubic", ["Condom", "None", "Urethral forever"], "For long-term drainage after spinal cord injury, a suprapubic catheter avoids urethral damage.", 1)
   ]);
 
   Review.patient(N, P("Bladder after spinal injury", "A 30-year-old man had a T10 spinal cord injury 6 months ago. He has involuntary leaks, recurrent UTIs and hydronephrosis on ultrasound.", [
-    S("Type", "", "Bladder type?", "Spastic (high pressure)", ["Flaccid", "Normal", "Stress"], "Upper motor neuron lesion."),
-    S("Mechanism", "Urodynamics: detrusor contracts against a closed sphincter.", "Name?", "Detrusor sphincter dyssynergia", ["Stress incontinence", "Overflow", "Hypermobility"], "Uncoordinated."),
-    S("Danger", "", "Why hydronephrosis?", "High bladder pressure backs up to the kidneys", ["Kidney stones", "UTI only", "BPH"], "Upper tract damage."),
-    S("Work-up", "", "Labs?", "UA, culture, BUN/Cr", ["PSA", "TSH", "Lipids"], "Infection and kidney function."),
-    S("Treatment", "", "First-line?", "Clean intermittent catheterization ± anticholinergic", ["Bethanechol", "Pseudoephedrine", "Observation"], "Lower pressure, empty bladder.")
+    S("Type", "", "Bladder type?", "Spastic (high pressure)", ["Flaccid (low pressure)", "Normal bladder", "Stress incontinence"], "A T10 spinal cord injury is above the sacral center, an upper motor neuron lesion, so the bladder is spastic, with involuntary contractions at high pressure. That fits his leaks and hydronephrosis."),
+    S("Mechanism", "Urodynamics: detrusor contracts against a closed sphincter.", "Name?", "Detrusor sphincter dyssynergia", ["Stress incontinence", "Overflow incontinence", "Urethral hypermobility"], "In detrusor sphincter dyssynergia the bladder contracts while the sphincter stays closed instead of relaxing, which drives pressure up."),
+    S("Danger", "", "Why hydronephrosis?", "High bladder pressure backs up to the kidneys", ["Kidney stones from immobility", "A simple UTI ascending", "BPH at age 30"], "High bladder pressure from dyssynergia is transmitted up the ureters, causing hydronephrosis and kidney damage."),
+    S("Work-up", "", "Labs?", "UA, culture, BUN/Cr", ["PSA and testosterone", "TSH and free T4", "Lipid panel and A1c"], "UA and culture look for infection, and BUN and creatinine show whether the high-pressure bladder has injured his kidneys."),
+    S("Treatment", "", "First-line?", "Clean intermittent catheterization ± anticholinergic", ["Bethanechol to strengthen contractions", "Pseudoephedrine to tighten the outlet", "Observation and a repeat scan in a year"], "Clean intermittent catheterization empties the bladder and lowers pressure, and an anticholinergic calms the spastic detrusor. Bethanechol would strengthen contractions against the closed sphincter.")
   ], 1));
 })();
