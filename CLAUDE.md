@@ -110,7 +110,7 @@ Built with Learn/Test/Apply/Recall: GU Anatomy & Physiology (10 objective blocks
 - Progress `gu:review:progress` (`q[id]`, `pt[id]` best %). Ids `<lec>|lo<n>|<i>`, `<lec>|tx|<i>`, `<lec>|wu|<i>`, `<lec>|lhf|<i>`, `<lec>|pt|<i>|<s>`: only APPEND within a list.
 - Writing rules: LO-testable only; doses/statistics only where the LO asks; brand + generic for drugs; whys 2-3 sentences (why right, why the tempting wrong one is wrong); all four choices similar in length and specificity (Anna would learn the "longest answer" tell): the validator warns at 1.8x; `node /home/claude/tools/long.cjs`-style checks at 1.6x are worth doing.
 - Run `node scripts/validate-review.cjs` (-v lists length warnings).
-- Built: Electrolytes (2026-12-12: 417 LO questions across all 43 LOs, 28 treatment, 20 work-up, 39 quick facts, 9 patients / 45 steps).
+- Built: Electrolytes (2026-12-12: 417 LO questions across all 43 LOs, 28 treatment, 20 work-up, 39 quick facts, 9 patients / 45 steps), Glomerular Disorders (2026-12-13: 235 LO questions, LO 3 has 60; 24 tx, 20 wu, 30 lhf; 8 patients incl. the deck's Mr Red/Yellow/Purple/Green).
 
 ## Question rounds
 
