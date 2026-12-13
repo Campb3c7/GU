@@ -10,8 +10,8 @@
     Q("How is most RCC found today?", "Incidentally, on imaging done for another reason", ["From the classic triad of hematuria, pain and mass", "On routine urine cytology screening", "By palpating a flank mass on exam"], "Widespread CT and ultrasound pick up small silent kidney masses. The classic triad is rare and usually means advanced disease."),
     Q("Peak age for RCC?", "50-70", ["20-35", "Under 10", "Over 90"], "RCC is a disease of later middle age. Under 10 suggests Wilms instead."),
     Q("Sex ratio in RCC?", "About 2:1 male", ["About 2:1 female", "Equal in men and women", "About 10:1 male"], "Men get RCC about twice as often, partly from higher smoking rates. Bladder cancer has an even larger male skew (3:1)."),
-    Q("Which groups have the highest RCC incidence?", "Hispanic and Native American patients", ["Asian and Pacific Islander patients", "White patients only", "Black patients only"], "The lecture notes RCC is highest in Hispanic and Native American patients, with Black and white patients about equal."),
-    Q("RCC incidence in Black vs white patients?", "About equal", ["Much higher in Black patients", "Much higher in white patients", "Seen only in white patients"], "Unlike prostate cancer (highest in Black men) or bladder cancer (highest in white patients), RCC is about the same in Black and white patients.")
+    Q("Which groups have the highest RCC incidence?", "Hispanic and Native American patients", ["Asian and Pacific Islander patients", "White patients only", "Black patients only"], "The lecture notes RCC incidence is highest in Hispanic and Native American patients, with Black and white patients about equal. It is easy to assume Black patients lead, as in prostate cancer, but RCC doesn't follow that pattern."),
+    Q("RCC incidence in Black vs white patients?", "About equal", ["Much higher in Black patients", "Much higher in white patients", "Seen only in white patients"], "RCC occurs at about the same rate in Black and white patients. That contrasts with prostate cancer (highest in Black men) and bladder cancer (highest in white patients), so don't carry those patterns over.")
   ]);
 
   Review.lo(G, 2, [
@@ -52,7 +52,7 @@
   Review.lo(G, 6, [
     Q("Most common histologic subtype of RCC?", "Clear cell", ["Papillary", "Chromophobe", "Collecting duct"], "Clear cell RCC is by far the most common subtype and is the type linked to VHL. Papillary is second."),
     Q("Second most common RCC subtype?", "Papillary", ["Clear cell", "Sarcomatoid", "Medullary"], "Papillary is second to clear cell. Knowing the top two is enough for this LO."),
-    Q("RCC subtype linked with VHL?", "Clear cell", ["Papillary", "Chromophobe", "Oncocytoma"], "VHL gene loss drives clear cell RCC, the same mechanism as most sporadic clear cell cancers (standard teaching).")
+    Q("RCC subtype linked with VHL?", "Clear cell", ["Papillary", "Chromophobe", "Oncocytoma"], "Loss of the VHL tumor suppressor gene drives clear cell RCC, both in VHL syndrome and in most sporadic clear cell tumors (standard teaching). Papillary RCC is tied to other genes (such as MET), and oncocytoma is benign.")
   ]);
 
   Review.lo(G, 7, [
@@ -84,28 +84,28 @@
 
   Review.lo(G, 10, [
     Q("Most common malignancy of the GU tract?", "Bladder cancer", ["Renal cell carcinoma", "Testicular cancer", "Penile cancer"], "The lecture names bladder cancer the most common GU-tract malignancy. Prostate is the most common male cancer overall."),
-    Q("Which lecture cancer is 'most common male cancer' vs 'most common GU tract cancer'?", "Prostate = male; bladder = GU tract", ["Bladder = male; prostate = GU tract", "Kidney = male; testis = GU tract", "Testis = male; kidney = GU tract"], "Keep the two superlatives apart: prostate cancer is the most common male cancer diagnosis, bladder cancer the most common GU-tract malignancy.")
+    Q("Which lecture cancer is 'most common male cancer' vs 'most common GU tract cancer'?", "Prostate = male; bladder = GU tract", ["Bladder = male; prostate = GU tract", "Kidney = male; testis = GU tract", "Testis = male; kidney = GU tract"], "Prostate cancer is the most common cancer diagnosis in men, while bladder cancer is the most common malignancy of the urinary (GU) tract. The swap is the classic trap, so keep the two superlatives apart.")
   ]);
 
   Review.lo(G, 11, [
     Q("Most common bladder cancer histology in the US?", "Urothelial (transitional cell) carcinoma", ["Squamous cell carcinoma", "Adenocarcinoma", "Small cell carcinoma"], "Urothelial cancer dominates in the US and Europe. Squamous cell is more common where schistosomiasis is endemic."),
-    Q("Where are non-urothelial bladder cancers more common?", "Outside the US and Europe", ["Only in US children", "Only in Europe", "Nowhere; they don't exist"], "Squamous cell bladder cancer from chronic schistosomiasis is common in parts of Africa and the Middle East (standard teaching).")
+    Q("Where are non-urothelial bladder cancers more common?", "Outside the US and Europe", ["Only in US children", "Only in Europe", "Nowhere; they don't exist"], "Non-urothelial bladder cancers, especially squamous cell from chronic schistosomiasis, are much more common in parts of Africa and the Middle East (standard teaching). In the US and Europe nearly all bladder cancer is urothelial.")
   ]);
 
   Review.lo(G, 12, [
     Q("Bladder cancer age peak?", "50-70", ["15-40", "Under 10", "Over 90"], "Bladder cancer is mainly a disease of older adults. Ages 15-40 point to testicular cancer."),
-    Q("Bladder cancer sex ratio?", "About 3:1 male", ["About 3:1 female", "Equal", "About 1:10 male"], "Men get bladder cancer three times as often, largely from smoking and occupational exposure."),
-    Q("Why do women do worse with bladder cancer?", "Diagnosis is delayed (hematuria blamed on UTI)", ["Their tumors are always a different type", "They can't have cystoscopy", "They don't respond to surgery"], "Hematuria in women is often treated as a UTI first, so cancer is found later and more advanced."),
+    Q("Bladder cancer sex ratio?", "About 3:1 male", ["About 3:1 female", "Equal", "About 1:10 male"], "Men get bladder cancer about three times as often as women, largely from more smoking and occupational chemical exposure. Women get it less often but tend to be diagnosed later."),
+    Q("Why do women do worse with bladder cancer?", "Diagnosis is delayed (hematuria blamed on UTI)", ["Their tumors are always a different type", "They can't have cystoscopy", "They don't respond to surgery"], "Hematuria in women is often blamed on a UTI and treated with antibiotics first, so the cancer is found later and at a more advanced stage. Their tumors are not a different type, and cystoscopy and surgery work the same."),
     Q("Highest bladder cancer incidence by race?", "White patients", ["Black patients", "Asian patients", "Hispanic patients"], "White patients have the highest incidence. Black patients get it less often but present at more advanced stages."),
-    Q("Black patients with bladder cancer tend to?", "Present with more advanced disease", ["Have the highest incidence", "Never need surgery", "Have only benign tumors"], "Lower incidence but later stage at diagnosis is the lecture's point for Black patients.")
+    Q("Black patients with bladder cancer tend to?", "Present with more advanced disease", ["Have the highest incidence", "Never need surgery", "Have only benign tumors"], "Black patients have a lower incidence of bladder cancer but present with more advanced disease. The highest incidence is in white patients, so \"highest incidence\" is the tempting wrong answer.")
   ]);
 
   Review.lo(G, 13, [
     Q("Main risk factor for bladder cancer?", "Tobacco", ["Alcohol", "Coffee", "Obesity"], "Carcinogens from smoke are concentrated in urine and sit against the bladder lining. Smoking is the biggest single risk."),
-    Q("Occupational bladder cancer risks?", "Dye, textile, rubber and printing chemicals", ["Office work and computer screens", "Farming with organic crops", "Teaching and healthcare"], "Aromatic amines in these industries are excreted in urine and damage urothelium."),
-    Q("Which drug raises bladder cancer risk?", "Cyclophosphamide", ["Metformin", "Lisinopril", "Amoxicillin"], "Cyclophosphamide's metabolite acrolein irritates the bladder, causing hemorrhagic cystitis and raising cancer risk (standard teaching for acrolein)."),
+    Q("Occupational bladder cancer risks?", "Dye, textile, rubber and printing chemicals", ["Office work and computer screens", "Farming with organic crops", "Teaching and healthcare"], "Aromatic amines used in dye, textile, rubber and printing work are absorbed, excreted in urine and damage the bladder lining while urine sits there. Office work or healthcare don't carry that chemical exposure."),
+    Q("Which drug raises bladder cancer risk?", "Cyclophosphamide", ["Metformin", "Lisinopril", "Amoxicillin"], "Cyclophosphamide's metabolite acrolein irritates the bladder lining, causing hemorrhagic cystitis and raising bladder cancer risk (standard teaching for acrolein). Metformin, lisinopril and amoxicillin have no such effect."),
     Q("Infection that raises bladder cancer risk?", "Schistosomiasis", ["Mumps", "Hepatitis A", "Influenza"], "Chronic schistosome infection inflames the bladder and leads to squamous cell cancer. Mumps affects the testes."),
-    Q("Other bladder cancer risks besides tobacco and chemicals?", "Chronic bladder infection and analgesic abuse", ["Regular exercise and fruit intake", "Light alcohol use", "Vasectomy"], "Chronic irritation from infections or catheters and long-term analgesic overuse are on the lecture's list.")
+    Q("Other bladder cancer risks besides tobacco and chemicals?", "Chronic bladder infection and analgesic abuse", ["Regular exercise and fruit intake", "Light alcohol use", "Vasectomy"], "Chronic irritation from repeated bladder infections or catheters, and long-term analgesic overuse, are on the lecture's risk list besides tobacco and chemicals. Exercise and fruit are protective if anything, not risks.")
   ]);
 
   Review.lo(G, 14, [
@@ -123,19 +123,19 @@
     Q("What does TURBT do?", "Removes visible tumor for diagnosis and treatment", ["Removes the entire bladder and nodes", "Removes the prostate through the urethra", "Places a ureteral stent to drain the kidney"], "Transurethral resection gives tissue for type, grade and depth (muscle invasion), and removes the tumor. Cystectomy removes the bladder."),
     Q("Most important thing TURBT tells you?", "Whether the tumor invades the muscle layer", ["Whether PSA is high", "Whether the kidney is enlarged", "Whether AFP is elevated"], "Muscle invasion divides NMIBC from MIBC, which have very different treatments. The resection must include muscle to answer this."),
     Q("Role of CT urography in bladder cancer?", "Evaluates the upper tract for a second primary", ["Replaces cystoscopy", "Screens for testicular cancer", "Measures bladder pressure"], "Urothelium lines the renal pelvis and ureters too, so a second tumor can be present upstream. CT urography images the whole tract."),
-    Q("Which test is no longer used for upper-tract imaging?", "Intravenous pyelogram (IVP)", ["CT urography", "CT with and without contrast", "MRI urography"], "IVP has been replaced by CT urography, which is more accurate.")
+    Q("Which test is no longer used for upper-tract imaging?", "Intravenous pyelogram (IVP)", ["CT urography", "CT with and without contrast", "MRI urography"], "The intravenous pyelogram (IVP) has been replaced by CT urography, which shows the upper tract and the kidney itself more accurately. CT and MRI urography are the current options.")
   ]);
 
   Review.lo(G, 16, [
     Q("What separates NMIBC from MIBC?", "Invasion of the muscle layer (detrusor)", ["Tumor color on cystoscopy", "Patient age", "Presence of hematuria"], "Muscle invasion means the tumor can reach vessels and nodes. NMIBC is confined to the lining and lamina propria."),
     Q("After TURBT for NMIBC, what does every patient get?", "A single post-op intravesical chemo instillation", ["Radical cystectomy within a month", "Systemic cisplatin-based chemo", "Androgen deprivation therapy"], "One dose of chemo instilled into the bladder right after resection lowers recurrence. Cystectomy is only for high-risk cases."),
-    Q("After the single instillation, NMIBC care is?", "Risk-stratified further intravesical therapy or cystectomy, plus surveillance", ["Discharge with no further cystoscopy needed", "Systemic chemotherapy and radiation for everyone", "Nephrectomy to remove the upper tract"], "Higher-risk tumors get more intravesical treatment (or cystectomy); all need ongoing cystoscopy because recurrence is common."),
+    Q("After the single instillation, NMIBC care is?", "Risk-stratified further intravesical therapy or cystectomy, plus surveillance", ["Discharge with no further cystoscopy needed", "Systemic chemotherapy and radiation for everyone", "Nephrectomy to remove the upper tract"], "After TURBT and the single chemo instillation, higher-risk tumors get more intravesical therapy (or cystectomy), and everyone needs ongoing cystoscopy because recurrence is common. Discharging without follow-up misses recurrences, and systemic chemo is for muscle-invasive disease."),
     Q("Why is NMIBC surveillance lifelong?", "Recurrence is common", ["It always spreads to bone", "It always becomes Wilms", "Surveillance is not needed"], "Bladder cancers often recur elsewhere in the bladder lining. Regular cystoscopy catches them early.")
   ]);
 
   Review.lo(G, 17, [
     Q("Why does MIBC need extra work-up?", "It can spread to nodes and distant sites", ["It is always benign", "It never spreads", "It only affects the kidney"], "Once in muscle, cancer reaches lymphatics and blood vessels. Staging looks for that spread."),
-    Q("Additional imaging for MIBC?", "Chest imaging for lung mets, then bone scan or PET as needed", ["Scrotal ultrasound and testicular tumor markers", "Mammogram and pelvic ultrasound", "Echocardiogram and carotid Doppler"], "Lungs are a common distant site; bone scan or PET is added when symptoms or labs suggest bone or wider spread."),
+    Q("Additional imaging for MIBC?", "Chest imaging for lung mets, then bone scan or PET as needed", ["Scrotal ultrasound and testicular tumor markers", "Mammogram and pelvic ultrasound", "Echocardiogram and carotid Doppler"], "Muscle-invasive bladder cancer can spread to the lungs, so chest imaging is added, with a bone scan or PET when symptoms or labs suggest wider spread. Scrotal ultrasound and tumor markers are for testicular cancer."),
     Q("Treatment of MIBC?", "Neoadjuvant chemo then radical cystectomy", ["TURBT alone with yearly cystoscopy", "A single intravesical instillation", "Observation with urine cytology"], "Chemo first treats microscopic spread, then the bladder is removed. TURBT alone is not enough once muscle is invaded."),
     Q("Metastatic bladder cancer treatment?", "Chemotherapy and immunotherapy", ["Radical cystectomy alone", "Intravesical BCG alone", "Partial nephrectomy"], "Systemic disease needs systemic therapy. Local treatments don't reach metastases."),
     Q("TURBT shows tumor into the detrusor. Next?", "Staging imaging, then neoadjuvant chemo and cystectomy", ["One intravesical instillation and surveillance", "Repeat cytology in a year", "Nephrectomy"], "Detrusor invasion means MIBC, which needs staging and definitive therapy. The single instillation plan is for NMIBC.")
@@ -143,9 +143,9 @@
 
   Review.lo(G, 18, [
     Q("Most common penile cancer type?", "Squamous cell carcinoma", ["Adenocarcinoma", "Transitional cell carcinoma", "Melanoma"], "Penile skin is squamous epithelium, so most cancers are SCC. HPV drives many of them."),
-    Q("Where is penile cancer more common?", "Resource-limited countries", ["The United States", "Western Europe", "Japan and Korea"], "It's rare in the US and more common where HPV vaccination, circumcision and hygiene access are limited."),
+    Q("Where is penile cancer more common?", "Resource-limited countries", ["The United States", "Western Europe", "Japan and Korea"], "Penile cancer is rare in the US and more common in resource-limited countries, where HPV vaccination, circumcision and hygiene access are limited. Those risk factors explain the geographic gap."),
     Q("Usual age of penile cancer?", "Over 60", ["Under 20", "20-30", "Infancy"], "It mostly affects older men. Young men with a scrotal mass suggest testicular cancer instead."),
-    Q("Penile cancer by race/ethnicity?", "Similar in Black and white; higher in Hispanic men", ["Highest in white men; rare in others", "Highest in Asian men; rare in others", "Seen almost only in Black men"], "The lecture notes similar rates in Black and white men and a higher rate in Hispanic men.")
+    Q("Penile cancer by race/ethnicity?", "Similar in Black and white; higher in Hispanic men", ["Highest in white men; rare in others", "Highest in Asian men; rare in others", "Seen almost only in Black men"], "The lecture notes similar penile cancer rates in Black and white men and a higher rate in Hispanic men. It isn't concentrated in any single group the way the wrong choices suggest.")
   ]);
 
   Review.lo(G, 19, [
@@ -157,15 +157,15 @@
 
   Review.lo(G, 20, [
     Q("Penile lesion with signs of infection. First step?", "Treat the infection first", ["Biopsy immediately", "Total penectomy", "CT chest"], "Infection can mimic or hide cancer, so treat it first. Biopsy if it persists."),
-    Q("When to biopsy a penile lesion?", "No infection signs, or still present after 6 weeks", ["Only after 2 years", "Never; diagnose by sight", "Only if inguinal nodes are huge"], "A lesion without infection, or one that doesn't heal after treatment, needs tissue."),
-    Q("Penile biopsy types?", "Incisional (punch, shave) or excisional", ["Needle core through the urethra", "Bone marrow biopsy", "Testicular biopsy"], "Small lesions can be excised entirely; larger ones get a punch or shave sample."),
+    Q("When to biopsy a penile lesion?", "No infection signs, or still present after 6 weeks", ["Only after 2 years", "Never; diagnose by sight", "Only if inguinal nodes are huge"], "Biopsy a penile lesion that shows no signs of infection, or one that is still there after about 6 weeks of treatment, because persistence suggests cancer. Waiting years or diagnosing by sight delays the diagnosis."),
+    Q("Penile biopsy types?", "Incisional (punch, shave) or excisional", ["Needle core through the urethra", "Bone marrow biopsy", "Testicular biopsy"], "Penile lesions are sampled by incisional biopsy (punch or shave) for larger lesions or excisional biopsy for small ones. A needle through the urethra or a marrow biopsy doesn't sample the lesion."),
     Q("Penile cancer with palpable inguinal nodes. Next?", "Fine-needle aspiration of the nodes", ["CT only", "No evaluation", "Testicular ultrasound"], "Palpable nodes can be sampled directly to confirm spread. CT is for men without palpable nodes."),
-    Q("Penile cancer without palpable nodes. Node evaluation?", "CT", ["FNA of normal skin", "Bone scan", "Nothing ever"], "CT can find enlarged nodes you can't feel.")
+    Q("Penile cancer without palpable nodes. Node evaluation?", "CT", ["FNA of normal skin", "Bone scan", "Nothing ever"], "When the groin nodes aren't palpable, CT can find enlarged nodes you can't feel. A bone scan looks for distant spread, not nodes, and doing nothing risks missing node disease.")
   ]);
 
   Review.lo(G, 21, [
     Q("Small, low-risk penile cancer. Management?", "Organ-preserving: excision, laser, local radiation, partial penectomy", ["Total penectomy in every case regardless of size", "Systemic chemotherapy only, no local treatment", "Observation only with a recheck in a year"], "Small low-risk tumors can be removed while saving the penis. Total penectomy is for larger tumors."),
-    Q("Larger, higher-risk penile cancer. Management?", "Total penectomy", ["Laser ablation only", "Topical cream", "Observation"], "Bigger tumors with higher recurrence risk need complete removal."),
-    Q("Invasive penile cancer with positive nodes. Add?", "Chemotherapy and/or radiation", ["Intravesical BCG", "Androgen deprivation", "Nothing more"], "Node-positive disease needs systemic or regional therapy on top of surgery.")
+    Q("Larger, higher-risk penile cancer. Management?", "Total penectomy", ["Laser ablation only", "Topical cream", "Observation"], "Larger, higher-risk penile cancers need complete removal by total penectomy to control the tumor. Laser ablation and topical cream are only for small, superficial lesions."),
+    Q("Invasive penile cancer with positive nodes. Add?", "Chemotherapy and/or radiation", ["Intravesical BCG", "Androgen deprivation", "Nothing more"], "Node-positive penile cancer has spread beyond the penis, so chemotherapy and/or radiation are added to surgery. BCG treats bladder cancer, and androgen deprivation treats prostate cancer.")
   ]);
 })();
