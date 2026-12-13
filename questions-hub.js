@@ -8,10 +8,21 @@
 (function () {
   "use strict";
   var reg = window.GU_QUESTIONS;
-  var view = document.getElementById("questions-view");
-  var content = document.getElementById("questions-content");
+  var hubView = document.getElementById("questions-view"), hubContent = document.getElementById("questions-content");
+  var roundsView = document.getElementById("rounds-view"), roundsContent = document.getElementById("rounds-content");
+  var view = hubView, content = hubContent, mode = "hub";
   var navBtn = document.getElementById("nav-questions");
   if (!reg || !view || !content || !navBtn) return;
+  /* Question types (Anna, 2026-12-13): rounds are mixed; the lecture page also lets her drill one type. */
+  var TYPES = [
+    { id: "case", name: "Patient cases", kinds: ["Case"], blurb: "Read the story, name the diagnosis" },
+    { id: "tx", name: "Treatment & meds", kinds: ["Treatment"], blurb: "What to give or do" },
+    { id: "wu", name: "Work-up", kinds: ["Workup"], blurb: "What to order and what it shows" },
+    { id: "lhf", name: "Low-hanging fruit", kinds: ["Fact", "Epi"], blurb: "Small facts, numbers, epidemiology" },
+    { id: "why", name: "Why it happens", kinds: ["Mechanism"], blurb: "Mechanism and cause → effect" },
+    { id: "math", name: "Do the math", kinds: ["Math"], blurb: "ABGs, compensation, anion gap" }
+  ];
+  var KIND_LABEL = { Case: "Patient case", Treatment: "Treatment & meds", Workup: "Work-up", Fact: "Low-hanging fruit", Epi: "Epidemiology", Mechanism: "Why it happens", Math: "Do the math" };
 
   var KEY = "gu:questions:progress";
   var ROUND = 20;
@@ -25,6 +36,7 @@
   function el(id) { return document.getElementById(id); }
   function on(id, fn) { var x = el(id); if (x) x.addEventListener("click", fn); }
   function top() { window.scrollTo({ top: Math.max(0, view.offsetTop - 20), behavior: "smooth" }); }
+  function goHome() { if (mode === "rounds") renderRoundsHome(); else renderHome(currentTab); }
   function plural(n, one, many) { return n + " " + (n === 1 ? one : (many || one + "s")); }
 
   /* ---------- Index the data once ---------- */
@@ -49,6 +61,36 @@
       L.questions.push(q); allQuestions.push(q);
     });
   });
+  /* Rounds: each batch is one round; a batch over 30 questions is cut into rounds of 25. */
+  lectures.forEach(function (L) { L.rounds = []; });
+  reg.batches.forEach(function (b) {
+    var L = byLec[b.lecture]; if (!L) return;
+    var qs = b.list, size = qs.length > 30 ? 25 : qs.length;
+    for (var i = 0; i < qs.length; i += size) {
+      var r = { n: L.rounds.length + 1, qs: qs.slice(i, i + size) };
+      r.key = L.id + "|r" + r.n; r.L = L; L.rounds.push(r);
+    }
+  });
+  function kindsOf(list) {
+    var seen = {}; list.forEach(function (q) { if (q.kind) seen[q.kind] = (seen[q.kind] || 0) + 1; });
+    return Object.keys(seen).map(function (k) { return (KIND_LABEL[k] || k) + " " + seen[k]; }).join(" · ");
+  }
+  function roundsHTML(L, p) {
+    if (!L.rounds.length) return "";
+    var best = p.rounds || {};
+    return '<h4 class="qh-group">Rounds</h4><p class="qh-key">Each round is a fresh set of questions on this lecture\'s LOs: patient cases, treatment, work-up, small facts and epidemiology. A miss shows why, comes back at the end, and pulls in a related question on the same point.</p>' +
+      '<div class="ss-lec-grid qh-rounds">' + L.rounds.map(function (r) {
+        var b = best[r.key];
+        return '<button type="button" class="tr-lcard" data-round="' + r.n + '"><strong>Round ' + r.n + '</strong><small>' + plural(r.qs.length, "question") + (kindsOf(r.qs) ? ' · ' + esc(kindsOf(r.qs)) : "") + '</small>' +
+          '<span class="tr-lrow"><em>Answered</em>' + mini(answered(r.qs, p), r.qs.length, "q") + '<b>' + answered(r.qs, p) + '/' + r.qs.length + '</b></span>' +
+          '<span class="tr-lrow"><em>Best</em><b>' + (b != null ? b + '%' : "not done yet") + '</b></span></button>';
+      }).join("") + '</div>';
+  }
+  function bindRounds(L) {
+    content.querySelectorAll("[data-round]").forEach(function (b) {
+      b.addEventListener("click", function () { var r = L.rounds[+b.dataset.round - 1]; startQuiz(r.qs, (L.short || L.title) + " · Round " + r.n, L, null, false, r); });
+    });
+  }
   function lecSubs(L) { var out = []; L.objectives.forEach(function (o) { out = out.concat(o.subs); }); return out; }
   function objQs(o) { var out = []; o.subs.forEach(function (u) { u.qs.forEach(function (q) { if (out.indexOf(q) < 0) out.push(q); }); }); return out; }
   function answered(list, p) { return list.filter(function (q) { return p.q[q.id]; }).length; }
@@ -88,7 +130,21 @@
   }
 
   /* ---------- Open / close ---------- */
+  function show(m) {
+    mode = m; view = m === "rounds" ? roundsView : hubView; content = m === "rounds" ? roundsContent : hubContent;
+    if (window.PasemHideAll) window.PasemHideAll();
+    document.querySelectorAll(".walkthrough-view").forEach(function (s) { s.hidden = true; });
+    view.hidden = false;
+  }
+  function openRounds() {
+    if (!roundsView) return open();
+    show("rounds");
+    if (window.PasemSetNav) window.PasemSetNav("questions");
+    renderRoundsHome();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
   function open() {
+    mode = "hub"; view = hubView; content = hubContent;
     if (window.PasemHideAll) window.PasemHideAll();
     document.querySelectorAll(".walkthrough-view").forEach(function (s) { s.hidden = true; });
     view.hidden = false;
@@ -99,7 +155,7 @@
   var currentTab = "practice";
 
   function crumbs(L, o, last) {
-    var parts = ['<button type="button" data-crumb="home">Questions</button>'];
+    var parts = ['<button type="button" data-crumb="home">' + (mode === "rounds" ? "Question rounds" : "Questions") + '</button>'];
     if (L) parts.push('<button type="button" data-crumb="lec" data-l="' + esc(L.id) + '">' + esc(L.short || L.title) + '</button>');
     if (o) parts.push('<span>LO ' + o.n + '</span>');
     if (last) parts.push('<span>' + esc(last) + '</span>');
@@ -109,7 +165,7 @@
     content.querySelectorAll("[data-crumb]").forEach(function (b) {
       b.addEventListener("click", function () {
         session = null;
-        if (b.dataset.crumb === "home") renderHome(currentTab); else renderLecture(byLec[b.dataset.l]);
+        if (b.dataset.crumb === "home") goHome(); else if (mode === "rounds") renderRoundsLecture(byLec[b.dataset.l]); else renderLecture(byLec[b.dataset.l]);
         top();
       });
     });
@@ -148,7 +204,7 @@
       '<div class="ss-lec-grid">' + lectures.map(function (L) {
         var subs = lecSubs(L), qs = L.questions;
         return '<button type="button" class="tr-lcard" data-lec="' + esc(L.id) + '"><strong>' + esc(L.title) + '</strong><small>' + esc(L.by || "") + ' · ' + plural(L.objectives.length, "objective") + ' · ' + plural(subs.length, "sub-objective") + '</small>' +
-          '<span class="tr-lrow"><em>Questions</em><b>' + qs.length + '</b></span>' +
+          '<span class="tr-lrow"><em>Questions</em><b>' + qs.length + (L.rounds.length ? ' in ' + plural(L.rounds.length, "round") : "") + '</b></span>' +
           '<span class="tr-lrow"><em>Answered</em>' + mini(answered(qs, p), qs.length, "q") + '<b>' + answered(qs, p) + '/' + qs.length + '</b></span>' +
           '<span class="tr-lrow"><em>Covered</em>' + mini(covered(subs), subs.length) + '<b>' + covered(subs) + '/' + subs.length + '</b></span></button>';
       }).join("") + '</div>';
@@ -232,7 +288,8 @@
     content.innerHTML = crumbs(L) +
       '<div class="mode-intro"><p class="eyebrow">Questions · ' + esc(L.by || "") + '</p><h3>' + esc(L.title) + '</h3>' +
       '<p>' + plural(L.objectives.length, "objective") + ', ' + plural(subs.length, "sub-objective") + ', ' + plural(qs.length, "question") + ' (' + answered(qs, p) + ' answered, ' + covered(subs) + ' of ' + subs.length + ' sub-objectives have at least one question).</p></div>' +
-      (qs.length ? '<div class="tr-actions">' +
+      roundsHTML(L, p) +
+      (qs.length ? '<h4 class="qh-group">Mix it up</h4><div class="tr-actions">' +
         '<button type="button" class="primary-action" id="qh-lec-go">▶ ' + Math.min(ROUND, qs.length) + ' questions, unanswered first</button>' +
         '<button type="button" class="secondary-action" id="qh-lec-all">All ' + qs.length + ', shuffled</button>' +
         (miss.length ? '<button type="button" class="secondary-action" id="qh-lec-miss">My misses (' + miss.length + ')</button>' : "") + '</div>'
@@ -242,22 +299,93 @@
         return objQs(o).length ? m.replace("<summary>", '<summary><button type="button" class="qh-go qh-obj-go" data-lec="' + esc(L.id) + '" data-obj="' + o.id + '">Practice LO ' + n + '</button>') : m;
       }) + '</div>';
     bindCrumbs();
+    bindRounds(L);
     on("qh-lec-go", function () { startMixed(qs, L.short || L.title, L); });
     on("qh-lec-all", function () { startQuiz(qs, (L.short || L.title) + " · all", L); });
     on("qh-lec-miss", function () { startQuiz(misses(qs, load()), (L.short || L.title) + " · misses", L); });
     bindCoverage(el("qh-tab"), function () { renderLecture(L); });
   }
 
+  /* ---------- Question rounds section (Anna, 2026-12-13): its own page, by lecture ---------- */
+  function typeQs(list, t) { return list.filter(function (q) { return t.kinds.indexOf(q.kind) >= 0; }); }
+  /* Weak spots: questions she missed, then unanswered questions that test the same sub-objectives,
+     then questions she has only gotten right once after a miss. Aims at what she gets wrong. */
+  function weakPool(list, p) {
+    var miss = misses(list, p), subsHit = {}, out = [];
+    list.forEach(function (q) { var r = p.q[q.id]; if (r && (!r.right || !r.first)) q.tags.forEach(function (u) { subsHit[u.full] = 1; }); });
+    var siblings = list.filter(function (q) { return !p.q[q.id] && q.tags.some(function (u) { return subsHit[u.full]; }); });
+    var shaky = list.filter(function (q) { var r = p.q[q.id]; return r && r.right && !r.first; });
+    [shuffle(miss), shuffle(siblings), shuffle(shaky)].forEach(function (g) { g.forEach(function (q) { if (out.indexOf(q) < 0) out.push(q); }); });
+    return out;
+  }
+  function roundLecs() { return lectures.filter(function (L) { return L.rounds.length; }); }
+  function roundsAll() { var out = []; roundLecs().forEach(function (L) { out = out.concat(L.questions); }); return out; }
+  function renderRoundsHome() {
+    session = null;
+    var p = load(), lecs = roundLecs(), all = roundsAll(), weak = weakPool(all, p), nR = 0;
+    lecs.forEach(function (L) { nR += L.rounds.length; });
+    content.innerHTML = crumbs() +
+      '<div class="mode-intro"><p class="eyebrow">GU / Nephrology</p><h3>Question rounds</h3>' +
+      '<p>Every lecture in rounds of about 25 questions on its LOs: patient cases, treatment and meds, work-up, low-hanging fruit and why it happens. Each round is new questions. Get one wrong and you see why, it comes back at the end, and a related question on the same point is added to the round. Weak spots pulls together everything you have missed plus new questions on the same points.</p></div>' +
+      '<div class="qh-stats"><div><b>' + all.length + '</b><span>questions</span></div><div><b>' + nR + '</b><span>rounds</span></div><div><b>' + answered(all, p) + '</b><span>answered</span></div></div>' +
+      (all.length ? '<h4 class="qh-group">Mixed review</h4><div class="tr-actions">' +
+        '<button type="button" class="primary-action" id="rd-mix">▶ Mixed review: 25 from every lecture</button>' +
+        (weak.length ? '<button type="button" class="secondary-action" id="rd-weak">Weak spots (' + Math.min(25, weak.length) + ')</button>' : "") + '</div>' +
+        '<div class="tr-actions">' + TYPES.map(function (t) { var n = typeQs(all, t).length; return n ? '<button type="button" class="secondary-action" data-type-all="' + t.id + '">' + esc(t.name) + ' · all lectures (' + n + ')</button>' : ""; }).join("") + '</div>' : "") +
+      '<h4 class="qh-group">By lecture</h4><div class="ss-lec-grid">' + lecs.map(function (L) {
+        var qs = L.questions, done = L.rounds.filter(function (r) { return (p.rounds || {})[r.key] != null; }).length;
+        return '<button type="button" class="tr-lcard" data-rlec="' + esc(L.id) + '"><strong>' + esc(L.title) + '</strong><small>' + esc(L.by || "") + ' · ' + plural(L.rounds.length, "round") + ' · ' + qs.length + ' questions</small>' +
+          '<span class="tr-lrow"><em>Rounds done</em>' + mini(done, L.rounds.length) + '<b>' + done + '/' + L.rounds.length + '</b></span>' +
+          '<span class="tr-lrow"><em>Answered</em>' + mini(answered(qs, p), qs.length, "q") + '<b>' + answered(qs, p) + '/' + qs.length + '</b></span>' +
+          '<span class="tr-lrow"><em>Right</em><b>' + rightN(qs, p) + ' of ' + answered(qs, p) + '</b></span></button>';
+      }).join("") + '</div>' +
+      '<p class="qh-key">Coming next: the lectures without rounds yet get them one by one.</p>';
+    bindCrumbs();
+    on("rd-mix", function () { startMixed(all, "Mixed review", null, null, 25); });
+    on("rd-weak", function () { startQuiz(weakPool(roundsAll(), load()).slice(0, 25), "Weak spots", null, null, true); });
+    content.querySelectorAll("[data-type-all]").forEach(function (b) { b.addEventListener("click", function () {
+      var t = TYPES.filter(function (x) { return x.id === b.dataset.typeAll; })[0];
+      startMixed(typeQs(roundsAll(), t), t.name + " · all lectures", null, null, 25);
+    }); });
+    content.querySelectorAll("[data-rlec]").forEach(function (b) { b.addEventListener("click", function () { renderRoundsLecture(byLec[b.dataset.rlec]); top(); }); });
+  }
+  function renderRoundsLecture(L) {
+    session = null;
+    var p = load(), qs = L.questions, miss = misses(qs, p), weak = weakPool(qs, p), name = L.short || L.title;
+    content.innerHTML = crumbs(L) +
+      '<div class="mode-intro"><p class="eyebrow">Question rounds · ' + esc(L.by || "") + '</p><h3>' + esc(L.title) + '</h3>' +
+      '<p>' + plural(L.rounds.length, "round") + ', ' + qs.length + ' questions on this lecture\'s LOs (' + answered(qs, p) + ' answered, ' + rightN(qs, p) + ' right on the last try).</p></div>' +
+      roundsHTML(L, p) +
+      '<h4 class="qh-group">One type at a time</h4><div class="ss-lec-grid qh-rounds">' + TYPES.map(function (t) {
+        var list = typeQs(qs, t); if (!list.length) return "";
+        return '<button type="button" class="tr-lcard" data-type="' + t.id + '"><strong>' + esc(t.name) + '</strong><small>' + esc(t.blurb) + ' · ' + list.length + ' questions</small>' +
+          '<span class="tr-lrow"><em>Answered</em>' + mini(answered(list, p), list.length, "q") + '<b>' + answered(list, p) + '/' + list.length + '</b></span></button>';
+      }).join("") + '</div>' +
+      '<h4 class="qh-group">Review</h4><div class="tr-actions">' +
+      '<button type="button" class="primary-action" id="rd-lmix">▶ Mixed: 25 from this lecture, new first</button>' +
+      (weak.length ? '<button type="button" class="secondary-action" id="rd-lweak">Weak spots (' + Math.min(25, weak.length) + ')</button>' : "") +
+      (miss.length ? '<button type="button" class="secondary-action" id="rd-lmiss">My misses (' + miss.length + ')</button>' : "") + '</div>';
+    bindCrumbs();
+    bindRounds(L);
+    content.querySelectorAll("[data-type]").forEach(function (b) { b.addEventListener("click", function () {
+      var t = TYPES.filter(function (x) { return x.id === b.dataset.type; })[0];
+      startMixed(typeQs(qs, t), name + " · " + t.name, L, null, 25);
+    }); });
+    on("rd-lmix", function () { startMixed(qs, name + " · mixed", L, null, 25); });
+    on("rd-lweak", function () { startQuiz(weakPool(qs, load()).slice(0, 25), name + " · weak spots", L, null, true); });
+    on("rd-lmiss", function () { startQuiz(misses(qs, load()), name + " · misses", L); });
+  }
+
   /* ---------- Quiz ---------- */
-  function startMixed(list, label, L, o) {
+  function startMixed(list, label, L, o, size) {
     var p = load(), fresh = shuffle(list.filter(function (q) { return !p.q[q.id]; })),
       wrong = shuffle(misses(list, p)), rest = shuffle(list.filter(function (q) { return p.q[q.id] && p.q[q.id].right; }));
-    startQuiz(fresh.concat(wrong, rest).slice(0, ROUND), label, L, o, true);
+    startQuiz(fresh.concat(wrong, rest).slice(0, size || ROUND), label, L, o, true);
   }
-  function startQuiz(list, label, L, o, keepOrder) {
+  function startQuiz(list, label, L, o, keepOrder, round) {
     if (!list.length) return;
     var qs = keepOrder ? list.slice() : shuffle(list);
-    session = { label: label, L: L, o: o, queue: qs, pos: 0, total: qs.length, right: 0, missed: {} };
+    session = { label: label, L: L, o: o, queue: qs, pos: 0, total: qs.length, right: 0, missed: {}, round: round || null };
     renderQ();
   }
   function tagLine(q) {
@@ -280,7 +408,7 @@
     content.innerHTML = crumbs(session.L, session.o, session.label) +
       '<div class="tr-session-head"><span>' + esc(session.label) + '</span><span>' + (session.pos + 1) + ' of ' + session.queue.length + '</span></div>' +
       '<div class="progress-track tr-session-bar"><span style="width:' + pct(session.pos, session.queue.length) + '%"></span></div>' +
-      '<article class="question-card immersive-card"><p class="tr-qfrom">' + esc(q.lec.short || q.lec.title) + ' · LO ' + q.tags.map(function (u) { return u.obj.n + '.' + u.n; }).join(", ") + '</p>' +
+      '<article class="question-card immersive-card"><p class="tr-qfrom">' + esc(q.lec.short || q.lec.title) + ' · LO ' + q.tags.map(function (u) { return u.obj.n + '.' + u.n; }).join(", ") + (q.kind ? ' · <b>' + esc(KIND_LABEL[q.kind] || q.kind) + '</b>' : "") + '</p>' +
       '<h3>' + esc(q.prompt) + '</h3><div class="choices">' + shuffle([q.answer].concat(q.wrong)).map(function (c, i) {
         return '<button type="button" class="choice" data-c="' + esc(c) + '"><span>' + "ABCD"[i] + '</span>' + esc(c) + '</button>';
       }).join("") + '</div><div id="qh-why"></div></article>';
@@ -288,15 +416,22 @@
     content.querySelectorAll(".choice").forEach(function (b) {
       b.addEventListener("click", function () {
         if (content.querySelector(".choice.correct")) return;
-        var ok = b.dataset.c === q.answer, p = load(), r = p.q[q.id] || { tries: 0 };
+        var ok = b.dataset.c === q.answer, p = load(), r = p.q[q.id] || { tries: 0 }, sib = null;
         if (!r.tries) r.first = ok;
         r.tries += 1; r.right = ok; p.q[q.id] = r; save(p);
         content.querySelectorAll(".choice").forEach(function (x) { x.disabled = true; x.classList.add(x.dataset.c === q.answer ? "correct" : "dimmed"); });
         if (!ok) { b.classList.remove("dimmed"); b.classList.add("wrong"); }
-        if (!ok && !session.missed[q.id]) { session.missed[q.id] = 1; session.queue.push(q); }
+        if (!ok && !session.missed[q.id]) {
+          session.missed[q.id] = 1; session.queue.push(q);
+          var subsQ = q.tags.map(function (u) { return u.full; });
+          sib = shuffle((q.lec.questions || []).filter(function (x) {
+            return x !== q && !p.q[x.id] && session.queue.indexOf(x) < 0 && x.tags.some(function (u) { return subsQ.indexOf(u.full) >= 0; });
+          }))[0];
+          if (sib && mode === "rounds") { session.queue.splice(Math.min(session.pos + 3, session.queue.length - 1), 0, sib); session.added = (session.added || 0) + 1; }
+        }
         else if (ok && !session.missed[q.id]) session.right += 1;
-        el("qh-why").innerHTML = '<div class="tr-why ' + (ok ? "ok" : "bad") + '"><b>' + (ok ? "Right." : "Not quite: it's " + esc(q.answer) + ".") + '</b> ' + esc(q.why) +
-          (ok ? "" : '<small>This one comes back at the end.</small>') + '</div>' +
+        el("qh-why").innerHTML = '<div class="tr-why ' + (ok ? "ok" : "bad") + '"><b>' + (ok ? "Right." : "Not quite. You picked " + esc(b.dataset.c) + "; the answer is " + esc(q.answer) + ".") + '</b> ' + esc(q.why) +
+          (ok ? "" : '<small>This one comes back at the end' + (mode === "rounds" && sib ? ', and a related question on the same point is coming up soon' : "") + '.</small>') + '</div>' +
           '<details class="qh-tested"' + (ok ? "" : " open") + '><summary>What this tests</summary>' + tagLine(q) + (ok ? "" : slideButtons(q)) + '</details>' +
           '<div class="tr-actions center"><button type="button" class="primary-action" id="qh-next">Next →</button></div>';
         var refs = [];
@@ -313,6 +448,9 @@
   function renderEnd() {
     var p = load(), uniq = session.queue.filter(function (q, i, a) { return a.indexOf(q) === i; });
     var missedQs = uniq.filter(function (q) { return session.missed[q.id]; }), subs = [];
+    session.total = uniq.length;
+    var R = session.round, nextR = R ? R.L.rounds[R.n] : null;
+    if (R) { p.rounds = p.rounds || {}; var sc = pct(session.right, session.total); if (p.rounds[R.key] == null || sc > p.rounds[R.key]) p.rounds[R.key] = sc; save(p); }
     missedQs.forEach(function (q) { q.tags.forEach(function (u) { if (subs.indexOf(u) < 0) subs.push(u); }); });
     content.innerHTML = crumbs(session.L, session.o, "Done") +
       '<section class="mode-intro"><p class="eyebrow">' + esc(session.label) + '</p><h3>' + session.right + ' of ' + session.total + ' right the first time (' + pct(session.right, session.total) + '%)</h3>' +
@@ -322,20 +460,36 @@
       }).join("") + '</ul>' : "") +
       '<div class="tr-actions center">' +
       (missedQs.length ? '<button type="button" class="primary-action" id="qh-redo">Redo these ' + missedQs.length + ' misses</button>' : "") +
-      '<button type="button" class="' + (missedQs.length ? "secondary" : "primary") + '-action" id="qh-again">Another round</button>' +
-      '<button type="button" class="secondary-action" id="qh-back">' + (session.L ? "Back to " + esc(session.L.short || session.L.title) : "Back to Questions") + '</button></div>';
+      (nextR ? '<button type="button" class="' + (missedQs.length ? "secondary" : "primary") + '-action" id="qh-next-round">Round ' + nextR.n + ' →</button>' : "") +
+      (R ? '<button type="button" class="secondary-action" id="qh-same-round">Redo Round ' + R.n + '</button>'
+        : '<button type="button" class="' + (missedQs.length ? "secondary" : "primary") + '-action" id="qh-again">Another round</button>') +
+      (mode === "rounds" ? '<button type="button" class="secondary-action" id="qh-weak-end">Weak spots</button>' : "") +
+      '<button type="button" class="secondary-action" id="qh-back">' + (session.L ? "Back to " + esc(session.L.short || session.L.title) : mode === "rounds" ? "Back to Question rounds" : "Back to Questions") + '</button></div>';
     bindCrumbs();
     var s = session;
     on("qh-redo", function () { startQuiz(missedQs, s.label + " · misses", s.L, s.o); });
+    on("qh-weak-end", function () { var pool = s.L ? s.L.questions : roundsAll(); var w = weakPool(pool, load()).slice(0, 25); if (w.length) startQuiz(w, (s.L ? (s.L.short || s.L.title) + " · " : "") + "Weak spots", s.L, null, true); });
+    on("qh-next-round", function () { startQuiz(nextR.qs, (s.L.short || s.L.title) + " · Round " + nextR.n, s.L, null, false, nextR); });
+    on("qh-same-round", function () { startQuiz(R.qs, s.label, s.L, null, false, R); });
     on("qh-again", function () {
       var pool = s.o ? objQs(s.o) : s.L ? s.L.questions : allQuestions;
       if (s.o && s.label.indexOf(".") > 0) { var u = subIndex[(s.L || {}).id + "|" + s.o.id + "-" + s.label.split(".")[1]]; if (u) pool = u.qs; }
       startMixed(pool, s.label, s.L, s.o);
     });
-    on("qh-back", function () { if (s.L) renderLecture(s.L); else renderHome(currentTab); top(); });
+    on("qh-back", function () { if (mode === "rounds") { if (s.L) renderRoundsLecture(s.L); else renderRoundsHome(); } else if (s.L) renderLecture(s.L); else renderHome(currentTab); top(); });
     top();
   }
 
   navBtn.addEventListener("click", open);
   window.PasemOpenQuestions = open;
+  window.GUOpenRounds = openRounds;
+  var launch = document.getElementById("gu-rounds-launch");
+  if (launch) {
+    launch.addEventListener("click", openRounds);
+    var st = document.getElementById("gu-rounds-status"), nR = 0;
+    lectures.forEach(function (L) { nR += L.rounds.length; });
+    var back = document.getElementById("rounds-back");
+    if (back) back.addEventListener("click", function () { session = null; roundsView.hidden = true; var nav = document.getElementById("nav-lectures"); if (nav) nav.click(); });
+    if (st) st.textContent = allQuestions.length + " questions in " + nR + " rounds";
+  }
 })();

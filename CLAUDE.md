@@ -101,6 +101,13 @@ Built with Learn/Test/Apply/Recall: GU Anatomy & Physiology (10 objective blocks
 - Anna goes one lecture at a time in schedule order, 100 questions each. Built: GU Anatomy & Physiology `b1` (100 questions, every one of its 78 subs covered).
 - Run `node scripts/validate-questions.cjs` after editing (files loaded in order, ids in order, slide refs in range, tags exist, 3 distinct wrong answers, no repeated prompt in a lecture).
 
+## Question rounds
+
+- Anna (2026-12-13, before the exam): multiple rounds of fresh LO-based questions for every lecture, in their own section, separated by lecture, with patient cases, treatment & meds, work-up, low-hanging fruit (facts, epidemiology) all together, plus a mixed review, and more questions on what she gets wrong. Launch `#gu-rounds-launch` (FIRST box in the `data-course-tools="gu-nephrology"` row), view `#rounds-view`; `window.GUOpenRounds()`.
+- Same engine and data as the Questions hub (`questions-hub.js`, a second "rounds" mode): every batch is a Round (batch ids `r1`, `r2`... of ~25; a batch over 30 is cut into rounds of 25), files `data/questions-<lecture id>-rounds.js`. `Q(subs, prompt, answer, wrong, why, kind)`; kinds Case, Treatment, Workup, Fact, Epi, Mechanism, Math (labels in `KIND_LABEL`, drill-by-type groups in `TYPES`). Lecture page: Rounds (best % in `p.rounds`), One type at a time, Mixed, Weak spots (misses, then unanswered questions on the same sub-objectives, then right-after-a-miss), My misses. A miss in rounds mode also inserts an unanswered question on the same sub-objective 3 spots later.
+- Whys are real explanations (2-3 sentences: why right, why the tempting wrong one is wrong). No doses or statistics unless the LO asks. Order Anna asked for: Men's Health, Procedures, Malignancy, Emergencies, Stones, GU Infections, Glomerular, Acid-Base (math/ABG only, kind Math), then AKI, CKD, Sodium, Electrolytes, Urology, H&P, A&P.
+- Built: Men's Health (4 rounds, 100).
+
 ## Study plan
 
 - Anna (2026-12-06, burnt out): a followable, timed plan for the GU block, Mon 12/7 to the exam Fri 12/18. Header button `#nav-plan` ("Study plan", "Plan" on phones) opens `#plan-view`; while the plan runs (and the night before) the site opens on it; a "Today's plan" card (`#plan-today`) sits at the top of the course page.

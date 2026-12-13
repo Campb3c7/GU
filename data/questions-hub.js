@@ -11,7 +11,11 @@
    QUESTIONS (one or more batch files per lecture, data/questions-<lecture id>-<batch>.js):
      QuestionsHub.add("<lecture id>", "<batch id>", [Q...])
      Q(["o1-2", "o3-1"], prompt, answer, [3 wrong], why)   tagged with 1+ sub-objective ids of that lecture
-                                                         (short form; the lecture prefix is added). why = ONE sentence.
+                                                         (short form; the lecture prefix is added). why = 1-4 sentences.
+     Q(..., why, kind)    optional kind chip: "Case" (name the diagnosis), "Treatment", "Workup", "Fact", "Epi",
+                          "Mechanism", "Math".
+   ROUNDS (Anna, 2026-12-13): every batch is a "Round" on the lecture page (batch ids r1, r2, ... of ~25 mixed
+   questions: cases, treatment, workup, facts, epidemiology). A batch over 30 questions is split into rounds of 25.
    Ids: objectives "o<n>", sub-objectives "o<n>-<m>", questions "<lecture>|<batch>|<index>". All are progress keys:
    only APPEND sub-objectives and questions; never renumber. New asks get a new batch id. */
 (function () {
@@ -20,7 +24,7 @@
   window.QuestionsHub = {
     O: function (n, text, subs, group) { return { n: n, text: text, subs: subs || [], group: group || "" }; },
     U: function (n, text, slides) { return { n: n, text: text, slides: slides || "" }; },
-    Q: function (subs, prompt, answer, wrong, why) { return { subs: subs, prompt: prompt, answer: answer, wrong: wrong, why: why }; },
+    Q: function (subs, prompt, answer, wrong, why, kind) { return { subs: subs, prompt: prompt, answer: answer, wrong: wrong, why: why, kind: kind || "" }; },
     lecture: function (l) { reg.lectures.push(l); },
     add: function (lecture, batch, list) { reg.batches.push({ lecture: lecture, batch: batch, list: list }); }
   };
