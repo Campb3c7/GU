@@ -1,0 +1,151 @@
+/* Exam review · Acid-Base (Lark) · LOs 1-6. */
+(function () {
+  "use strict";
+  var Q = Review.Q, A = "acid-base";
+
+  Review.lo(A, 1, [
+    Q("Normal arterial pH range?", "7.35-7.45", ["7.25-7.35", "7.45-7.55", "7.30-7.50"], "7.40 is the midpoint."),
+    Q("Henderson-Hasselbalch ties pH to which ratio?", "Bicarbonate to dissolved CO2, about 20:1", ["CO2 to bicarbonate, about 20:1", "Chloride to sodium, about 1:1", "Potassium to hydrogen, about 10:1"], "Keep the 20:1 ratio and pH stays normal."),
+    Q("Where does the body's daily acid load come from?", "Normal metabolism of food and cells", ["Drinking acidic beverages only", "The kidneys making acid", "The lungs absorbing acid"], "Bicarbonate reserve buffers it."),
+    Q("What enzyme speeds CO2 + H2O ⇌ H2CO3?", "Carbonic anhydrase", ["Alcohol dehydrogenase", "Pyruvate dehydrogenase", "Na-K ATPase"], "The reaction runs both ways."),
+    Q("Write the carbonic acid equation.", "CO2 + H2O ⇌ H2CO3 ⇌ H+ + HCO3-", ["CO2 + H+ ⇌ HCO3- + H2O2", "HCO3- + Cl- ⇌ CO2 + HCl", "H2O + Na ⇌ NaOH + H+"], "Adding CO2 pushes it right, making H+."),
+    Q("Which pH defense works fastest?", "Chemical buffers, in seconds", ["Lungs, in seconds", "Kidneys, in minutes", "Liver, in seconds"], "Buffers, then lungs (minutes-hours), then kidneys (hours-days)."),
+    Q("How fast do the lungs respond to an acid-base change?", "Minutes to hours", ["Seconds only", "Days to weeks", "Months"], "By changing ventilation."),
+    Q("How fast do the kidneys respond?", "Hours to days", ["Seconds", "Minutes", "Weeks to months only"], "Slow but powerful."),
+    Q("How is most CO2 carried in the blood?", "As bicarbonate made in red cells", ["Dissolved in plasma", "Bound to albumin", "As carbonic acid gas"], "Only about 5% is dissolved."),
+    Q("About how much CO2 travels dissolved in plasma?", "About 5%", ["About 50%", "About 90%", "About 25%"], "Most is bicarbonate; some is carbaminohemoglobin."),
+    Q("CO2 bound to hemoglobin is called?", "Carbaminohemoglobin", ["Carboxyhemoglobin", "Methemoglobin", "Oxyhemoglobin"], "Carboxyhemoglobin is carbon monoxide."),
+    Q("What do the lungs remove to correct acidosis?", "CO2, the acid side", ["Bicarbonate", "Chloride", "Hydrogen directly"], "Blowing off CO2 lowers H+."),
+    Q("What do the kidneys do for acid-base?", "Reabsorb bicarbonate and excrete H+", ["Exhale CO2", "Make albumin", "Store acid in bone"], "The metabolic arm."),
+    Q("Why does rising CO2 lower pH?", "It forms carbonic acid, releasing H+", ["It binds bicarbonate and removes it", "It lowers chloride", "It blocks the kidney"], "More CO2, more H+."),
+    Q("Why does bicarbonate raise pH?", "It accepts H+", ["It releases H+", "It raises CO2", "It blocks carbonic anhydrase"], "A base buffers acid.")
+  ]);
+
+  Review.lo(A, 2, [
+    Q("CNS effect of severe acidemia?", "Confusion progressing to coma", ["Seizures from cerebral vasoconstriction", "Tetany and carpopedal spasm", "Euphoria and agitation"], "Alkalemia causes the seizures and tetany."),
+    Q("Cardiovascular effects of acidemia?", "Myocardial depression, hypotension, arrhythmias, vasodilation", ["Hypertension and bradycardia only", "Coronary spasm and tetany", "Increased contractility"], "Acid weakens the heart."),
+    Q("Pulmonary vascular effect of acidemia?", "Pulmonary vasoconstriction", ["Pulmonary vasodilation", "No effect", "Bronchodilation only"], "Systemic vessels dilate; pulmonary constrict."),
+    Q("What happens to potassium in acidemia?", "Shifts out of cells: hyperkalemia", ["Shifts into cells: hypokalemia", "No change", "Lost in sweat"], "About 0.6 rise per 0.1 pH drop in this lecture."),
+    Q("How does acidemia affect pressor response?", "Blunts response to catecholamines and pressors", ["Enhances response to catecholamines", "Has no effect on vasopressors", "Only affects insulin, not pressors"], "Correcting pH helps pressors work."),
+    Q("Metabolic effect of acidemia on glucose?", "Insulin resistance", ["Hypoglycemia", "Increased insulin sensitivity", "No effect"], "Acid interferes with insulin action."),
+    Q("Neurologic effects of alkalemia?", "Cerebral vasoconstriction: headache, confusion, seizures, tetany", ["Cerebral vasodilation: high ICP and coma", "Hyporeflexia and flaccid paralysis", "No neurologic effects"], "Low CO2 constricts brain vessels."),
+    Q("Electrolyte effects of alkalemia?", "Low K, Mg, Ca and phosphate", ["High K, Mg, Ca and phosphate", "High K only", "Low sodium only"], "Shifts and binding changes."),
+    Q("Why does alkalemia cause tetany?", "Low ionized calcium", ["High potassium", "High magnesium", "Low sodium"], "More calcium binds albumin."),
+    Q("What breathing pattern compensates for metabolic acidosis?", "Kussmaul: deep, rapid breathing", ["Cheyne-Stokes periodic breathing", "Slow shallow breathing", "Apneustic breathing"], "Blowing off CO2."),
+    Q("Why is unexplained tachypnea important?", "It is often the first sign of critical illness (compensating acidosis)", ["It always means anxiety", "It means the lungs are healthy", "It means alkalosis needs no workup"], "Look for the acidosis."),
+    Q("Symptoms of metabolic acidosis?", "Headache, N/V, abdominal pain, weakness, dyspnea, confusion", ["Tingling, cramps and carpopedal spasm", "Polyuria and polydipsia only", "Rash and arthralgias"], "Nonspecific."),
+    Q("Why does hypercapnia cause confusion and somnolence?", "CO2 dilates cerebral vessels and raises ICP", ["CO2 constricts cerebral vessels", "CO2 lowers blood glucose", "CO2 raises sodium"], "Respiratory acidosis can cause coma.")
+  ]);
+
+  Review.lo(A, 3, [
+    Q("What defines a metabolic disorder?", "pH change driven by HCO3", ["pH change driven by pCO2", "Any change in chloride", "Any change in sodium"], "Respiratory disorders are driven by pCO2."),
+    Q("Can compensation fully correct (or overcorrect) the pH?", "No; it never overcorrects", ["Yes, always overcorrects", "Yes, always fully corrects", "Only in respiratory disorders"], "Overcorrection means a second disorder."),
+    Q("Minute ventilation equals?", "Tidal volume × respiratory rate", ["Tidal volume ÷ rate", "Rate × heart rate", "Vital capacity × rate"], "How the lungs adjust CO2."),
+    Q("Two mechanisms of metabolic acidosis?", "Gain of acid or loss of bicarbonate", ["Loss of acid or gain of bicarbonate", "Loss of CO2 or gain of O2", "Gain of chloride or loss of sodium only"], "Gain = AG; loss = usually NAG."),
+    Q("Which are acid-gain causes of metabolic acidosis?", "Ketoacids, lactate, salicylates, toxic alcohols, uremia, distal RTA", ["Diarrhea, ileostomy, proximal RTA", "Vomiting, NG suction, diuretics", "Hyperventilation and anxiety"], "These add H+."),
+    Q("Which are bicarbonate-loss causes?", "Diarrhea, proximal RTA, early renal failure", ["DKA and lactic acidosis", "Methanol and ethylene glycol", "Vomiting and diuretics"], "Lose base."),
+    Q("Three mechanisms of metabolic alkalosis?", "Loss of H+, gain of HCO3, compensation for chronic hypercapnia", ["Gain of H+, loss of HCO3, hyperventilation", "Loss of CO2 only", "Gain of chloride"], "Vomiting, antacids, post-COPD."),
+    Q("Which drugs cause respiratory acidosis?", "Opioids, alcohol, benzodiazepines", ["Salicylates and beta agonists", "Diuretics and steroids", "Antacids and bicarbonate"], "CNS depressants."),
+    Q("Which neuromuscular diseases cause respiratory acidosis?", "GBS, ALS, MS, myasthenia gravis", ["Parkinson and Alzheimer", "Migraine and epilepsy", "Peripheral neuropathy from B12"], "Weak breathing muscles."),
+    Q("Which lung/airway problems cause respiratory acidosis?", "COPD, asthma, pneumonia, pneumothorax, upper airway obstruction", ["Anxiety, panic attacks, pain and fever", "Pregnancy, high altitude and cirrhosis", "Sepsis, thyrotoxicosis and salicylates"], "Can't move air."),
+    Q("Which chest wall or sleep problems cause respiratory acidosis?", "Kyphoscoliosis, obesity hypoventilation, OSA", ["Pregnancy and cirrhosis", "Anxiety and panic", "High altitude"], "Mechanical hypoventilation."),
+    Q("Which electrolyte problems cause respiratory muscle weakness and respiratory acidosis?", "Low potassium and low phosphate", ["High sodium and high chloride", "High calcium only", "Low glucose"], "Plus myopathy and hypothyroidism."),
+    Q("Respiratory acidosis treatment?", "Treat the cause, BiPAP, repeat the gas", ["Sodium bicarbonate infusion", "Acetazolamide", "Breathing into a paper bag"], "Support ventilation."),
+    Q("Which lung problems cause respiratory alkalosis?", "Pneumonia, PE, heart failure, asthma", ["COPD with CO2 retention", "Opioid overdose", "Myasthenia crisis"], "Hypoxia drives hyperventilation."),
+    Q("Which systemic states cause respiratory alkalosis?", "Thyrotoxicosis, pregnancy, cirrhosis, sepsis", ["Hypothyroidism and obesity", "Opioid use", "Neuromuscular disease"], "Increased ventilatory drive."),
+    Q("Which toxins cause respiratory alkalosis?", "Salicylates, beta agonists, alcohol withdrawal", ["Opioids and benzodiazepines", "Alcohol intoxication", "Barbiturates"], "Stimulate breathing."),
+    Q("Which CNS problems cause respiratory alkalosis?", "Meningitis, TBI, stroke", ["Spinal cord injury at C3", "ALS", "Myasthenia"], "Central hyperventilation."),
+    Q("Respiratory alkalosis: why check oxygenation first?", "Hypoxia means a chest cause; no hypoxia means pain, anxiety, toxins", ["Oxygen is always normal in alkalosis", "Hypoxia always means anxiety", "Oxygen doesn't help sort causes"], "Don't call it anxiety until you've excluded PE."),
+    Q("Respiratory alkalosis treatment?", "Treat the underlying problem", ["Sodium bicarbonate", "Intubate everyone", "Acetazolamide always"], "Fix the driver.")
+  ]);
+
+  Review.lo(A, 4, [
+    Q("Saline-responsive metabolic alkalosis causes?", "Vomiting/NG suction, loop and thiazide diuretics, volume depletion", ["Hyperaldosteronism and Cushing", "Severe hypokalemia below 2", "Milk-alkali syndrome"], "Chloride depleted."),
+    Q("What is contraction alkalosis?", "Losing NaCl fluid but not HCO3 concentrates bicarbonate", ["Gaining HCO3 from antacids", "Hyperventilation lowering CO2", "Loss of bicarbonate in stool"], "Same HCO3, less fluid."),
+    Q("Why can't a chloride-depleted kidney fix alkalosis?", "Without chloride it can't excrete bicarbonate", ["It has too much chloride", "It loses all its sodium", "It stops making ammonia"], "Needs Cl to swap for HCO3."),
+    Q("Other saline-responsive causes?", "Post-hypercapnia, chronic diarrhea or laxative abuse, cystic fibrosis sweat", ["Primary aldosteronism, Cushing syndrome and renal artery stenosis", "Calcium carbonate overuse and milk-alkali syndrome", "Renin-secreting tumor and malignant hypertension"], "Chloride losses."),
+    Q("Which severe electrolyte deficit drives saline-unresponsive alkalosis?", "Hypokalemia below about 2", ["Hyponatremia below 125", "Hypercalcemia", "Hyperphosphatemia"], "Drives HCO3 reabsorption and H+ secretion."),
+    Q("In hypokalemic alkalosis, which other electrolyte must you check?", "Magnesium", ["Sodium", "Chloride", "Calcium"], "K won't correct without Mg."),
+    Q("Exogenous alkali causes of metabolic alkalosis?", "Calcium carbonate, sodium bicarbonate, citrate from massive transfusion, acetate in TPN", ["Normal saline, lactated Ringer's and Plasma-Lyte infusions in the ICU", "Acetazolamide, cholestyramine and long-term laxative use", "Salicylates, methanol, ethylene glycol and propylene glycol"], "Added base."),
+    Q("Milk-alkali syndrome triad?", "Hypercalcemia, metabolic alkalosis, AKI", ["Hypocalcemia, acidosis, hyperkalemia", "Hypernatremia, alkalosis, polyuria", "Anemia, acidosis, AKI"], "Calcium carbonate antacids/supplements."),
+    Q("Mineralocorticoid-excess alkalosis picture?", "Hypokalemia with volume expansion and hypertension", ["Hypovolemia with low BP", "Hyperkalemia with hypotension", "Normal K and BP"], "Saline-unresponsive."),
+    Q("Causes of mineralocorticoid excess?", "Primary aldosteronism, renin tumor, renal artery stenosis, Cushing", ["Vomiting, NG suction, and loop or thiazide diuretics", "Diarrhea, laxative abuse and cystic fibrosis sweat", "Milk-alkali syndrome and massive transfusion"], "Plus HF or cirrhosis on diuretics."),
+    Q("Urine chloride in saline-responsive alkalosis?", "Under 10", ["Over 30", "Exactly 20", "Not useful"], "Kidney holding chloride."),
+    Q("Urine chloride in saline-unresponsive alkalosis?", "Over 30", ["Under 10", "Under 5", "Zero"], "Chloride isn't the problem."),
+    Q("Extra labs in metabolic alkalosis work-up?", "Magnesium, phosphate, aldosterone/renin ratio", ["Lipase, LFTs and troponin", "Lactate and ketones", "Osmolar gap"], "Find the cause."),
+    Q("Treatment of saline-responsive alkalosis?", "0.9% saline plus K, Mg and phosphate replacement", ["Fluid restriction and spironolactone", "Acetazolamide alone", "Sodium bicarbonate"], "Give back chloride and volume."),
+    Q("Treatment of post-hypercapnic alkalosis?", "Usually nothing; it resolves", ["Sodium bicarbonate", "Intubation", "Acetazolamide always"], "Kidney clears it."),
+    Q("Treatment of saline-unresponsive alkalosis?", "Treat the cause, replace electrolytes, stop calcium", ["Large saline boluses until chloride rises", "Sodium bicarbonate to balance the pH", "Opioids to slow breathing and raise CO2"], "Saline won't fix it."),
+    Q("Hypervolemic metabolic alkalosis. Which drug?", "Acetazolamide", ["Normal saline", "Furosemide", "Sodium bicarbonate"], "Wastes bicarbonate in urine."),
+    Q("Oral potassium: 10 mEq raises serum K about?", "0.1 mEq/L", ["1.0 mEq/L", "0.5 mEq/L", "0.01 mEq/L"], "Rule of thumb."),
+    Q("Max IV potassium rate peripheral vs central in this lecture?", "10 mEq/h peripheral, 20 mEq/h central", ["20 peripheral, 40 central", "5 peripheral, 10 central", "No limit with telemetry"], "Caution in CKD.")
+  ]);
+
+  Review.lo(A, 5, [
+    Q("Anion gap formula?", "Na − (Cl + HCO3)", ["(Na + K) − Cl", "Cl − (Na + HCO3)", "Na + Cl − HCO3"], "Normal 8-12."),
+    Q("Normal anion gap?", "8-12", ["20-24", "2-4", "14-18"], "Varies by lab."),
+    Q("When should you calculate the anion gap?", "Only for metabolic acidosis", ["For every respiratory alkalosis", "Only for alkalosis", "Never"], "It classifies metabolic acidosis."),
+    Q("Na 140, Cl 100, HCO3 14. Anion gap?", "26", ["16", "12", "40"], "140 − 114 = 26: high gap."),
+    Q("Na 138, Cl 112, HCO3 16. Anion gap?", "10", ["22", "6", "16"], "Normal gap: NAGMA with high chloride."),
+    Q("Which electrolyte is high in NAGMA?", "Chloride", ["Sodium", "Potassium", "Bicarbonate"], "Hyperchloremic acidosis."),
+    Q("Which are unmeasured anions?", "β-hydroxybutyrate, lactate, glycols, formate, phosphates and sulfates", ["Sodium, potassium, calcium and magnesium cations", "Chloride and bicarbonate measured on the BMP", "Albumin-bound calcium and ionized magnesium"], "They need extra tests."),
+    Q("How does low albumin affect the gap?", "Falsely lowers it; add 2.5 per 1 g/dL below 4", ["Falsely raises it; subtract 2.5 per 1 g/dL", "Has no effect on the anion gap at all", "Doubles it, so divide the gap by two"], "Albumin is an unmeasured anion."),
+    Q("AG 12, albumin 2.0. Corrected gap?", "17", ["12", "7", "22"], "12 + 2.5 × 2 = 17: hidden AGMA."),
+    Q("What does MUDPILES stand for?", "Methanol, Uremia, DKA, Propylene glycol, Iron/INH, Lactic, Ethylene glycol, Salicylates", ["Metformin, Urea, Diarrhea, PPI, Insulin, Lithium, Ethanol, Steroids", "Mannitol, Uric acid, Diuretics, Penicillin, Iodine, Lasix, Epi, Sodium", "Methotrexate, Uremia, DI, Prednisone, Iron, Lactose, Ethanol, Sugar"], "AGMA causes."),
+    Q("What does GOLDMARK add that MUDPILES misses?", "Oxoproline (chronic acetaminophen) and D-lactate", ["Diarrhea and renal tubular acidosis", "Normal saline and TPN infusions", "Acetazolamide and cholestyramine"], "Glycols, Oxoproline, L/D-lactate, Methanol, Aspirin, Renal, Ketones."),
+    Q("Lactate levels: high vs concerning?", "Over 2 high, over 4 concerning", ["Over 1 high, over 2 concerning", "Over 10 high, over 20 concerning", "Under 2 concerning"], "Persistent elevation after fluids suggests ischemia."),
+    Q("Where is lactate mostly cleared?", "Liver", ["Kidney", "Lungs", "Muscle"], "Liver failure raises lactate."),
+    Q("Type A lactic acidosis is from?", "Hypoperfusion or hypoxia: shock, seizure, severe anemia, ischemia", ["Drugs and organ failure: metformin and liver failure", "Vitamin deficiency: thiamine deficiency in alcoholics", "Malignancy: lymphoma and leukemia making lactate"], "Tissue oxygen delivery fails."),
+    Q("Type B lactic acidosis is from?", "Liver failure, thiamine deficiency, malignancy, metformin, NRTIs, beta agonists", ["Septic shock, hemorrhagic shock, cardiogenic shock and cardiac arrest", "Mesenteric ischemia, limb ischemia and severe carbon monoxide poisoning", "Prolonged seizures, severe anemia, hypoxemia and extreme exercise"], "No hypoperfusion."),
+    Q("Lactate stays high despite fluids. Concern?", "Ongoing ischemia (e.g., mesenteric or limb)", ["It always clears slowly", "Lab error", "Dehydration only"], "Find the source."),
+    Q("What causes D-lactic acidosis?", "Gut bacteria in short bowel syndrome", ["Metformin", "Thiamine deficiency", "Seizures"], "Standard lactate test misses it."),
+    Q("Why give thiamine before glucose in at-risk patients?", "Thiamine deficiency blocks pyruvate dehydrogenase, raising lactate", ["Glucose destroys thiamine in the bloodstream", "Thiamine lowers blood glucose dangerously", "The order of thiamine and glucose doesn't matter"], "Also watch refeeding."),
+    Q("NAGMA GI causes?", "Diarrhea, ileostomy, ureterosigmoidostomy, pancreatic or biliary fistula", ["DKA, lactic acidosis, uremia and salicylate toxicity", "Vomiting, NG suction, diuretics and volume depletion", "Salicylates, methanol, ethylene glycol and iron"], "Bicarbonate-rich fluid lost."),
+    Q("NAGMA drug causes?", "Acetazolamide, cholestyramine, normal saline, TPN", ["Metformin, NRTIs and propylene glycol drips", "Salicylates, iron and isoniazid overdoses", "Calcium carbonate and sodium bicarbonate"], "DURHAAM includes Addison disease."),
+    Q("Why does large-volume normal saline cause NAGMA?", "Its chloride of 154 causes hyperchloremia", ["It contains acid", "It removes potassium", "It contains lactate"], "And renal vasoconstriction; LR and Plasma-Lyte are balanced."),
+    Q("Type 1 (distal) RTA?", "Can't excrete H+; urine pH >5.5", ["Wastes bicarbonate proximally", "Low aldosterone effect with high K", "Normal urine acidification"], "Distal acid secretion defect."),
+    Q("Type 2 (proximal) RTA?", "Proximal bicarbonate wasting", ["Can't excrete H+ distally", "Low aldosterone with hyperkalemia", "Excess chloride intake"], "Fanconi-type picture."),
+    Q("Type 4 RTA?", "Low aldosterone effect with hyperkalemia", ["Distal H+ secretion defect with low K", "Proximal bicarbonate wasting", "GI bicarbonate loss"], "Common in diabetics."),
+    Q("Urine anion gap formula?", "(U Na + U K) − U Cl", ["U Cl − U Na", "U Na − (U Cl + U HCO3)", "Serum Na − urine Cl"], "Sorts renal vs GI NAGMA."),
+    Q("NAGMA with a NEGATIVE urine anion gap means?", "GI loss (diarrhea); kidney excreting NH4Cl", ["Renal tubular acidosis", "Toxic alcohol", "DKA"], "'neGUTive'."),
+    Q("NAGMA with a POSITIVE urine anion gap means?", "Renal cause (RTA)", ["Diarrhea", "Lactic acidosis", "Salicylates"], "Kidney can't excrete acid."),
+    Q("Osmolar gap formula?", "Measured osm − (2Na + glucose/18 + BUN/2.8 + EtOH/4.6)", ["Na − (Cl + HCO3)", "(U Na + U K) − U Cl", "Measured − calculated HCO3"], "Over 10 suggests toxic alcohols."),
+    Q("Osmolar gap over 10 suggests?", "Toxic alcohols or glycols", ["Diarrhea or ileostomy loss", "Renal tubular acidosis", "Vomiting or NG suction"], "Methanol, ethylene glycol."),
+    Q("Delta/delta formula?", "(AG − 12)/(24 − HCO3)", ["(24 − HCO3)/(AG − 12)", "AG/HCO3", "(Na − Cl)/24"], "Checks for a second metabolic disorder."),
+    Q("Delta/delta under 1 means?", "AGMA plus NAGMA", ["Pure AGMA", "AGMA plus metabolic alkalosis", "Respiratory alkalosis"], "Bicarb fell more than the gap rose."),
+    Q("Delta/delta 1-2 means?", "Pure AGMA", ["AGMA plus NAGMA", "AGMA plus metabolic alkalosis", "No acidosis"], "One disorder."),
+    Q("Delta/delta over 2 means?", "AGMA plus metabolic alkalosis", ["AGMA plus NAGMA", "Pure AGMA", "Pure NAGMA"], "Bicarb higher than expected."),
+    Q("AG 26, HCO3 20. Delta/delta?", "3.5 → AGMA plus metabolic alkalosis", ["0.5 → AGMA plus NAGMA", "1.5 → pure AGMA only", "1.0 → pure AGMA only"], "(26−12)/(24−20) = 14/4 = 3.5: bicarbonate is higher than the gap explains (e.g., vomiting on top of DKA)."),
+    Q("AG 18, HCO3 10. Delta/delta?", "About 0.43 → AGMA plus NAGMA", ["About 2.3 → plus alkalosis", "About 1.5 → pure AGMA", "About 1.0 → pure AGMA"], "(18−12)/(24−10) = 6/14."),
+    Q("Why is an unexplained AGMA dangerous?", "Missed toxins or ischemia can kill; always find the anion", ["It is always benign and needs no follow-up", "It resolves on its own within a day", "It never needs a work-up beyond the BMP"], "Search for the cause.")
+  ]);
+
+  Review.lo(A, 6, [
+    Q("Typical acid-base pattern of salicylate toxicity?", "Early respiratory alkalosis, then AGMA", ["Early AGMA, then respiratory acidosis", "Pure NAGMA", "Metabolic alkalosis"], "Stimulates breathing, then adds acid."),
+    Q("Classic salicylate symptoms?", "Tinnitus, GI upset, tachypnea, hyperthermia, confusion", ["Vision loss and snowfield", "Bitter almond odor", "Cherry-red skin"], "Tinnitus is a key clue."),
+    Q("Hidden salicylate sources?", "Wintergreen oil and bismuth subsalicylate (Pepto-Bismol)", ["Antifreeze and windshield fluid", "Fruit pits and cassava", "House fires"], "Not just aspirin."),
+    Q("Salicylate treatment?", "Charcoal if early, urine alkalinization with IV bicarbonate, dextrose for AMS, dialysis if no improvement", ["Fomepizole to block alcohol dehydrogenase, then hemodialysis if the gap stays high", "Hydroxocobalamin IV, then sodium thiosulfate if the lactate stays high", "100% oxygen by mask, then hyperbaric oxygen if confusion persists"], "Alkaline urine traps salicylate."),
+    Q("Why give dextrose to a confused salicylate patient with normal blood glucose?", "Brain glucose can be low despite normal serum glucose", ["Dextrose binds salicylate", "Dextrose alkalinizes urine", "Glucose lowers potassium"], "Per the lecture."),
+    Q("What must be watched during bicarbonate therapy for salicylates?", "Potassium", ["Sodium only", "Calcium only", "Glucose only"], "Hypokalemia blocks urine alkalinization."),
+    Q("How does carbon monoxide cause acidosis?", "Binds hemoglobin far more than O2, causing lactic AGMA", ["Blocks alcohol dehydrogenase", "Forms oxalate crystals", "Causes bicarbonate loss"], "Tissue hypoxia."),
+    Q("Why is pulse oximetry misleading in CO poisoning?", "It reads carboxyhemoglobin as oxygenated", ["It always reads zero", "It reads too low", "It can't detect pulses"], "Use CO-oximetry."),
+    Q("CO poisoning treatment?", "100% oxygen; hyperbaric if severe", ["Hydroxocobalamin", "Fomepizole", "Sodium bicarbonate"], "Displaces CO."),
+    Q("Common CO sources?", "Fires, car exhaust, faulty heaters", ["Fruit pits and cassava", "Antifreeze", "Wintergreen oil"], "Often winter clusters."),
+    Q("How does cyanide cause acidosis?", "Blocks oxidative phosphorylation, causing lactic AGMA", ["Binds hemoglobin far tighter than oxygen", "Is metabolized to formic acid in the liver", "Wastes bicarbonate through the kidney"], "Cells can't use oxygen."),
+    Q("Cyanide sources?", "Plastics in house fires, nitroprusside, fruit pits, cassava", ["Windshield washer fluid, solvents, bootleg liquor", "Antifreeze, brake fluid and de-icing solutions", "Wintergreen oil, aspirin and bismuth subsalicylate"], "Fire victims may have CO and cyanide."),
+    Q("Cyanide odor clue?", "Bitter almonds", ["Fruity breath", "Garlic", "Rotten eggs"], "Not everyone can smell it."),
+    Q("Cyanide antidote?", "Hydroxocobalamin", ["Fomepizole", "Naloxone", "Flumazenil"], "Binds cyanide."),
+    Q("Methanol sources?", "Windshield washer fluid, solvents, bootleg alcohol", ["Antifreeze, brake fluid and de-icers", "Wintergreen oil and bismuth products", "Fruit pits, cassava and nitroprusside"], "Metabolized to formic acid."),
+    Q("Methanol toxic metabolite?", "Formic acid", ["Oxalic acid", "Lactic acid", "Hippuric acid"], "Damages the optic nerve."),
+    Q("Methanol triad?", "Vision loss ('snowfield'), CNS depression, AGMA", ["Tinnitus, fever, tachypnea", "Hypocalcemia, crystals, AKI", "Bitter almonds, seizures, coma"], "Delayed 6-24 hours."),
+    Q("Ethylene glycol source?", "Antifreeze", ["Windshield fluid", "Bootleg alcohol", "Hand sanitizer only"], "Sweet taste."),
+    Q("Ethylene glycol toxic metabolite and result?", "Oxalic acid → hypocalcemia, calcium oxalate crystals, AKI", ["Formic acid → optic nerve injury and snowfield vision", "Lactic acid → shock, hypotension and seizures", "Ketones → hyperglycemia, polyuria and DKA"], "Envelope-shaped crystals in urine."),
+    Q("How does a toxic-alcohol patient often look early?", "Drunk", ["Totally normal", "Cyanotic", "Hyperthermic"], "Intoxication before acidosis."),
+    Q("Toxic alcohol antidote?", "Fomepizole (or ethanol) to block alcohol dehydrogenase", ["Hydroxocobalamin to bind the toxic metabolite", "N-acetylcysteine to replete glutathione", "Sodium bicarbonate alone to trap the acid"], "Stops toxic metabolite formation."),
+    Q("When is dialysis needed for toxic alcohols?", "Severe acidosis, end-organ damage, or high levels", ["Never; fomepizole alone is always enough", "Always first, before any fomepizole", "Only for methanol, never for ethylene glycol"], "Removes alcohol and metabolites."),
+    Q("Early clue to toxic alcohol before acidosis develops?", "High osmolar gap", ["High anion gap only", "Low chloride", "High potassium"], "The alcohol itself is osmotically active."),
+    Q("Which IV drugs contain propylene glycol?", "Lorazepam, diazepam, phenytoin, esmolol", ["Vancomycin and gentamicin", "Insulin and heparin", "Ondansetron and metoclopramide"], "High-dose infusions cause AGMA."),
+    Q("Which diabetes drug causes lactic acidosis?", "Metformin", ["Insulin", "Glipizide", "Sitagliptin"], "Type B lactic acidosis."),
+    Q("Chronic acetaminophen causes which acidosis?", "Oxoproline (pyroglutamic) AGMA", ["NAGMA", "Respiratory acidosis", "Metabolic alkalosis"], "The 'O' in GOLDMARK.")
+  ]);
+})();
