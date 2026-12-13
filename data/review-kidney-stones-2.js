@@ -38,7 +38,7 @@
   ]);
 
   Review.add(K, "lhf", [
-    Q("Most common stone type?", "Calcium oxalate", ["Struvite", "Uric acid", "Cystine"], "Calcium stones dominate.", 1),
+    Q("Most common stone type?", "Calcium oxalate", ["Struvite", "Uric acid", "Cystine"], "Calcium oxalate is by far the most common stone type, so a stone of unknown type is most likely calcium. Struvite, uric acid and cystine stones are less common and each has a specific trigger (infection, gout, inherited cystinuria).", 1),
     Q("Radiolucent stone?", "Uric acid", ["Calcium oxalate", "Struvite", "Calcium phosphate"], "Uric acid stones are radiolucent, so they're invisible on a plain x-ray (KUB) but show on CT. Calcium stones and struvite are radiopaque.", 1),
     Q("Coffin-lid crystals?", "Struvite", ["Cystine", "Uric acid", "Calcium oxalate"], "Coffin-lid crystals are struvite, the infection stones made by urease-producing bacteria. Hexagonal crystals are cystine.", 1),
     Q("Hexagonal crystals?", "Cystine", ["Struvite", "Uric acid", "Calcium oxalate"], "Hexagonal crystals are cystine, from inherited cystinuria. Coffin lids are struvite.", 1),

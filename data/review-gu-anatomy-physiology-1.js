@@ -149,7 +149,7 @@
     Q("Hematogenous pyelonephritis setting?", "Sepsis, endocarditis, immunocompromise", ["Vesicoureteral reflux", "BPH", "Neurogenic bladder"], "Bacteria reach the kidney through the blood rather than climbing up."),
     Q("Nephrolithiasis ranks as?", "Third most common urinary tract disorder", ["The most common urinary tract disorder", "The rarest urinary tract disorder", "The second most common urinary disorder"], "Per the lecture, after UTIs and prostate disease (standard teaching on the first two)."),
     Q("What do stones need to form?", "A nidus and supersaturated urine lacking inhibitors", ["Only high fluid intake with dilute urine", "Only low dietary calcium intake", "Only bacteria in a normal bladder"], "Crystals form on a nidus when urine is supersaturated and inhibitors like citrate are lacking."),
-    Q("Most common stone type?", "Calcium oxalate", ["Uric acid", "Struvite", "Cystine"], "Order: calcium oxalate, calcium phosphate, uric acid, struvite, cystine."),
+    Q("Most common stone type?", "Calcium oxalate", ["Uric acid", "Struvite", "Cystine"], "Calcium oxalate stones are the most common, followed by calcium phosphate, uric acid, struvite and cystine. Uric acid and struvite need specific conditions (acidic urine with gout, or urease-producing infection), so they are less common."),
     Q("Rarest of the five stone types listed?", "Cystine", ["Calcium oxalate", "Calcium phosphate", "Uric acid"], "Cystine stones come from an inherited transport defect and are least common.")
   ]);
 
