@@ -49,7 +49,8 @@ window.createExamPrep = function (cfg) {
   function misses(list, p) { return list.filter(function (q) { return p.q[q.id] && !p.q[q.id].right; }); }
   function slideImg(q) {
     if (!q.n || !window.SLIDE_STUDY) return "";
-    var l = window.SLIDE_STUDY.lectures.filter(function (x) { return x.id === q.lec.id; })[0];
+    var lid = q.slideLec || q.lec.id;
+    var l = window.SLIDE_STUDY.lectures.filter(function (x) { return x.id === lid; })[0];
     return l && l.img ? l.img.replace("{nn}", String(q.n).padStart(2, "0")).replace("{nnn}", String(q.n).padStart(3, "0")) : "";
   }
   // Smart pick: last-try misses first, then never tried, then the rest; spread across lectures.
@@ -107,6 +108,7 @@ window.createExamPrep = function (cfg) {
       (run ? '<div class="tr-actions"><button type="button" class="primary-action" id="ep-resume">▶ Pick up where you left off: ' + esc(run.label) + ' (' + (run.pos + 1) + ' of ' + run.ids.length + ')</button></div>' : "") +
       '<div class="ep-big">' +
       '<button type="button" class="ep-mode" id="ep-smart"><strong>Smart mix</strong><small>' + SMART + ' questions from every lecture: your misses first, then ones you have not seen.</small></button>' +
+      (cfg.endless ? '<button type="button" class="ep-mode ep-endless" id="ep-endless"><strong>Endless: every lecture</strong><small>Questions, questions, questions from all lectures. Ones you have not seen and your misses come first; stop any time and pick up later.</small></button>' : "") +
       '<button type="button" class="ep-mode" id="ep-all"><strong>Everything mixed</strong><small>All ' + ALL.length + ' questions, shuffled across lectures.</small></button>' +
       '<button type="button" class="ep-mode" id="ep-miss"' + (miss.length ? "" : " disabled") + '><strong>My misses</strong><small>' + (miss.length ? miss.length + " you got wrong last time." : "Nothing wrong yet.") + '</small></button>' +
       '<button type="button" class="ep-mode" id="ep-results"><strong>Results</strong><small>Weakest concepts first, with a button to drill each one.</small></button>' +
@@ -116,7 +118,7 @@ window.createExamPrep = function (cfg) {
         return '<h4 class="ep-group">' + esc(g) + (lecs.length > 1 ? ' <button type="button" class="ep-gmix" data-g="' + esc(g) + '">Mix all ' + esc(g) + ' (' + gq.length + ')</button>' : "") + '</h4>' +
           '<div class="tr-lecture-grid">' + lecs.map(function (lec) {
             var t = tried(lec.qs, p).length, r = rightN(lec.qs, p), m = misses(lec.qs, p).length;
-            return '<div class="tr-lcard ep-lcard"><strong>' + esc(lec.title) + '</strong><small>' + lec.qs.length + ' questions · ' + lec.cList.length + ' concepts</small>' +
+            return '<div class="tr-lcard ep-lcard"><strong>' + esc(lec.title) + '</strong><small>' + lec.qs.length + ' questions · ' + lec.cList.length + ' ' + (cfg.conceptWord || "concepts") + '</small>' +
               '<span class="tr-lrow"><em>Tried</em>' + mini(t, lec.qs.length) + '<b>' + t + '/' + lec.qs.length + '</b></span>' +
               '<span class="tr-lrow"><em>Right</em>' + mini(r, t || 1, "q") + '<b>' + (t ? pct(r, t) + "%" : "–") + '</b></span>' +
               '<span class="ep-lbtns"><button type="button" class="primary-action" data-lec="' + esc(lec.id) + '">' + (t ? "Go again" : "Start") + '</button>' +
@@ -127,6 +129,7 @@ window.createExamPrep = function (cfg) {
     on("ep-resume", function () { resume(run); });
     on("ep-smart", function () { start(smartPick(ALL, SMART, load()), "Smart mix"); });
     on("ep-all", function () { start(ALL, "Everything mixed"); });
+    on("ep-endless", function () { start(smartPick(ALL, SMART, load()), "Endless", true); });
     on("ep-miss", function () { start(misses(ALL, load()), "My misses"); });
     on("ep-results", function () { renderResults(); top(); });
     content.querySelectorAll("[data-g]").forEach(function (b) { b.addEventListener("click", function () { start(qsOf(inGroup(b.dataset.g)), "All " + b.dataset.g + " mixed"); }); });
@@ -135,35 +138,43 @@ window.createExamPrep = function (cfg) {
   }
 
   /* ---------- A round ---------- */
-  function start(list, label) {
+  function start(list, label, endless) {
     if (!list.length) return;
-    var qs = shuffle(list);
-    session = { label: label, queue: qs, pos: 0, total: qs.length, right: 0, missed: {}, firstMiss: [] };
+    var qs = endless ? list.slice() : shuffle(list);
+    session = { label: label, queue: qs, pos: 0, total: qs.length, right: 0, missed: {}, firstMiss: [], endless: !!endless };
     saveRun(); renderQ();
   }
   function saveRun() {
     var p = load();
-    p.run = { label: session.label, ids: session.queue.map(function (q) { return q.id; }), pos: session.pos, total: session.total, right: session.right, missed: session.missed, firstMiss: session.firstMiss.map(function (q) { return q.id; }) };
+    p.run = { label: session.label, ids: session.queue.map(function (q) { return q.id; }), pos: session.pos, total: session.total, right: session.right, missed: session.missed, firstMiss: session.firstMiss.map(function (q) { return q.id; }), endless: session.endless };
     save(p);
   }
   function resume(run) {
     var queue = run.ids.map(function (id) { return BY_ID[id]; }).filter(Boolean);
-    session = { label: run.label, queue: queue, pos: Math.min(run.pos, queue.length), total: run.total, right: run.right, missed: run.missed || {}, firstMiss: (run.firstMiss || []).map(function (id) { return BY_ID[id]; }).filter(Boolean) };
+    session = { label: run.label, queue: queue, pos: Math.min(run.pos, queue.length), total: run.total, right: run.right, missed: run.missed || {}, firstMiss: (run.firstMiss || []).map(function (id) { return BY_ID[id]; }).filter(Boolean), endless: !!run.endless };
     renderQ();
   }
   function renderQ() {
     var q = session.queue[session.pos];
+    if (!q && session.endless) {
+      // Endless: top up with the next smart batch, skipping what was just asked.
+      var recent = {}; session.queue.slice(-60).forEach(function (x) { recent[x.id] = 1; });
+      var pool = ALL.filter(function (x) { return !recent[x.id]; });
+      session.queue = session.queue.concat(smartPick(pool.length >= SMART ? pool : ALL, SMART, load()));
+      session.total = session.queue.length;
+      q = session.queue[session.pos];
+    }
     if (!q) return renderEnd();
     var again = session.missed[q.id] && session.queue.indexOf(q) < session.pos;
     var choices = shuffle([q.answer].concat(q.wrong));
     content.innerHTML = crumbs(session.label) +
-      '<div class="tr-session-head"><span>' + esc(session.label) + '</span><span>' + (session.pos + 1) + ' of ' + session.queue.length + '</span></div>' +
-      '<div class="progress-track tr-session-bar"><span style="width:' + pct(session.pos, session.queue.length) + '%"></span></div>' +
+      '<div class="tr-session-head"><span>' + esc(session.label) + '</span><span>' + (session.endless ? "Question " + (session.pos + 1) + " · " + session.right + " right first try" : (session.pos + 1) + ' of ' + session.queue.length) + '</span></div>' +
+      (session.endless ? "" : '<div class="progress-track tr-session-bar"><span style="width:' + pct(session.pos, session.queue.length) + '%"></span></div>') +
       '<article class="question-card immersive-card"><p class="tr-qfrom"><span class="ep-kind">' + esc(q.kind) + '</span> ' + esc(q.lec.short || q.lec.title) + ' · ' + esc(q.c ? q.c.name : "") + (again ? ' · <b class="ep-again">second try</b>' : "") + '</p>' +
       '<h3 class="ep-prompt">' + esc(q.prompt) + '</h3><div class="choices">' + choices.map(function (c, i) {
         return '<button type="button" class="choice" data-c="' + esc(c) + '"><span>' + "ABCD"[i] + '</span>' + esc(c) + '</button>';
       }).join("") + '</div><div id="tr-why"></div></article>' +
-      '<div class="tr-actions center"><button type="button" class="secondary-action" id="ep-stop">End this round</button></div>';
+      '<div class="tr-actions center"><button type="button" class="secondary-action" id="ep-stop">' + (session.endless ? "Stop and see how I did" : "End this round") + '</button></div>';
     bindCrumbs();
     on("ep-stop", function () { renderEnd(); });
     content.querySelectorAll(".choice").forEach(function (b) {
@@ -267,5 +278,13 @@ window.createExamPrep = function (cfg) {
     key: "gu:cases:gu-nephrology:progress",
     groups: ["Foundations", "Men's health & urology", "Kidney injury & disease", "Acid-base & electrolytes"],
     intro: "Only short exam-length patient cases, for every lecture: a patient, the clue that matters, and one question (what is it, what's happening, what do you order, what do you give, what stage or class). A miss comes back once at the end, and Results shows your weakest topics."
+  });
+
+  // Exam review 2 (Anna, 2026-12-14): exam-style questions per lecture from the LOs + application sessions.
+  if (window.ExamReview2) window.createExamPrep({
+    data: window.ExamReview2.build(), ids: "gu-xr2", name: "Exam review 2", eyebrow: "GU / Nephrology · exam questions by lecture",
+    key: "gu:exam-review2:progress", endless: true, conceptWord: "LOs",
+    groups: ["Foundations", "Men's health & urology", "Kidney injury & disease", "Acid-base & electrolytes"],
+    intro: "Exam-style questions for every lecture, written from the learning objectives with each professor's application session setting the emphasis. Pick a lecture, or go endless across all of them. A miss comes back once at the end of a round, and Results ranks your weakest LOs."
   });
 })();
