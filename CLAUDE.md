@@ -137,7 +137,7 @@ Built with Learn/Test/Apply/Recall: GU Anatomy & Physiology (10 objective blocks
 
 ## Study plan
 
-- Anna (2026-12-06, burnt out): a followable, timed plan for the GU block, Mon 12/7 to the exam Fri 12/18. Header button `#nav-plan` ("Study plan", "Plan" on phones) opens `#plan-view`; while the plan runs (and the night before) the site opens on it; a "Today's plan" card (`#plan-today`) sits at the top of the course page.
+- Anna (2026-12-06, burnt out): a followable, timed plan for the GU block, Mon 12/7 to the exam Fri 12/18. Header button `#nav-plan` ("Study plan", "Plan" on phones) opens `#plan-view`. The site always opens at the top of the course page, never on the plan or scrolled down (Anna, 2026-12-15: the auto-jump to today's plan made her scroll back up); a "Today's plan" card (`#plan-today`) sits at the top of the course page.
 - `data/study-plan.js` (`window.GU_STUDY_PLAN`: rules + days of timed blocks `B(id, start, end, kind, title, steps, links)`; kinds new/hard/review/prep/admin get checkboxes, catch is optional, rest/meal/off are plain) + `study-plan.js` (engine). Links open tools: `lec`, `slides` (via `window.GUSlides.openLecture`), `flash`, `cases` (starts that lecture's round), `tool` (a launch button id), `questions`. Progress `gu:plan:progress` (`done[block id]`): never rename a block id. Unchecked blocks from earlier days show under Catch up.
 - Shape: weekdays home 4:30, study 5:00, dinner 7:00-7:45, end 9:45-10:45; hard topics first, easier after dinner; Acid-Base, Glomerular and Electrolytes split in two first-pass halves plus 1-2 later passes; Sat ends 3:30; study days end ~4.
 

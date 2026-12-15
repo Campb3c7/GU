@@ -1,6 +1,6 @@
 /* Study plan (Anna, 2026-12-06): the GU block day by day, Mon 12/7 to the exam Fri 12/18, in timed blocks.
-   Data: data/study-plan.js (window.GU_STUDY_PLAN). Header button #nav-plan opens #plan-view; while the plan runs
-   the site opens on it. A "Today" card sits at the top of the course page (#plan-today).
+   Data: data/study-plan.js (window.GU_STUDY_PLAN). Header button #nav-plan opens #plan-view (the site no longer
+   opens on it). A "Today" card sits at the top of the course page (#plan-today).
    Each study block has a checkbox (progress "gu:plan:progress": done[block id] = true). Unchecked blocks from
    earlier days are listed under Catch up. Links open the matching site tool. */
 (function () {
@@ -197,7 +197,7 @@
   window.GUStudyPlan = { open: open };
 
   renderToday();
-  // While the plan runs, the site opens on it (the night before counts too).
-  var t = nowInfo().date, before = iso(new Date(parse(P.days[0].date).getTime() - 86400000));
-  if (inPlan(t) || t === before) open();
+  // Anna (2026-12-15): the site must open at the top of the course page, never
+  // jumped down to the plan. The plan opens only from its header button or the
+  // "Today's plan" card.
 }());
