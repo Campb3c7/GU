@@ -90,9 +90,11 @@
       draw(position);
       get("img").hidden=false;
     }
-    import("./viewer.js").then(({createViewer})=>{
+    const lecture=el.dataset.atlas.split("|")[0];
+    const module=lecture==="gu-history-physical"?null:import("./"+lecture+".js");
+    Promise.all([import("./viewer.js?v=2"),module]).then(([{createViewer},models])=>{
       if(closed)return;
-      model=createViewer(get(".atlas-window"),slug,fallback);
+      model=createViewer(get(".atlas-window"),slug,fallback,models?.default);
       draw(position);
       get("img").hidden=true;
       tools.hidden=false;

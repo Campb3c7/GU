@@ -1,7 +1,7 @@
-"""Rebuild the GU H&P fallback views from the live 3D models.
+"""Rebuild the pathophysiology fallback views from the live 3D models.
 
 Run from the repository root with Python Playwright and Chromium installed.
-Pass the local study server root as the first argument.
+Pass the local study server root as the first argument, then optional lecture IDs or slugs.
 """
 import base64
 import shutil
@@ -15,6 +15,8 @@ with sync_playwright() as playwright:
     browser = playwright.chromium.launch(executable_path=shutil.which("chromium"))
     page = browser.new_page(viewport={"width": 1320, "height": 990}, device_scale_factor=1)
     page.route("https://fonts.googleapis.com/**", lambda route: route.fulfill(body="", content_type="text/css"))
+    page.on("pageerror", lambda err: print(err, flush=True))
+    page.on("console", lambda msg: print(msg.text, flush=True) if "Using rendered" in msg.text else None)
     page.goto(sys.argv[1])
     session = page.context.new_cdp_session(page)
     page.add_style_tag(content="""
@@ -24,12 +26,12 @@ with sync_playwright() as playwright:
         .atlas-window .pin {font-size:30px}
         html {scroll-behavior:auto}
     """)
-    items = page.evaluate("""GU_PATHOPHYS.lectures.find(l=>l.id==='gu-history-physical')
-        .groups.flatMap(group=>group.items.map(item=>item.slug))""")
-    for slug in items:
-        if len(sys.argv) > 2 and slug not in sys.argv[2:]:
+    items = page.evaluate("""Object.keys(GU_PATHOPHYS.details).filter(id=>GU_PATHOPHYS.details[id].stages)""")
+    for item in items:
+        lecture, slug = item.split("|")
+        if len(sys.argv) > 2 and not {lecture, slug}.intersection(sys.argv[2:]):
             continue
-        page.evaluate("slug=>GUPathophys.openItem('gu-history-physical|'+slug)", slug)
+        page.evaluate("item=>GUPathophys.openItem(item)", item)
         stage = page.locator(".atlas-window")
         stage.locator("canvas").wait_for(timeout=15000)
         page.locator(".pin").wait_for()

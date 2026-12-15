@@ -54,6 +54,7 @@
   .atlas-steps button {font-size:13px;padding:8px}
   .atlas-caption {min-height:0}
 }
+.pp-lecture[data-pp-lec="aki"] .pp-lec-count::before,
 .pp-lecture[data-pp-lec="gu-history-physical"] .pp-lec-count::before {content:"3D · ";color:#88e6da}
 .atlas {scroll-margin-top:10px}
 .atlas .atlas-compare {display:flex;gap:10px}

@@ -9,7 +9,7 @@ const models={
   syphilis:skin,"genital-herpes":skin,"genital-warts":skin,
   hemorrhoids:canal,"anal-fissure":canal,"perianal-abscess-and-anal-fistula":canal
 };
-export function createViewer(host,slug,onLost){
+export function createViewer(host,slug,onLost,build=models[slug]){
   const renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:"low-power"});
   const canvas=renderer.domElement;
   renderer.setPixelRatio(min(2,devicePixelRatio));
@@ -33,7 +33,7 @@ export function createViewer(host,slug,onLost){
   key.shadow.bias=-.00035;
   light(0xa0e9ff,2.4,4,3,-5);
   light(0xffd1c2,.52,4,-3,4);
-  const model=models[slug](tools,slug);
+  const model=build(tools,slug);
   root.position.y=-.16;
   const overlay=document.createElement("div");
   overlay.innerHTML='<svg aria-hidden="true"><path stroke="#17212b" stroke-width="3" fill="none"/><path stroke="#ffde98" stroke-width="1.5" fill="none"/><circle r="5" fill="#162332" stroke="#ffde98" stroke-width="2"/></svg><span class="pin"></span>';

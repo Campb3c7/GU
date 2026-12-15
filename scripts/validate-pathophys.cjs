@@ -85,10 +85,10 @@ Object.keys(reg.alias).forEach((s) => {
 });
 Object.keys(reg.details).forEach((id) => { if (!allIds.has(id)) errors.push(`detail for unknown item ${id}`); });
 
-// Every GU H&P lesson has a live timeline and rendered fallback for every stop.
+// Every atlas lesson has a live timeline and rendered fallback for every stop.
 let views = 0;
 for (const id of allIds) {
-  if (!id.startsWith("gu-history-physical|")) continue;
+  if (!["gu-history-physical","aki"].includes(id.split("|")[0])) continue;
   const lesson = reg.details[id];
   if (!lesson || lesson.slug !== id.split("|")[1] || !(lesson.stages?.length >= 2)) {
     errors.push(id + ": missing atlas timeline");
@@ -102,7 +102,7 @@ for (const id of allIds) {
   });
 }
 if (!scriptSrcs.includes("atlas/player.js")) errors.push("missing atlas player");
-if (verbose) console.log(views + " GU H&P atlas views");
+if (verbose) console.log(views + " atlas views");
 
 if (verbose) {
   const shared = Object.entries(slugs).filter(([, l]) => new Set(l).size > 1);
