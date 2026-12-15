@@ -88,7 +88,7 @@ Object.keys(reg.details).forEach((id) => { if (!allIds.has(id)) errors.push(`det
 // Every atlas lesson has a live timeline and rendered fallback for every stop.
 let views = 0;
 for (const id of allIds) {
-  if (!["gu-history-physical","aki"].includes(id.split("|")[0])) continue;
+  if (!["gu-history-physical","aki","ckd"].includes(id.split("|")[0])) continue;
   const lesson = reg.details[id];
   if (!lesson || lesson.slug !== id.split("|")[1] || !(lesson.stages?.length >= 2)) {
     errors.push(id + ": missing atlas timeline");
