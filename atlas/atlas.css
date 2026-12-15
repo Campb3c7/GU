@@ -58,6 +58,7 @@
 .pp-lecture[data-pp-lec="ckd"] .pp-lec-count::before,
 .pp-lecture[data-pp-lec="acid-base"] .pp-lec-count::before,
 .pp-lecture[data-pp-lec="sodium-disorders"] .pp-lec-count::before,
+.pp-lecture[data-pp-lec="electrolytes"] .pp-lec-count::before,
 .pp-lecture[data-pp-lec="gu-history-physical"] .pp-lec-count::before {content:"3D · ";color:#88e6da}
 .atlas {scroll-margin-top:10px}
 .atlas .atlas-compare {display:flex;gap:10px}

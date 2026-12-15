@@ -51,7 +51,8 @@
       pause();
       const from=position, start=performance.now();
       function tick(now){
-        const q=Math.min(1,(now-start)/850);
+        // The first frame timestamp can precede the click on a busy main thread.
+        const q=Math.max(0,Math.min(1,(now-start)/850));
         draw(from+(to-from)*q);
         if(q<1) frame=requestAnimationFrame(tick);
         else pause();
