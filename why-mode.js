@@ -94,7 +94,7 @@
   }
   function intro() {
     return '<p>Slide on the left, the <b>why</b> on the right: the mechanism behind each symptom, lab and treatment, so the facts hang on a reason instead of being memorized one by one. ' +
-      'No multiple choice. Every few slides an <b>Explain it</b> prompt asks you to explain a concept out loud or on paper; then tap <b>Show answer</b>, compare, and mark it <b>Got it</b> or <b>Shaky</b>. ' +
+      'No multiple choice. At the end of each LO, <b>Explain it</b> prompts on the LO <i>before</i> it (so there is a section in between) ask you to explain a concept out loud or on paper; then tap <b>Show answer</b>, compare, and mark it <b>Got it</b> or <b>Shaky</b>. ' +
       'Shaky ones come back a few slides later and wait in your review queue; Got it ones come back after 1, 3, 7, then 14 days.</p>';
   }
   // Box on the Slide by slide home and on each lecture page (slides-study.js calls these).
@@ -186,12 +186,16 @@
   function renderLO(L) { renderLecture(L.lec); var b = content.querySelector('[data-lo="' + L.id + '"]'); if (b) b.closest(".ss-lo").classList.add("wy-flash"); }
 
   /* ---------- Walking an LO: slides with prompts after the slide they follow ---------- */
+  // Delayed recall (Anna, 2026-12-15: prompts right after the slide were too easy): an LO's prompts come at the END
+  // of the NEXT LO, so there is a whole section in between. The last LO also gets its own prompts at its end, after
+  // the previous LO's. Prompts already marked Got it and not yet due are skipped here (they live in the review queue).
   function steps(L) {
-    var asks = asksOf(L), out = [];
-    L.slides.forEach(function (s) {
-      out.push({ kind: "slide", s: s });
-      asks.forEach(function (a) { if (a.after === s.n) out.push({ kind: "ask", a: a }); });
-    });
+    var lec = L.lec, i = lec.los.indexOf(L), prev = lec.los[i - 1], out = [], p = load(), now = Date.now();
+    var fresh = function (a) { var r = p.p[a.id]; return !r || r.last !== "got" || r.due <= now; };
+    L.slides.forEach(function (s) { out.push({ kind: "slide", s: s }); });
+    var later = prev ? asksOf(prev).filter(fresh) : [];
+    if (i === lec.los.length - 1) later = later.concat(asksOf(L).filter(fresh));
+    later.forEach(function (a) { out.push({ kind: "ask", a: a }); });
     return out;
   }
   function startLO(L, resume, n) {
@@ -226,7 +230,7 @@
     var L = session.L, p = load();
     p.seen[s.key] = 1; p.at[L.lec.id + "|" + L.id] = s.n; save(p);
     var nx = session.st[session.at + 1];
-    var label = !nx ? "Finish " + L.label + " →" : nx.kind === "ask" ? "Explain it →" : "Next slide →";
+    var label = !nx ? "Finish " + L.label + " →" : nx.kind === "ask" ? "Check-in: explain what you learned earlier →" : "Next slide →";
     content.innerHTML = crumbs(L.lec, L, "Slide " + s.n + " · " + s.title) + head(L, s) +
       '<div class="wy-split"><div class="wy-left learn-card">' + slidePanel(s) + '</div>' +
       '<div class="wy-right"><p class="eyebrow">Why it works this way</p>' + whyHTML(s) + '</div></div>' +
@@ -256,7 +260,7 @@
   }
   function renderAsk(a, again) {
     var L = session.L;
-    content.innerHTML = crumbs(L.lec, L, again ? "Explain it again" : "Explain it") + head(L, a.slide || L.slides[0]) + askCard(a, again, "after slide " + a.after) +
+    content.innerHTML = crumbs(L.lec, L, again ? "Explain it again" : "Explain it") + head(L, L.slides[L.slides.length - 1]) + askCard(a, again, "from " + a.lo.label + " · " + a.lo.title) +
       '<div class="hs-nav wy-nav"><button class="secondary-action" id="wy-prev" type="button">← Back</button><button class="secondary-action" id="wy-skip" type="button">Skip for now →</button></div>';
     bindCrumbs();
     on("wy-prev", function () { session.at -= 1; renderStep(); top(); });
