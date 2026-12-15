@@ -1,113 +1,25 @@
-/* Pathophysiology list: Acid-Base Disorders (Lark). Names only for now; see data/pathophys.js. */
+/* Pathophysiology list: Acid-Base Disorders (Lark). Core diseases only (114 across the course); see data/pathophys.js. */
 Pathophys.lecture("acid-base", {
   by: "Lark",
   deck: "Acid-base handout: the four primary disorders, MUDPILES / GOLDMARK / DURHAAM, lactic acidosis types, the toxic ingestions, and the cause lists for each disorder",
   groups: [
-    Pathophys.G("The four primary disorders", [
-      ["Acidemia and alkalemia", "what a pH change does to the body"],
-      ["Metabolic acidosis"],
-      ["Metabolic alkalosis"],
-      ["Respiratory acidosis", "acute and chronic"],
-      ["Respiratory alkalosis", "acute and chronic"],
-      ["Mixed acid-base disorders", "delta-delta"]
+    Pathophys.G("The four disorders", [
+      ["Metabolic acidosis","anion gap and non-anion gap"],
+      ["Metabolic alkalosis","saline-responsive vs saline-unresponsive"],
+      ["Respiratory acidosis"],
+      ["Respiratory alkalosis"]
     ]),
-    Pathophys.G("Anion gap metabolic acidosis", [
-      ["Anion gap metabolic acidosis", "MUDPILES, GOLDMARK"],
-      ["Uremic acidosis", "renal failure"],
-      ["Diabetic ketoacidosis"],
-      ["Alcoholic ketoacidosis"],
-      ["Starvation ketoacidosis"],
+    Pathophys.G("Diseases behind them", [
+      ["Diabetic ketoacidosis","also alcoholic and starvation ketoacidosis"],
       ["Lactic acidosis"],
-      ["Type A lactic acidosis", "shock, seizure, severe anemia, hypoxemia, cardiac arrest"],
-      ["Type B lactic acidosis", "liver failure, thiamine deficiency, lymphoma, metformin, drugs"],
-      ["D-lactic acidosis", "short bowel syndrome"],
-      ["Acute limb ischemia", "pain out of proportion"],
-      ["Mesenteric ischemia", "pain out of proportion"],
-      ["Thiamine deficiency"],
-      ["Refeeding syndrome"],
-      ["Propylene glycol toxicity"],
-      ["Iron and isoniazid toxicity"],
-      ["Oxoproline acidosis", "chronic acetaminophen"]
+      ["Renal tubular acidosis","types 1, 2 and 4"]
     ]),
-    Pathophys.G("Toxic ingestions", [
+    Pathophys.G("Poisonings", [
       ["Methanol poisoning"],
       ["Ethylene glycol poisoning"],
       ["Salicylate toxicity"],
       ["Carbon monoxide poisoning"],
       ["Cyanide poisoning"]
-    ]),
-    Pathophys.G("Non-anion gap metabolic acidosis", [
-      ["Non-anion gap metabolic acidosis", "DURHAAM"],
-      ["Diarrhea and high-output ileostomy"],
-      ["Ureteral diversion", "ureterosigmoidostomy"],
-      ["Pancreatic or biliary fistula"],
-      ["Renal tubular acidosis", "types 1, 2 and 4"],
-      ["Distal (type 1) renal tubular acidosis"],
-      ["Proximal (type 2) renal tubular acidosis"],
-      ["Type 4 renal tubular acidosis", "hypoaldosteronism, high potassium"],
-      ["Addison's disease"],
-      ["Early chronic kidney disease"],
-      ["Normal saline hyperchloremic acidosis"],
-      ["TPN (hyperalimentation) acidosis"],
-      ["Acetazolamide acidosis"],
-      ["Cholestyramine acidosis"]
-    ]),
-    Pathophys.G("Metabolic alkalosis", [
-      ["Saline-responsive metabolic alkalosis", "chloride depletion"],
-      ["Volume depletion (contraction) alkalosis"],
-      ["Vomiting and NG suction"],
-      ["Diuretic-induced metabolic alkalosis", "loops and thiazides"],
-      ["Post-hypercapnic metabolic alkalosis"],
-      ["Chronic diarrhea and laxative abuse"],
-      ["Cystic fibrosis sweat losses"],
-      ["Saline-unresponsive metabolic alkalosis"],
-      ["Severe hypokalemia"],
-      ["Milk-alkali syndrome"],
-      ["Exogenous alkali load", "bicarbonate, citrate from massive transfusion, acetate in TPN"],
-      ["Primary hyperaldosteronism", "adrenal adenoma, bilateral hyperplasia"],
-      ["Secondary hyperaldosteronism", "renin tumor, renal artery stenosis, malignant HTN, CHF or cirrhosis on diuretics"],
-      ["Cushing syndrome", "ectopic ACTH"],
-      ["Black licorice (pseudohyperaldosteronism)"]
-    ]),
-    Pathophys.G("Respiratory acidosis causes", [
-      ["Opioid, alcohol or benzodiazepine respiratory depression"],
-      ["COPD", "chronic CO2 retainer"],
-      ["Asthma"],
-      ["Brainstem injury, tumor or stroke"],
-      ["Meningitis and encephalitis", "can cause acidosis or alkalosis"],
-      ["Cervical spinal cord injury"],
-      ["Guillain-Barré syndrome"],
-      ["Phrenic nerve paralysis"],
-      ["Amyotrophic lateral sclerosis"],
-      ["Multiple sclerosis"],
-      ["Myasthenia gravis"],
-      ["Pneumonia", "can cause acidosis or alkalosis"],
-      ["Pneumothorax"],
-      ["Pulmonary edema"],
-      ["Pleural effusion"],
-      ["Pulmonary embolism", "can cause acidosis or alkalosis"],
-      ["Interstitial lung disease", "can cause acidosis or alkalosis"],
-      ["Upper airway obstruction", "foreign body, tumor, angioedema, epiglottitis, Ludwig's angina"],
-      ["Kyphoscoliosis"],
-      ["Obesity hypoventilation syndrome"],
-      ["Sleep apnea"],
-      ["Myopathy", "dermatomyositis, polymyositis, low K or phosphate, hypothyroidism"]
-    ]),
-    Pathophys.G("Respiratory alkalosis causes", [
-      ["Congestive heart failure"],
-      ["Asthma exacerbation"],
-      ["Traumatic brain injury"],
-      ["Brain tumor"],
-      ["Stroke"],
-      ["Thyrotoxicosis"],
-      ["Pregnancy", "progesterone drives breathing"],
-      ["Cirrhosis"],
-      ["Sepsis"],
-      ["Alcohol withdrawal"],
-      ["Beta-agonist effect"],
-      ["Anxiety and pain"],
-      ["High altitude"]
     ])
   ]
 });
-Pathophys.same("chronic-kidney-disease", "early-chronic-kidney-disease");

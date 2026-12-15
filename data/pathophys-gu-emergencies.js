@@ -1,99 +1,43 @@
-/* Pathophysiology list: GU Emergencies (Marriott). Names only for now; see data/pathophys.js. */
+/* Pathophysiology list: GU Emergencies (Marriott). Core diseases only (114 across the course); see data/pathophys.js. */
 Pathophys.lecture("gu-emergencies", {
   by: "Marriott",
   deck: "Genitourinary Emergencies deck (slide 2 lists every emergency; each one's differential adds more)",
   groups: [
-    Pathophys.G("Scrotal pain and swelling", [
+    Pathophys.G("Scrotum and testis", [
       ["Testicular torsion"],
-      ["Torsion of the testicular appendix", "blue dot sign"],
+      ["Torsion of the appendix testis","blue dot sign"],
       ["Scrotal abscess"],
-      ["Scrotal cellulitis"],
-      ["Fournier's gangrene", "necrotizing fasciitis of the perineum"],
+      ["Fournier's gangrene"],
       ["Orchitis"],
-      ["Mumps orchitis"],
       ["Epididymitis"],
-      ["Hydrocele", "communicating and noncommunicating"],
+      ["Hydrocele"],
       ["Varicocele"],
-      ["Spermatocele", "epididymal cyst"],
-      ["Scrotal edema"],
-      ["Testicular tumor", "in the differential"]
+      ["Spermatocele"],
+      ["Scrotal edema"]
     ]),
-    Pathophys.G("Prostate and urethra infections", [
+    Pathophys.G("Prostate and urethra", [
       ["Acute bacterial prostatitis"],
-      ["Urethritis"],
-      ["Gonorrhea"],
-      ["Chlamydia"],
-      ["Trichomoniasis, Mycoplasma and HSV urethritis", "less common causes"]
+      ["Urethritis","gonorrhea, chlamydia"]
     ]),
     Pathophys.G("Foreskin and glans", [
       ["Phimosis"],
-      ["Paraphimosis", "true emergency"],
-      ["Balanitis"],
-      ["Balanoposthitis"],
-      ["Candidal balanitis", "think undiagnosed diabetes or immunosuppression"],
-      ["Contact dermatitis of the penis"]
+      ["Paraphimosis"],
+      ["Balanitis and balanoposthitis"]
     ]),
-    Pathophys.G("Constriction and external causes", [
-      ["Hair tourniquet", "hair or thread wrapped around the penis"],
-      ["Penile ring strangulation"],
-      ["Constrictive devices"],
+    Pathophys.G("Injuries and constriction", [
+      ["Hair tourniquet"],
       ["Zipper injury"],
-      ["Insect bites or stings", "scrotal edema look-alike"],
-      ["Genital piercing complications", "infection, bleeding, contact dermatitis"],
-      ["Urethral foreign body"]
+      ["Penile fracture"],
+      ["Urethral rupture","incl. straddle injury"],
+      ["GU foreign bodies"]
     ]),
-    Pathophys.G("Trauma", [
-      ["Penile fracture", "torn tunica albuginea"],
-      ["Penile trauma without fracture"],
-      ["Urethral rupture", "anterior and posterior"],
-      ["Straddle injury"],
-      ["Pelvic fracture"],
-      ["Bladder rupture"],
-      ["Kidney rupture"]
-    ]),
-    Pathophys.G("Penis and semen", [
+    Pathophys.G("Penis, semen and retention", [
       ["Priapism"],
-      ["Sickle cell disease", "priapism cause"],
-      ["Leukemia", "priapism cause"],
-      ["Spinal cord injury", "priapism and retention cause"],
-      ["Hematospermia"]
-    ]),
-    Pathophys.G("Acute urinary retention", [
-      ["Acute urinary retention"],
-      ["Benign prostatic hyperplasia", "most common cause"],
-      ["Urethral stricture"],
-      ["Bladder stones"],
-      ["Clot retention after prostate or bladder surgery"],
-      ["Pelvic or rectal abscess"],
-      ["Fecal impaction"],
-      ["Pelvic mass"],
-      ["Abdominal aortic aneurysm"],
-      ["Retention after epidural anesthesia"],
-      ["Multiple sclerosis"],
-      ["Cauda equina syndrome"],
-      ["Spinal cancer"],
-      ["Parkinson's disease"],
-      ["Bladder injury"],
-      ["Psychogenic urinary retention", "anxiety"],
-      ["Cystitis"],
-      ["Genital herpes"],
-      ["Posterior urethral valves", "children"],
-      ["Urethral atresia", "children"],
-      ["Drug-induced urinary retention", "alpha agonists, anticholinergics, antihistamines, antipsychotics, ecstasy"]
+      ["Hematospermia"],
+      ["Acute urinary retention"]
     ]),
     Pathophys.G("Hernias", [
-      ["Indirect inguinal hernia"],
-      ["Direct inguinal hernia"],
-      ["Femoral hernia"],
-      ["Umbilical hernia"],
-      ["Incarcerated hernia"],
-      ["Strangulated hernia"]
-    ]),
-    Pathophys.G("Scrotal swelling look-alikes", [
-      ["Congestive heart failure"],
-      ["Lymphedema"],
-      ["Anasarca"],
-      ["Allergic reaction"]
+      ["Groin hernias","indirect, direct, femoral; incarcerated and strangulated"]
     ])
   ]
 });

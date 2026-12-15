@@ -10,8 +10,8 @@ const vm = require("vm");
 const root = path.join(__dirname, "..");
 const verbose = process.argv.includes("-v");
 // Lectures with a deck (Central Line Sim, Application Session, DDx Schema and PEARL have none).
-const LECTURES = ["gu-anatomy-physiology", "gu-history-physical", "mens-health-pharm", "aki", "ckd", "gu-malignancy",
-  "gu-procedures", "acid-base", "glomerular-disorders", "urinary-tract", "incontinence", "neurogenic-bladder", "bph",
+const LECTURES = ["gu-history-physical", "mens-health-pharm", "aki", "ckd", "gu-malignancy",
+  "acid-base", "glomerular-disorders", "urinary-tract", "incontinence", "neurogenic-bladder", "bph",
   "chronic-urinary-retention", "gu-emergencies", "sodium-disorders", "kidney-stones", "electrolytes"];
 
 const html = fs.readFileSync(path.join(root, "index.html"), "utf8");

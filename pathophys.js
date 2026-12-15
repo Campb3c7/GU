@@ -67,7 +67,7 @@
       '<summary><span class="pp-lec-num">' + (L.n < 10 ? "0" : "") + L.n + '</span>' +
       '<span class="pp-lec-copy"><strong>' + esc(L.title) + '</strong><small>' +
       esc([L.by, dateLabel(dates[L.id])].filter(Boolean).join(" · ")) + '</small></span>' +
-      '<span class="pp-lec-count">' + plural(L.items.length, "condition") + '</span></summary>' +
+      '<span class="pp-lec-count">' + plural(L.items.length, "disease") + '</span></summary>' +
       '<div class="pp-lec-body">' +
       L.groups.map(function (g) {
         return '<div class="pp-group"><h4>' + esc(g.name) + ' <span>' + g.items.length + '</span></h4>' +
@@ -92,12 +92,12 @@
     var allOpen = lectures.every(function (L) { return openLecs[L.id]; });
     content.innerHTML =
       '<div class="pp-head"><p class="eyebrow">GU / Nephrology</p><h2>Pathophysiology</h2>' +
-      '<p>Every disease and condition each lecture talks about, lecture by lecture in class order. That includes injuries, ' +
-      'external causes like a hair tourniquet, congenital findings, complications, and the causes a lecture lists. ' +
-      'Tap a lecture to see its list, then tap a name to open its page.</p>' +
+      '<p>The core GU diseases to know for the exam, each listed once under the lecture that teaches it, in class order. ' +
+      'Causes, look-alikes and repeats are left out; subtypes and complications go inside each disease\'s page. ' +
+      'Tap a lecture to see its list, then tap a disease to open its page.</p>' +
       '<div class="pp-stats"><span><strong>' + lectures.length + '</strong> lectures</span><span><strong>' + total +
-      '</strong> conditions</span><span><strong>' + written + '</strong> written so far</span></div></div>' +
-      '<div class="pp-tools"><input type="search" id="pp-search" placeholder="Find a condition (e.g. torsion, SIADH)" value="' + esc(query) + '" autocomplete="off">' +
+      '</strong> diseases</span><span><strong>' + written + '</strong> written so far</span></div></div>' +
+      '<div class="pp-tools"><input type="search" id="pp-search" placeholder="Find a disease (e.g. torsion, SIADH)" value="' + esc(query) + '" autocomplete="off">' +
       '<button type="button" class="secondary-action" id="pp-toggle-all">' + (allOpen ? "Close all" : "Open all") + '</button></div>' +
       '<div id="pp-body">' + (query.trim() ? searchResults() : lectures.map(lectureBlock).join("")) + '</div>';
     var s = el("pp-search");
@@ -130,7 +130,7 @@
       '<h2>' + esc(it.name) + '</h2>' +
       (it.note ? '<p class="pp-page-note">' + esc(it.note) + '</p>' : "") +
       (d ? '<div class="pp-detail learn-body">' + d.html + '</div>' :
-        '<div class="pp-soon"><strong>Coming soon</strong><p>The pathophysiology for this condition hasn\'t been written yet. ' +
+        '<div class="pp-soon"><strong>Coming soon</strong><p>The pathophysiology for this disease hasn\'t been written yet. ' +
         'This page is its spot.</p></div>') +
       (also.length ? '<div class="pp-also"><span>Also in</span>' + also.map(function (o) {
         return '<button type="button" data-pp-item="' + esc(o.id) + '">' + esc(o.L.title) + '</button>';
@@ -186,7 +186,7 @@
     if (b !== nav) b.addEventListener("click", function () { if (nav) nav.classList.remove("active"); view.hidden = true; });
   });
   var status = el("gu-pathophys-status");
-  if (status) status.textContent = lectures.length + " lectures · " + total + " conditions" + (written ? " · " + written + " written" : "");
+  if (status) status.textContent = lectures.length + " lectures · " + total + " diseases" + (written ? " · " + written + " written" : "");
 
   window.GUPathophys = { open: open, openItem: function (id) { open(); if (byId[id]) renderItem(byId[id]); } };
 }());
