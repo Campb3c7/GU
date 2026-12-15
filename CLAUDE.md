@@ -48,6 +48,14 @@ Built with Learn/Test/Apply/Recall: GU Anatomy & Physiology (10 objective blocks
 - Sodium Disorders (Gulczinski, lecture id `sodium-disorders`, deck "Disorders of Sodium Balance and Volume 2026" = `source-material/slides/sodium-disorders.pptx`, 145 slides, 17 blocks in slide order labeled by LO, 94-question final; `images/na-slides/`). Slide 52 is a personal photo and is blanked. Blanks on slides 89 and 131 are filled with a `.ss-note`; the end cases (141-145) carry our answers. Deck slips flagged in place: LR is a crystalloid, not a colloid (standard teaching), and "mEq/dL" on slide 104 means mEq/L. LO 13 asks for correction rates, so those numbers are tested; no other doses.
 - `scripts/extract-slides.py` writes `source-material/text/<deck>.md` for every deck in `source-material/slides/`.
 
+## Slide by slide: Why mode (no quiz)
+
+- Anna (2026-12-15): for the dense kidney lectures only (AKI Parts I-II, CKD Parts III-IV, Sodium Disorders, Electrolytes, Acid-Base), a no-quiz way through Slide by slide: slide on the left (picture, slide text under a toggle; Acid-Base shows its text), a deeper "why" on the right (the mechanism behind each symptom, hallmark, lab and treatment so facts make sense; exam depth, tied to the LOs). Active recall WITHOUT multiple choice or typing: "Explain it" prompts after the slide they follow; she explains to herself, taps Show answer, marks Got it or Shaky. Shaky comes back 4 steps later in the session (until Got it) and sits in a review queue; Got it spaces out 1, 3, 7, 14 days. Prompts are concepts and mechanisms ("Explain why..."), never isolated facts. The quiz version of Slide by slide is untouched.
+- Launch `#gu-why-launch` (green box right after the Slide by slide box) plus a green box on the Slide by slide home and on each Why-mode lecture page; renders inside `#gu-slides-view`. `window.GUWhy.open(lectureId?)`.
+- `why-mode.js` (engine, loads AFTER `slides-study.js`, which exposes `GUSlides.home`) + `data/why-mode.js` (registry `window.WHY_MODE`, `WhyMode.lecture(id, { why: { <slide n>: html }, ask: [WhyMode.A(afterSlide, prompt, answerHtml)] })`) + one file per Slide by slide lecture `data/why-<lecture id>.js`, script tags after the `<!-- why mode data files -->` comment. A slide with no new why falls back to its old `why`. Html helpers: `<ol class="wy-chain">` (cause → effect steps with arrows), `<div class="wy-hook">`, `<div class="wy-exam">`, `<span class="wy-k">`, tables.
+- Progress `gu:why:progress` (`seen`, `at`, `p[prompt id] = {box, due, last, n}`). Prompt ids `<lecture>|w|<i>`: only APPEND. Run `node scripts/validate-why-mode.cjs` after editing.
+- Built: AKI Part I (57 slides, 21 prompts).
+
 ## Brain maps
 
 - Anna (2026-12-03, ported from pasem2 Cardio 3): visual mind maps per lecture showing how ideas connect (cause → effect arrows), several maps per lecture. Launch `#gu-maps-launch` (first box in the `data-course-tools="gu-nephrology"` row), view `#gu-maps-view`.

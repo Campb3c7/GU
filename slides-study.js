@@ -93,7 +93,8 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
   // The Study plan opens one lecture straight from a block.
-  window.GUSlides = { openLecture: function (id) { open(); var l = lecById(id); if (l) { renderLecture(l); window.scrollTo({ top: 0 }); } } };
+  window.GUSlides = { openLecture: function (id) { open(); var l = lecById(id); if (l) { renderLecture(l); window.scrollTo({ top: 0 }); } },
+    home: function () { session = null; renderHome(); } };
   function close() { session = null; view.hidden = true; studyView.hidden = false; content.innerHTML = ""; updateLaunch(); window.scrollTo({ top: 0, behavior: "smooth" }); }
   function updateLaunch() {
     var p = load(), s = el("gu-slides-status");
@@ -110,6 +111,7 @@
     content.innerHTML = crumbs() +
       '<div class="mode-intro"><p class="eyebrow">GU / Nephrology</p><h3>Slide by slide</h3>' +
       '<p>Each lecture LO by LO, in slide order: look at the slide, answer 2-3 questions about it, then the next slide. Every LO ends with a cumulative review.</p></div>' +
+      (window.GUWhy ? window.GUWhy.box(null) : "") +
       '<div class="ss-lec-grid">' + data.lectures.map(function (lec) {
         var all = 0, seen = 0, qs = [], i;
         lec.los.forEach(function (lo) { all += lo.slides.length; seen += seenN(lo, p); qs = qs.concat(allQs(lo)); });
@@ -140,6 +142,7 @@
       (nx ? '<button type="button" class="primary-action" id="tier-next">▶ ' + (seenN(nx, p) ? "Keep going: " : "Start: ") + esc(nx.label) + ' · ' + esc(nx.title) + '</button>' : '<span class="tr-alldone">✓ Every LO done</span>') +
       (miss.length ? '<button type="button" class="secondary-action" id="ss-miss">My misses (' + miss.length + ')</button>' : "") +
       (tricky.length ? '<button type="button" class="secondary-action" id="ss-tricky">★ My tricky slides (' + tricky.length + ')</button>' : "") + '</div>' +
+      (window.GUWhy ? window.GUWhy.box(lec) : "") +
       finalBox(lec, p, "final") + finalBox(lec, p, "apply") +
       '<div class="ss-los">' + lec.los.map(function (lo, i) {
         var sn = seenN(lo, p), qs = allQs(lo), r = rightN(qs, p), best = p.review[lec.id + "|" + lo.id];

@@ -860,3 +860,40 @@ button.flash-topic{font:inherit;font-size:13px}
 .pp-nav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}.pp-nav button{max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-width:640px){.pp-items{grid-template-columns:1fr}.pp-head h2{font-size:36px}.pp-lecture summary{grid-template-columns:26px 1fr auto;padding:14px}.pp-lecture summary::after{display:none}.pp-lec-body{padding:2px 14px 14px}.pp-page{padding:22px 18px}.pp-page h2{font-size:30px}.pp-tools button{padding:12px}}
 @media(max-width:480px){.site-header{gap:6px}.brand,.reset-button{flex-shrink:0}.top-nav{min-width:0;overflow-x:auto;scrollbar-width:none;padding:2px 0}.top-nav::-webkit-scrollbar{display:none}.nav-btn{flex-shrink:0}}
+
+/* Why mode (Slide by slide, no quiz): slide left, why right, explain-it prompts */
+.wy-launch{margin-top:12px;background:linear-gradient(135deg,rgba(150,200,120,.2),rgba(150,200,120,.05));border-color:#96c878}
+.wy-launch:hover{background:linear-gradient(135deg,rgba(150,200,120,.3),rgba(150,200,120,.1))}
+.wy-launch .tiers-launch-kicker{background:#96c878}.wy-launch strong{color:#b9dca3;font-size:28px}
+.wy-box{display:block;margin:14px 0 18px;padding:18px 20px;border:1px solid rgba(150,200,120,.55);border-radius:var(--radius);background:linear-gradient(135deg,rgba(150,200,120,.15),rgba(150,200,120,.03))}
+.wy-box h3{margin:0 0 6px;font:700 21px/1.2 "Playfair Display",serif}.wy-box p{margin:0 0 6px;color:var(--muted);font-size:14px;line-height:1.55}.wy-box .tr-actions{margin:10px 0 0}
+.wy-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;margin-bottom:14px}
+.wy-left{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto}
+.wy-left h3{margin:2px 0 4px}.wy-left .ss-img{margin:8px 0}
+.wy-slidetext summary{cursor:pointer;color:var(--gold);font-weight:600;padding:4px 0;font-size:14px}
+.wy-right{background:rgba(150,200,120,.07);border:1px solid rgba(150,200,120,.4);border-radius:14px;padding:16px 20px;line-height:1.65;font-size:15.5px}
+.wy-right>.eyebrow{margin:0 0 6px;color:#b9dca3}
+.wy-right p,.wy-answer p{margin:8px 0}.wy-right ul,.wy-right ol,.wy-answer ul,.wy-answer ol{margin:6px 0;padding-left:22px}.wy-right li,.wy-answer li{margin:3px 0}
+.wy-right h4,.wy-answer h4{margin:14px 0 4px;font:700 15px "DM Sans",sans-serif;color:var(--gold)}
+.wy-chain{list-style:none;padding:0!important;margin:10px 0!important;display:grid;gap:0}
+.wy-chain li{position:relative;padding:7px 12px;margin:0!important;background:var(--surface-2);border:1px solid var(--border);border-radius:10px}
+.wy-chain li+li{margin-top:18px!important}.wy-chain li+li::before{content:"↓";position:absolute;top:-19px;left:18px;color:var(--gold);font-weight:700}
+.wy-hook,.wy-exam{margin:12px 0 4px;padding:9px 13px;border-radius:10px;font-size:14.5px}
+.wy-hook{background:var(--gold-dim);border-left:3px solid var(--gold)}.wy-hook::before{content:"Hook: ";font-weight:700;color:var(--gold)}
+.wy-exam{background:rgba(111,168,220,.1);border-left:3px solid #6fa8dc}.wy-exam::before{content:"On the exam: ";font-weight:700;color:#8dbbe6}
+.wy-k{color:var(--gold);font-weight:600}
+.wy-right table,.wy-answer table{border-collapse:collapse;margin:8px 0;font-size:14px;width:100%}.wy-right td,.wy-right th,.wy-answer td,.wy-answer th{border:1px solid var(--border);padding:5px 8px;text-align:left;vertical-align:top}
+.wy-ask{background:var(--surface);border:1px solid rgba(150,200,120,.55);border-radius:var(--radius);padding:20px 22px;margin-bottom:14px}
+.wy-ask h3{font:700 21px/1.35 "Playfair Display",serif;margin:6px 0 8px}
+.wy-ask-hint{color:var(--muted);font-size:14px;margin:0 0 6px}
+.wy-answer{margin-top:12px;padding:12px 16px;border-radius:12px;background:rgba(150,200,120,.08);border:1px solid rgba(150,200,120,.4);line-height:1.6}
+.wy-rate-q{margin:14px 0 6px;color:var(--muted);font-size:14px}
+.wy-rate{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wy-rate button{cursor:pointer;display:grid;gap:2px;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--surface-2);color:var(--text);font:inherit;text-align:center}
+.wy-rate b{font-size:16px}.wy-rate small{color:var(--muted);font-size:12px}
+.wy-got{border-color:rgba(110,200,160,.6)!important}.wy-got:hover{background:rgba(110,200,160,.15)!important}
+.wy-shaky{border-color:rgba(232,194,122,.6)!important}.wy-shaky:hover{background:var(--gold-dim)!important}
+.wy-flash{border-color:#96c878!important}
+@media(max-width:900px){.wy-split{grid-template-columns:1fr}.wy-left{position:static;max-height:none;overflow:visible}}
+@media(max-width:640px){.wy-right{padding:12px 14px;font-size:15px}.wy-ask{padding:16px}.wy-launch strong{font-size:24px}}
+@media(min-width:1200px){.wy-split{position:relative;left:50%;width:min(1320px,calc(100vw - 48px));transform:translateX(-50%)}}
