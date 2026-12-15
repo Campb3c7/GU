@@ -54,7 +54,7 @@ Built with Learn/Test/Apply/Recall: GU Anatomy & Physiology (10 objective blocks
 - Launch `#gu-why-launch` (green box right after the Slide by slide box) plus a green box on the Slide by slide home and on each Why-mode lecture page; renders inside `#gu-slides-view`. `window.GUWhy.open(lectureId?)`.
 - `why-mode.js` (engine, loads AFTER `slides-study.js`, which exposes `GUSlides.home`) + `data/why-mode.js` (registry `window.WHY_MODE`, `WhyMode.lecture(id, { why: { <slide n>: html }, ask: [WhyMode.A(afterSlide, prompt, answerHtml)] })`) + one file per Slide by slide lecture `data/why-<lecture id>.js`, script tags after the `<!-- why mode data files -->` comment. A slide with no new why falls back to its old `why`. Html helpers: `<ol class="wy-chain">` (cause → effect steps with arrows), `<div class="wy-hook">`, `<div class="wy-exam">`, `<span class="wy-k">`, tables.
 - Progress `gu:why:progress` (`seen`, `at`, `p[prompt id] = {box, due, last, n}`). Prompt ids `<lecture>|w|<i>`: only APPEND. Run `node scripts/validate-why-mode.cjs` after editing.
-- Built: AKI Part I (57 slides, 21 prompts), AKI Part II (75 slides, 21 prompts), CKD Part III (86 slides, 18 prompts), CKD Part IV (65 slides, 12 prompts), Sodium Disorders (145 slides, 20 prompts), Electrolytes (166 slides, 14 prompts).
+- Built: AKI Part I (57 slides, 21 prompts), AKI Part II (75 slides, 21 prompts), CKD Part III (86 slides, 18 prompts), CKD Part IV (65 slides, 12 prompts), Sodium Disorders (145 slides, 20 prompts), Electrolytes (166 slides, 14 prompts), Acid-Base (145 handout pages, text on the left, 10 prompts). Every Why-mode lecture is built.
 
 ## Brain maps
 
