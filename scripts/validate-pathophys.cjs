@@ -85,6 +85,25 @@ Object.keys(reg.alias).forEach((s) => {
 });
 Object.keys(reg.details).forEach((id) => { if (!allIds.has(id)) errors.push(`detail for unknown item ${id}`); });
 
+// Every GU H&P lesson has a live timeline and rendered fallback for every stop.
+let views = 0;
+for (const id of allIds) {
+  if (!id.startsWith("gu-history-physical|")) continue;
+  const lesson = reg.details[id];
+  if (!lesson || lesson.slug !== id.split("|")[1] || !(lesson.stages?.length >= 2)) {
+    errors.push(id + ": missing atlas timeline");
+    continue;
+  }
+  lesson.stages.forEach((stage, i) => {
+    const asset = "atlas/stills/" + lesson.slug + "-" + i + ".webp";
+    if (stage.length !== 3 || stage.some(s => !s.trim())) errors.push(id + ": incomplete stage " + i);
+    if (!fs.existsSync(path.join(root, asset))) errors.push("missing " + asset);
+    views++;
+  });
+}
+if (!scriptSrcs.includes("atlas/player.js")) errors.push("missing atlas player");
+if (verbose) console.log(views + " GU H&P atlas views");
+
 if (verbose) {
   const shared = Object.entries(slugs).filter(([, l]) => new Set(l).size > 1);
   console.log(`\n${shared.length} conditions appear in more than one lecture`);

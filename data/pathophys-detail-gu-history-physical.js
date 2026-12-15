@@ -1,50 +1,120 @@
-(function ({red:r,gold:y,blue:b,mint:g,lilac:v,ink:k,white:w,path:p,oval:o,label:t,line:l,arrow:a,repeat:N,group:G,ring:R,stop:X,tube:T,dots:D,story}) {
-  const show=story("gu-history-physical");
-  // Matched sagittal views keep orientation fixed while the meatus moves.
-  function outlet(side){
-    return p("M52 68H225Q253 56 277 90Q290 113 260 129Q246 140 225 132H52",r,2,"#713f49")+
-      p("M225 68Q207 99 225 132",r)+
-      T(side===0?"M52 109H280":side>0?"M52 109H168Q192 109 192 132":"M52 109H161Q192 109 192 68",13,b)+
-      t(88,46,"Dorsal ↑")+t(88,162,"Ventral ↓")+
-      (side?R(192,100+side*32)+a(192,100+side*44,212,100+side*76)+t(252,side>0?190:23,side>0?"Below":"Above",y):R(280,109)+a(293,109,335,109)+t(286,156,"Tip",y));
+// GU H&P visual atlas. Step numbers also drive geometry and the offline stills.
+(function (P) {
+  const lecture="gu-history-physical";
+  // Put the look-alikes side by side after the learner answers the question.
+  const comparisons=[
+    [
+      ["hypospadias",1,"Hypospadias","Ventral opening"],
+      ["epispadias",1,"Epispadias","Dorsal opening"]
+    ],
+    [
+      ["syphilis",2,"Primary syphilis","Usually painless, firm ulcer"],
+      ["genital-herpes",1,"HSV","Painful grouped blisters"],
+      ["genital-warts",2,"HPV warts","Solid, irregular surface"]
+    ],
+    [
+      ["hemorrhoids",2,"Internal hemorrhoid","Often painless bleeding"],
+      ["anal-fissure",1,"Fissure","Cutting pain with stool"],
+      ["perianal-abscess-and-anal-fistula",1,"Abscess","Constant throbbing pain"]
+    ]
+  ];
+  function comparisonImages(slug) {
+    const set=comparisons.find(group=>group.some(row=>row[0]===slug));
+    if(!set)return "";
+    return '<div class="atlas-compare">'+set.map(([id,i,name,cue])=>
+      `<div><img loading="lazy" width="1056" height="600" src="atlas/stills/${id}-${i}.webp" alt="${cue}">
+        <b>${name}</b><span>${cue}</span></div>`).join("")+'</div>';
   }
-  const normal=["At the tip",outlet(0),"Follow the blue urethra to the gold circle. In this side view the top faces the abdomen and the underside faces the scrotum."];
-  show("hypospadias","Which side is hypo?","Ventral, toward the scrotum. The stream may point down and the shaft may curve downward.","Refer to pediatric urology before circumcision. Repair may use foreskin tissue.",
-    ["Hypospadias",outlet(1),"The urethral folds fail to fuse completely underneath. Urine exits short of the tip, anywhere from the glans to the perineum."],normal);
-  show("epispadias","Why ask about continence?","A proximal defect can involve the bladder neck and weaken outlet control.","Assess for bladder exstrophy and refer to pediatric urology for reconstruction.",
-    ["Epispadias",outlet(-1),"Abnormal development leaves the urethra open on the dorsal surface. Look for a groove on top."],
-    ["Compare hypo",outlet(1),"Keep the orientation fixed. Hypospadias opens on the opposite, ventral surface."],normal);
-  const descent=h=>p("M65 27Q53 111 139 128C116 205 244 205 221 128Q306 110 295 27",r,3,"#482f3c")+
-    T("M115 40Q115 95 160 124L160 156",23,v)+o(200,157,14,18,g)+o(h?125:160,h?86:157,14,18,y)+
-    t(213,42,"Abdomen")+t(231,83,"Inguinal canal",v)+l(151,80,174,80,v)+t(180,203,"Scrotum")+(h?a(131,109,156,146):"");
-  show("cryptorchidism","What distinguishes a retractile testis?","It can be brought into the scrotum and stays temporarily without tension.","Refer if still undescended at 6 months corrected age. Early orchiopexy helps preserve fertility. Cancer risk persists.",
-    ["Descent stalls",descent(true),"The gold testis stops in the canal. One side of the scrotum feels empty. A retained testis may also be abdominal."],
-    ["Scrotal position",descent(false),"The cooler scrotal environment supports germ cells. Prolonged exposure to body heat can impair sperm production."]);
-  const skin=p("M30 95H330V163H30",r,1,"#663847")+l(30,95,330,95,r,6)+N(12,i=>o(42+i*25,147,6,4,"#be7476"));
-  const ulcer=skin+p("M117 88Q130 143 180 143T243 88",r,7,k)+p("M126 107Q180 164 234 107",y,3)+t(180,49,"Firm, clean-based ulcer",y)+a(180,59,180,115);
-  const blister=skin+N(4,i=>o(120+i*39,88-i%2*10,17,19,"#33627a",b))+t(180,36,"Grouped fluid pockets",b);
-  const wart=skin+N(6,i=>o(125+i*22,83,15,25+i%3*10,"#9b5364",r))+t(180,25,"Papillary growth",r);
-  show("syphilis","Does a healed chancre mean cure?","No. Infection can disseminate and later cause a rash involving palms and soles.","Test with syphilis serology. Early uncomplicated disease is treated with IM benzathine penicillin G.",
-    ["Primary",ulcer,"Treponema pallidum enters through a small break. A papule ulcerates at the entry site, classically forming a single painless, indurated chancre."],
-    ["Contrast HSV",blister,"Herpes more often begins with painful grouped vesicles. Appearance alone cannot confirm either infection."]);
-  show("genital-herpes","Why can blisters return at the same site?","HSV persists in sensory ganglia and can travel back down the nerve.","Swab fresh lesions for HSV NAAT. Acyclovir or valacyclovir limits replication and can suppress recurrences.",
-    ["Vesicles",blister,"HSV injures epithelial cells. Fragile vesicles rupture into shallow, painful ulcers, often after tingling or burning."],
-    ["Latency",skin+T("M103 120Q196 183 263 61",10,y)+o(264,54,20,19,v)+D(258,50,4,k,3,10,2)+a(234,68,128,112)+t(252,23,"Sensory ganglion",v)+t(105,185,"Return to skin",y),"The virus remains dormant in a neuron between outbreaks. Reactivation sends virus back to skin. Shedding can occur without sores."]);
-  show("genital-warts","Which HPV types usually cause visible warts?","Low-risk types 6 and 11. High-risk types such as 16 and 18 drive most HPV-related cancers.","Vaccination prevents new infections. Cryotherapy or topical therapies can remove external warts, which may recur.",
-    ["Surface growth",wart,"HPV enters basal cells through microabrasions. Extra layers of epithelium build soft, rough projections that can merge like cauliflower."],
-    ["Compare HSV",blister,"Warts are solid outgrowths. HSV vesicles contain fluid and break down into sores."]);
-  const canal=p("M77 25Q154 80 142 159L74 180H286L218 159Q206 80 283 25",r,2,"#633e4b")+
-    p("M124 20Q172 80 167 167L136 183H224L193 167Q188 80 236 20",r,3,k)+
-    p("M135 111l10 -5 10 5 10 -5M195 111l10 -5 10 5 10 -5",y,2)+t(69,108,"Dentate line",y)+l(112,111,135,111,y);
-  const pocket=canal+T("M196 108Q243 100 248 142",10,y)+o(248,142,23,20,"#cf773a",y)+D(237,137,6,y,3,10,3);
-  show("hemorrhoids","Why can bright red bleeding be painless?","Internal cushions sit above the dentate line, where visceral sensation poorly localizes pain.","Fiber, fluid and less straining reduce pressure. Evaluate unexplained bleeding. Persistent internal symptoms may warrant banding.",
-    ["Internal",canal+o(159,77,17,23,v)+t(269,80,"Swollen cushion",v)+l(178,76,207,76,v),"Vascular cushions enlarge and lose support. An internal cushion can prolapse or bleed with a bowel movement."],
-    ["External clot",canal+o(212,170,19,15,"#51427d",v)+t(281,134,"Thrombus",v)+l(228,159,259,139,v),"Below the line, somatic nerves sense stretch. A sudden clot produces a tender blue lump."]);
-  const tear=canal+p("M194 135l11 13 -6 5 14 17",y,4)+t(268,107,"Tear",y)+l(213,145,264,112,y);
-  show("anal-fissure","Sharp pain during and after stool with a streak of blood?","Think linear fissure, usually posterior midline. Internal hemorrhoids usually bleed painlessly.","Soften stools and use warm baths. Topical diltiazem or nitroglycerin can relax the internal sphincter in chronic fissures.",
-    ["Split",tear,"Hard stool stretches the sensitive lining below the dentate line and creates a shallow split."],
-    ["Spasm",tear+a(104,144,160,144,r)+a(260,144,214,144,r)+t(180,25,"Pressure ↑   Perfusion ↓",r),"Pain triggers internal sphincter spasm. Higher resting pressure reduces local blood flow and delays healing."]);
-  show("perianal-abscess-and-anal-fistula","What explains recurrent drainage after the pain settles?","An epithelialized or granulating tract can persist between the anal canal and skin.","An abscess needs prompt drainage. Persistent fistulas need surgical assessment to protect sphincter function.",
-    ["Abscess",pocket+t(264,76,"Pus",y)+a(264,85,251,116),"An obstructed anal gland becomes infected. Pus collects beside the canal, producing constant throbbing pain and sometimes fever."],
-    ["Fistula",canal+T("M196 108Q243 100 248 142L260 181",12,y)+o(261,192,4,6,y)+t(270,70,"Tract",y)+a(270,78,243,114),"After the collection drains, a channel may remain. Trace it from the internal gland to the external opening."]);
-})(Pathophys.art);
+  function lesson(slug, view, stages, care, question, answer) {
+    const id=lecture+"|"+slug;
+    const control=(cmd,name,symbol)=>'<button type="button" data-action="'+cmd+'" aria-label="'+name+'" title="'+name+'">'+symbol+'</button>';
+    const steps=stages.map(([name],i)=>'<button type="button" data-step="'+i+'" aria-pressed="'+(i===0)+'">'+name+'</button>').join("");
+    P.detail(id, {stages,slug,html:`
+      <section class="pa atlas" data-atlas="${id}">
+        <div class="atlas-stage">
+          <div class="atlas-window">
+            <img src="atlas/stills/${slug}-0.webp" alt="${stages[0][2]}">
+          </div>
+          <div class="atlas-tools" hidden>
+            ${control("out","Zoom out","−")}${control("in","Zoom in","+")}${control("reset","Reset view","↺")}
+          </div>
+          <div class="atlas-meta"><span>${view}</span><span class="atlas-hint">Rendered view</span></div>
+        </div>
+        <div class="atlas-time">
+          <button type="button" class="atlas-play">▶︎ Play</button>
+          <input type="range" min="0" max="${stages.length-1}" step=".01" value="0" aria-label="Explore stages">
+          <output>1 / ${stages.length}</output>
+        </div>
+        <div class="atlas-steps" role="group" aria-label="Choose a view">${steps}</div>
+        <div class="atlas-caption" aria-live="polite"><b>${stages[0][1]}</b><span>${stages[0][2]}</span></div>
+        <div class="pa-care"><b>Clinical link</b>${care}</div>
+        <details><summary><small>Test yourself</small>${question}</summary><div>${answer}</div>${comparisonImages(slug)}</details>
+      </section>`});
+  }
+
+  const tip=["Typical","The urethra reaches the tip","Follow the blue channel from left to right. The top of the model is dorsal, toward the abdomen. The lower surface is ventral, toward the scrotum."];
+  const hypo=["Ventral","Hypospadias opens underneath","The urethral folds did not fully fuse underneath. The opening can lie anywhere from just below the tip to the perineum. Here the stream angles down."];
+  const epi=["Dorsal","Epispadias opens on top","The upper urethra is incompletely closed. Look for an exposed groove on the dorsal surface. A more proximal defect may involve the bladder neck."];
+  const compare="Sagittal cut · compare anatomy";
+  lesson("hypospadias",compare,[tip,hypo,
+    ["Curvature","A more proximal example","Some patients also have ventral curvature called chordee. The opening lies farther back in this example. These variants are present at birth."],
+    ["Repair","A possible result of reconstruction","When indicated, surgery can straighten the shaft and reconstruct the channel toward the tip. Compare the exit and stream with the ventral example."]],
+    "Refer to pediatric urology before circumcision. Foreskin tissue may be useful for repair.",
+    "Which two findings can change the direction of the stream?","A ventral opening and downward curvature. The location of the opening distinguishes hypospadias from epispadias.");
+  lesson("epispadias",compare,[tip,epi,["Compare hypo",hypo[1],hypo[2]],
+    ["Repair","The groove is closed","Reconstruction aims to form a tube and bring the opening to the tip. Closing the urethra alone may leave incontinence when the bladder neck is affected."]],
+    "Assess for bladder exstrophy and refer to pediatric urology. The views compare different congenital anatomy and an illustrative repair.",
+    "Why ask about continence?","A proximal defect can involve the bladder neck and weaken outlet control.");
+  lesson("cryptorchidism","Anterior cut · descent",[
+    ["Origin","Both testes start in the abdomen","Follow the gold testis. During fetal development each testis normally travels toward the groin and through an inguinal canal into the scrotum."],
+    ["Arrest","One testis stops in the inguinal canal","The other testis completes its descent. Notice the empty half of the scrotum. A retained testis can also be abdominal and difficult to feel."],
+    ["Heat","Prolonged warmth can impair germ cells","The color change represents heat exposure. The retained testis stays nearer core temperature than its partner in the cooler scrotum. Fertility risk rises, especially if both are affected."],
+    ["Orchiopexy","The testis is brought down and secured","Surgery places a viable testis in the scrotum. Early correction helps preserve fertility potential and makes examination easier. Cancer risk remains elevated."]],
+    "Refer by six months corrected age if descent has not occurred, or at detection if found later. Surgery is generally performed by 18 months.",
+    "How does a retractile testis behave?","It can be gently brought down and stays temporarily in the scrotum without tension.");
+  lesson("syphilis","Skin section · primary syphilis",[
+    ["Entry","A break in the barrier","Treponema pallidum enters through mucosa or tiny breaks in skin. The spirals are magnified symbols. Organisms can spread through blood and lymph early."],
+    ["Papule","A firm bump forms","Often around three weeks after exposure, local inflammation produces a papule. Timing varies widely."],
+    ["Chancre","A classically painless ulcer","The surface breaks down, leaving a clean base with an indurated rim. A single painless chancre is classic, though multiple or painful lesions occur."],
+    ["Closure","The sore can heal while infection persists","Over roughly three to six weeks the chancre can disappear without treatment. Look below the surface. Untreated infection can progress to secondary syphilis, including a rash on palms and soles."],
+    ["Therapy","Treatment targets the organism","Appropriate penicillin therapy treats the infection. Treat when diagnosed, even if the sore is still present. Follow serologic response because skin appearance cannot prove cure."]],
+    "Use syphilis serology. IM benzathine penicillin G is standard for uncomplicated early syphilis. Neurologic, ocular or otic disease needs a different regimen.",
+    "A painless sore vanished before the visit. Is testing still useful?","Yes. Spontaneous healing can hide ongoing systemic infection.");
+  lesson("genital-herpes","Skin section · HSV",[
+    ["Tingling","A sensory warning","In a recurrence, HSV travels from a sensory ganglion along a nerve toward the skin. Burning or tingling can precede visible lesions. Follow the gold nerve."],
+    ["Vesicles","Small blisters appear together","HSV damages epithelial cells. Fluid collects beneath fragile roofs. Look for a painful cluster on a red base."],
+    ["Ulcers","The roofs break","Several shallow erosions replace the fluid pockets. Urine contacting exposed tissue can sting. Lesions may merge and the classic blisters can be missed."],
+    ["Healing","New viral replication slows","Antivirals started early can shorten an outbreak. Skin heals, but latent HSV persists in sensory ganglia beyond this section."],
+    ["Return","A later recurrence is possible","Reactivation can bring another cluster to the same region. Asymptomatic shedding is also possible between visible outbreaks."]],
+    "Swab a fresh lesion for HSV NAAT. Acyclovir or valacyclovir can treat outbreaks or suppress recurrences.",
+    "Why can sores recur despite an effective antiviral?","The medication inhibits active replication. Latent virus remains in sensory neurons.");
+  lesson("genital-warts","Skin section · HPV",[
+    ["Basal cells","HPV reaches the basal layer","Through microabrasions HPV infects basal keratinocytes. The highlighted cells are below the visible surface."],
+    ["Papules","Infected epithelium thickens","Over weeks to months, excess growth can produce small flesh-colored bumps. Many HPV infections never produce visible warts."],
+    ["Cluster","Solid, branching surface growth","Papillary projections can cluster into a cauliflower-like mass. Compare the solid irregular surface with the fragile fluid pockets of HSV."],
+    ["After removal","Visible warts can clear","This shows healed skin after successful lesion treatment, such as cryotherapy. Infection may persist locally and warts can recur. Some also regress spontaneously."]],
+    "Most genital warts are linked to low-risk HPV types 6 and 11. Vaccination prevents new infections and does not treat established warts.",
+    "Are the types that cause most warts the major cancer-associated types?","No. High-risk types such as 16 and 18 drive most HPV-related cancers.");
+  lesson("hemorrhoids","Anal canal · cutaway",[
+    ["Cushions","Normal cushions help seal the canal","The gold scalloped line is the dentate line. Vascular cushions above it help maintain continence. Compare this level with the skin at the outlet."],
+    ["Internal","Support weakens and a cushion enlarges","Repeated straining can promote downward displacement and vascular engorgement. Above the dentate line visceral sensation poorly localizes pain."],
+    ["Bleeding","Bright red blood, often painless","A fragile internal cushion may bleed with stool or prolapse downward. The origin above the line distinguishes it from an external clot."],
+    ["External clot","A separate problem below the line","This is an alternative presentation. A clot forms in an external vein under sensitive skin. Sudden stretching causes a tender blue-purple lump."],
+    ["Relief","Pressure and swelling can ease","Fiber, adequate fluid and less straining reduce repeated trauma. Swelling may settle over time. A residual skin tag can remain."]],
+    "Evaluate unexplained rectal bleeding. Persistent symptomatic internal hemorrhoids may be treated with banding. A severely painful acute external clot warrants prompt assessment.",
+    "Why does the external clot hurt so much more?","Somatic nerves below the dentate line detect stretch and pain precisely.");
+  lesson("anal-fissure","Anal canal · posterior wall",[
+    ["Stretch","Hard stool stretches sensitive lining","The lining below the gold dentate line is richly innervated. Passage of a hard stool can split it, most often in the posterior midline."],
+    ["Tear","A linear split causes sharp pain","Follow the narrow wound toward the outlet. Defecation produces cutting pain, often with a small streak of bright red blood."],
+    ["Spasm","Pain can sustain a cycle of poor healing","The internal sphincter tightens. Higher resting pressure can limit local blood flow, so the tear stays open and pain may last hours after stool."],
+    ["Relaxation","Less tension helps the lining heal","Soft stool reduces repeat injury. As muscle tone falls, blood flow can improve and the wound can close over weeks."]],
+    "Fiber, stool softening and warm sitz baths help. Topical diltiazem or nitroglycerin can relax the internal sphincter in chronic fissures.",
+    "What points to a fissure over internal hemorrhoids?","Both may leave bright red blood. Severe cutting pain during and after a bowel movement favors a fissure.");
+  lesson("perianal-abscess-and-anal-fistula","Anal canal · gland and tract",[
+    ["Blocked duct","Infection starts in an anal gland","A duct draining into a crypt at the dentate line becomes blocked. Follow the path from the inner lining into the tissue alongside the sphincter."],
+    ["Abscess","Pus collects under pressure","Infection can track down toward perianal skin. A tender swollen pocket causes constant throbbing pain, sometimes with fever. Deep abscesses may be less visible."],
+    ["Drainage","The pocket decompresses","Prompt surgical drainage releases pus and reduces pressure. The cavity may heal completely. Antibiotics alone are usually insufficient."],
+    ["Fistula","Sometimes a channel remains","Trace the persistent tract from the internal opening to skin. Intermittent discharge, repeated swelling or another abscess can follow. Only some abscesses lead to a fistula."]],
+    "A persistent fistula needs colorectal evaluation. Its relationship to sphincter muscle guides treatment to preserve continence.",
+    "Pain improved after drainage, but the same spot keeps leaking. Why?","A fistula may still connect the anal canal to the skin.");
+})(Pathophys);
