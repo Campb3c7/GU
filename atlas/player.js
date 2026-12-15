@@ -3,13 +3,26 @@
   const view=document.getElementById("pathophys-view");
   let current=null;
   function mount(el) {
-    const {slug,stages}=window.GU_PATHOPHYS.details[el.dataset.atlas];
+    const {slug,stages,gases}=window.GU_PATHOPHYS.details[el.dataset.atlas];
     const get=s=>el.querySelector(s);
     const tools=get(".atlas-tools"), hint=get(".atlas-hint"), range=get("input"), play=get(".atlas-play");
     const steps=[...el.querySelectorAll("[data-step]")], last=steps.length-1;
     let frame, model, closed=false, position=0, selected=-1, playing=false;
     const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+    let panel;
+    if(gases){
+      panel=document.createElement("div");
+      panel.className="atlas-gases";
+      panel.setAttribute("aria-label","Illustrative blood gas");
+      get(".atlas-caption").before(panel);
+    }
     function draw(value){
+      if(gases){
+        const j=Math.floor(value),u=value-j,q=u*u*(3-2*u);
+        const [co2,base]=gases[j].map((a,k)=>a+(gases[Math.min(j+1,last)][k]-a)*q);
+        const ph=6.1+Math.log10(base/(.03*co2));
+        panel.innerHTML="<span>pH <b>"+ph.toFixed(2)+"</b></span><span>PaCO₂ <b>"+Math.round(co2)+"</b> mmHg</span><span>HCO₃⁻ <b>"+Math.round(base)+"</b> mEq/L</span>";
+      }
       position=value;
       const i=Math.round(value);
       range.value=value;
