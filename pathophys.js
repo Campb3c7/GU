@@ -67,7 +67,7 @@
       '<summary><span class="pp-lec-num">' + (L.n < 10 ? "0" : "") + L.n + '</span>' +
       '<span class="pp-lec-copy"><strong>' + esc(L.title) + '</strong><small>' +
       esc([L.by, dateLabel(dates[L.id])].filter(Boolean).join(" · ")) + '</small></span>' +
-      '<span class="pp-lec-count">' + plural(L.items.length, "disease") + '</span></summary>' +
+      '<span class="pp-lec-count">' + plural(L.items.length, "disease") + (L.items.every(detailOf) ? " ✓" : "") + '</span></summary>' +
       '<div class="pp-lec-body">' +
       L.groups.map(function (g) {
         return '<div class="pp-group"><h4>' + esc(g.name) + ' <span>' + g.items.length + '</span></h4>' +
@@ -94,9 +94,9 @@
       '<div class="pp-head"><p class="eyebrow">GU / Nephrology</p><h2>Pathophysiology</h2>' +
       '<p>The core GU diseases to know for the exam, each listed once under the lecture that teaches it, in class order. ' +
       'Causes, look-alikes and repeats are left out; subtypes and complications go inside each disease\'s page. ' +
-      'Tap a lecture to see its list, then tap a disease to open its page.</p>' +
+      'Choose a disease, switch between the drawings, then test yourself.</p>' +
       '<div class="pp-stats"><span><strong>' + lectures.length + '</strong> lectures</span><span><strong>' + total +
-      '</strong> diseases</span><span><strong>' + written + '</strong> written so far</span></div></div>' +
+      '</strong> diseases</span><span><strong>' + written + '</strong> illustrated</span></div></div>' +
       '<div class="pp-tools"><input type="search" id="pp-search" placeholder="Find a disease (e.g. torsion, SIADH)" value="' + esc(query) + '" autocomplete="off">' +
       '<button type="button" class="secondary-action" id="pp-toggle-all">' + (allOpen ? "Close all" : "Open all") + '</button></div>' +
       '<div id="pp-body">' + (query.trim() ? searchResults() : lectures.map(lectureBlock).join("")) + '</div>';
@@ -143,6 +143,16 @@
     window.scrollTo(0, Math.max(0, view.offsetTop - 20));
   }
 
+  content.addEventListener("click", function (event) {
+    var button = event.target.closest("[data-frame]");
+    if (!button) return;
+    var story = button.closest("[data-story]");
+    story.querySelectorAll("[data-frame]").forEach(function (b) {
+      b.setAttribute("aria-pressed", String(b === button));
+    });
+    story.querySelector(".pa-panel").innerHTML = reg.details[story.dataset.story].panels[button.dataset.frame];
+  });
+
   /* ---------- events (delegated) ---------- */
   content.addEventListener("click", function (e) {
     var t = e.target.closest("[data-pp-item],[data-pp-home]");
@@ -186,7 +196,7 @@
     if (b !== nav) b.addEventListener("click", function () { if (nav) nav.classList.remove("active"); view.hidden = true; });
   });
   var status = el("gu-pathophys-status");
-  if (status) status.textContent = lectures.length + " lectures · " + total + " diseases" + (written ? " · " + written + " written" : "");
+  if (status) status.textContent = lectures.length + " lectures · " + total + " diseases" + (written ? " · " + written + " illustrated" : "");
 
   window.GUPathophys = { open: open, openItem: function (id) { open(); if (byId[id]) renderItem(byId[id]); } };
 }());

@@ -1,0 +1,30 @@
+.pp-page:has(.pa) h2 {overflow-wrap:anywhere;font-size:clamp(25px,5vw,38px)}
+.pa {margin-top:20px;line-height:1.5;color:#eeedf4;font-size:16px}
+.pa-tabs {display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.pa-tabs button {min-height:42px;padding:7px 12px;border:1px solid var(--border);background:var(--bg);border-radius:10px;color:#d6d6de;font-weight:600;cursor:pointer;font-size:14px}
+.pa-tabs button:hover {border-color:var(--gold)}
+.pa-tabs button[aria-pressed=true] {background:#f3d692;color:#201b13}
+.pa figure {margin:0;border:1px solid #374754;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 45% 36%,#1c3242,#101922 72%)}
+.pa svg {display:block;width:100%;max-width:530px;margin:auto;stroke-linecap:round;stroke-linejoin:round}
+.pa text {font-family:system-ui,sans-serif;font-weight:600;text-anchor:middle;paint-order:stroke;stroke:#101922;stroke-width:3px}
+.pa figcaption {background:#16232d;border-top:1px solid #344451;padding:15px 20px;min-height:5em}
+.pa-care,.pa details {padding:15px 5px}
+.pa-care b,.pa summary small {font:600 12px/1.4 "DM Mono",monospace;text-transform:uppercase;letter-spacing:.08em;color:#86dfc7;display:block;margin-bottom:5px}
+.pa details {border-top:1px solid var(--border)}
+.pa summary {cursor:pointer;font-weight:600;list-style:none;padding-right:24px;position:relative}
+.pa summary::after {content:"+";position:absolute;top:5px;right:0;font-size:23px;color:var(--gold)}
+.pa details[open] summary::after {content:"−"}
+.pa summary small {color:var(--gold)}
+.pa details div {color:#d6d6de;padding-top:9px}
+@media (prefers-reduced-motion:no-preference) {
+ .pa-flow {stroke-dasharray:6 6;animation:pa-drift .9s linear 5}
+ .pa figure {animation:pa-enter .25s ease-out}
+}
+@keyframes pa-drift {to{stroke-dashoffset:-24}}
+@keyframes pa-enter {from{opacity:.45}}
+@media(max-width:600px){
+ .pp-page:has(.pa){padding:14px 10px;margin-inline:-9px}
+ .pa-tabs button{font-size:13px;padding:6px 9px}
+ .pa figcaption{padding:12px;font-size:15px}
+ .pp-nav button{min-width:0;overflow-wrap:anywhere}
+}
